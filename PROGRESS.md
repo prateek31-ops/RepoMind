@@ -1,12 +1,19 @@
 # Implementation progress
 
-## Phase 1 — Reproducible foundation · 2026-12-12
+## Phase 1 — Reproducible foundation · Completed locally 2026-12-12
 
 Implemented the Linux Python 3.12 API, Alembic migration, least-privilege PostgreSQL runtime, Redis broker, Celery probe, local Compose helper, web shell and GitHub Actions workflow. See [setup](docs/DEPLOYMENT.md), [verification](docs/TESTING.md) and [decision 0005](docs/decisions/0005-foundation.md).
 
 Local checks passed on Windows with Docker Desktop. Pytest passed 18 tests, Vitest passed 9, and Playwright passed 4 on desktop and mobile Edge viewports. Ruff, strict mypy, ESLint, Prettier, strict TypeScript and Vite builds passed. A new volume migrated to 0001_worker_probes. The vector extension reported 1.0.0 and orthogonal cosine distance 1. A real Redis outage produced 503 readiness while liveness stayed at 200. Recovery and worker delivery succeeded. GitHub-hosted CI has not run.
 
-No repository or identity endpoints, model downloads, evaluation results or external deployment. A clean-checkout rehearsal is the remaining Phase 1 release check.
+### Reproduction and limits
+
+- Rehearsed implementation commit `0a699c6` from a clean local Git clone with another Compose project, a fresh PostgreSQL volume and separate loopback ports. Docker could reuse cached image layers. All five services reached healthy and the migration exited zero. Alembic confirmed head and no schema drift.
+- Repeated the 18 backend tests, 9 web unit tests, 5 documentation checks, lint, formatting, type checks, Linux Vite build and the outage smoke test. Stopping PostgreSQL separately returned 503 readiness and 200 liveness. The previous probe persisted across restart and a new worker round trip succeeded. Shut down the rehearsal containers and networks without deleting volumes.
+- The [resource sample](docs/DEPLOYMENT.md) totaled roughly 512 MiB across the main containers. npm audit reported no known vulnerabilities. The PyPI metadata check found no active listed advisory for the 54 locked registry releases. These are point-in-time checks. Tracked files contained no generated local credentials or recognized private-key markers.
+- No repository or identity endpoints, model downloads, evaluation results or external deployment. OpenTelemetry hooks have no exporter. GitHub Actions is configured and awaits its first hosted run.
+
+**Next recommended phase** is Phase 2, identity and repository ownership. It has not started.
 
 ## Phase 0 — Design and readiness · Completed 2026-12-12
 

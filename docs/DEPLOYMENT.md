@@ -2,7 +2,7 @@
 
 ## Requirements and startup
 
-Use Docker Desktop with the WSL 2 Linux engine or Docker Engine on Linux, Docker Compose supporting health dependencies and start_interval (2.20.2 or later), and host Python 3.12+ for the standard-library helper. The tested Windows configuration used Docker CLI 29.10.1, Compose 5.8.1, host Python 3.14.0 and a 3.8 GiB Linux VM. The host does not need a Python virtual environment, local database, Redis, Node or an AI model to run the stack.
+Use Docker Desktop with the WSL 2 Linux engine or Docker Engine on Linux, a current Docker Compose with health dependencies and development watch support, and host Python 3.12+ for the standard-library helper. The tested Windows configuration used Docker CLI 29.10.1, Compose 5.8.1, host Python 3.14.0 and a 3.8 GiB Linux VM. The host does not need a Python virtual environment, local database, Redis, Node or an AI model to run the stack.
 
 Run in the repository root after starting the engine. Linux users may substitute python3 for python. First build needs internet access to public image and package registries.
 

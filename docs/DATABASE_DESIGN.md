@@ -2,7 +2,7 @@
 
 ## Implemented schema
 
-PostgreSQL 17 initializes the vector extension and two login roles from [init.sql](../infra/init.sql) only on a new volume. The provisioning account stays in the database container. The migration role can create objects in public. The application role can read Alembic's revision and read, insert and update only the state and completion time of existing probes. It has no schema creation or migration update rights.
+PostgreSQL 17 initializes the vector extension and two login roles from [init.sql](../infra/init.sql) only on a new volume. The provisioning account stays in the database container. The migration role can create objects in public. The application role can read Alembic's revision, read and insert probes, and update only their state and completion time. It has no schema creation or migration update rights.
 
 [Revision 0001_worker_probes](../backend/migrations/versions/0001_worker_probes.py) exercises the vector operator before creating the only domain-independent operational relation. Alembic manages its own version table.
 
