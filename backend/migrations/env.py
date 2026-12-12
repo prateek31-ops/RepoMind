@@ -1,5 +1,6 @@
 from alembic import context
 
+from repomind import models  # noqa: F401
 from repomind.config import DatabaseSettings
 from repomind.database import Base, open_engine
 

@@ -63,6 +63,13 @@ async def correlate(request: Request, call_next: RequestResponseEndpoint) -> Res
         span.set_attribute("http.response.status_code", response.status_code)
         response.headers["X-Request-ID"] = request_id
         response.headers["Cache-Control"] = "no-store"
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["X-Frame-Options"] = "DENY"
+        response.headers["Referrer-Policy"] = "no-referrer"
+        if request.url.path.startswith("/api/"):
+            response.headers["Content-Security-Policy"] = (
+                "default-src 'none'; frame-ancestors 'none'"
+            )
         logger.info(
             "request",
             extra={

@@ -26,6 +26,26 @@ class DatabaseSettings(BaseSettings):
 
 
 class Settings(DatabaseSettings):
+    web_origin: HttpUrl = Field(default=HttpUrl("https://localhost"))
+    allow_registration: bool = False
+    session_seconds: int = Field(default=28800, ge=60, le=86400)
+    local_sources: list[str] = Field(default_factory=list)
+    repository_limit: int = Field(default=50, ge=1, le=1000)
+
+    @field_validator("web_origin")
+    @classmethod
+    def safe_origin(cls, url: HttpUrl) -> HttpUrl:
+        cls.exact_origins([url])
+        if url.scheme != "https" and url.host not in ("127.0.0.1", "localhost"):
+            raise ValueError("HTTP is restricted to loopback development")
+        return url
+
+    @property
+    def cookie_name(self) -> str:
+        return (
+            "__Host-repomind" if self.web_origin.scheme == "https" else "repomind_local"
+        )
+
     redis_host: str = Field(default="redis", pattern=r"^[a-zA-Z0-9.-]+$")
     redis_port: int = Field(default=6379, ge=1, le=65535)
     redis_password: SecretStr = Field(min_length=24, max_length=128)

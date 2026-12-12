@@ -1,4 +1,4 @@
-from collections.abc import AsyncIterator, Iterator
+from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from http import HTTPStatus
 from typing import Annotated, Literal
@@ -10,19 +10,18 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from redis import Redis
 from redis.backoff import NoBackoff
+from redis.exceptions import RedisError
 from redis.retry import Retry
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from repomind import identity, repositories
 from repomind.config import Settings
 from repomind.database import open_engine
 from repomind.health import ServiceStatus, inspect_services
 from repomind.observability import configure_logs, correlate, logger
-
-
-def get_session(request: Request) -> Iterator[Session]:
-    with Session(request.app.state.engine) as session:
-        yield session
+from repomind.security import BodyLimit, get_session
 
 
 def get_status(
@@ -46,6 +45,17 @@ def problem(request: Request, exc: Exception) -> JSONResponse:
         headers.update(exc.headers or {})
     elif isinstance(exc, RequestValidationError):
         status = 422
+    elif isinstance(exc, (SQLAlchemyError, RedisError)):
+        status = 503
+        headers["Retry-After"] = "5"
+        logger.error(
+            "dependency",
+            extra={
+                "event": "dependency.error",
+                "request_id": request.state.request_id,
+                "error_type": type(exc).__name__,
+            },
+        )
     else:
         status = 500
         logger.error(
@@ -93,7 +103,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             broker.close()
             engine.dispose()
 
-    app = FastAPI(title="RepoMind", version="0.1.0", lifespan=lifespan)
+    app = FastAPI(title="RepoMind", version="0.2.0", lifespan=lifespan)
+    app.state.settings = config
+    app.include_router(identity.router)
+    app.include_router(repositories.router)
+    app.add_middleware(BodyLimit)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=[str(url).rstrip("/") for url in config.cors_origins],
@@ -102,7 +116,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         expose_headers=["X-Request-ID"],
     )
     app.middleware("http")(correlate)
-    for kind in (StarletteHTTPException, RequestValidationError, Exception):
+    for kind in (
+        StarletteHTTPException,
+        RequestValidationError,
+        SQLAlchemyError,
+        RedisError,
+        Exception,
+    ):
         app.add_exception_handler(kind, problem)
 
     @app.get("/health/live", tags=["health"])

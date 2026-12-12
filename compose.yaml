@@ -83,6 +83,11 @@ services:
     environment:
       <<: *settings
       RM_CORS_ORIGINS: "${RM_CORS_ORIGINS:-[]}"
+      RM_WEB_ORIGIN: "${RM_WEB_ORIGIN:-http://127.0.0.1:${RM_WEB_PORT:-5173}}"
+      RM_ALLOW_REGISTRATION: "${RM_ALLOW_REGISTRATION:-true}"
+      RM_LOCAL_SOURCES: "${RM_LOCAL_SOURCES:-[]}"
+      RM_SESSION_SECONDS: "${RM_SESSION_SECONDS:-28800}"
+      RM_REPOSITORY_LIMIT: "${RM_REPOSITORY_LIMIT:-50}"
     ports: ["127.0.0.1:${RM_API_PORT:-8000}:8000"]
     networks: [default, private]
     depends_on: *deps
