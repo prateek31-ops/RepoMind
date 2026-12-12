@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 220" fill="none">
+<defs>
+  <linearGradient id="side"><stop stop-color="#385135"/><stop offset=".48" stop-color="#192d20"/><stop offset=".51" stop-color="#4d7240"/><stop offset="1" stop-color="#1e3825"/></linearGradient>
+  <linearGradient id="lid" x2=".6" y2="1"><stop stop-color="#e3ffb8"/><stop offset="1" stop-color="#92e742"/></linearGradient>
+  <linearGradient id="wire"><stop stop-color="#b5f77b" stop-opacity="0"/><stop offset=".65" stop-color="#a7ef66"/><stop offset="1" stop-color="#b5f77b" stop-opacity=".1"/></linearGradient>
+  <pattern id="grid" width="64" height="32" patternUnits="userSpaceOnUse"><path d="M0 16 32 0 64 16 32 32Z" stroke="#a2ed62" stroke-opacity=".13" stroke-width=".65"/></pattern>
+  <path id="plate" d="M-79 -5 -10 -40Q0 -45 10 -40L79 -5Q89 0 79 5L10 40Q0 45 -10 40L-79 5Q-89 0 -79 -5Z"/>
+  <g id="layer">
+    <path d="M-84 0v12q0 3 5 5L-10 52Q0 57 10 52L79 17q5 -2 5 -5V0" fill="url(#side)" stroke="#85ba5b"/>
+    <use href="#plate" fill="#203523" stroke="#a1ed68"/>
+    <path d="m52 23 15 -8" stroke="#bff975" stroke-width="3" stroke-linecap="round"/>
+    <path d="m-67 16 14 7m4 2 4 2" stroke="#91c463" stroke-width="2"/>
+  </g>
+</defs>
+<path fill="url(#grid)" d="M0 0h540v220H0z"/>
+<g stroke="url(#wire)" stroke-width="1.5">
+  <path d="M0 48 128 112 192 80 256 112 448 16 544 64M0 208 64 176 128 208 256 144 384 208 544 128M64 0 160 48 224 16 480 144 544 112M0 176 96 128 160 160 288 96 416 160 544 96"/>
+</g>
+<g fill="#b8ff68"><circle cx="128" cy="112" r="3"/><circle cx="160" cy="160" r="3"/><circle cx="416" cy="160" r="3"/><circle cx="448" cy="16" r="3"/><circle cx="160" cy="48" r="2"/><circle cx="448" cy="176" r="2"/></g>
+<g transform="translate(288 67)">
+  <use href="#layer" y="70"/><use href="#layer" y="35"/><use href="#layer"/>
+  <use href="#plate" fill="url(#lid)" stroke="#e3ffb3" stroke-width="1.5"/>
+  <g transform="matrix(1 .5 -1 .5 0 0)" stroke="#152611" stroke-width="4" stroke-linecap="round">
+    <path d="M-12 -9v19M-12 6Q-11 -2 3 -2Q12 -2 12 -10"/>
+    <circle cx="-12" cy="-13" r="4"/><circle cx="-12" cy="13" r="4"/><circle cx="12" cy="-13" r="4"/>
+  </g>
+</g>
+</svg>

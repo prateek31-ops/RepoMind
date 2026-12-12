@@ -1,6 +1,24 @@
 # System architecture
 
-Phase 0 design. All runtime components below are planned. [Decisions](decisions/README.md) explain the tradeoffs. [Contracts](API_CONTRACTS.md) define client boundaries.
+## Running in Phase 1
+
+The local stack has five long-lived services and one migration command. [Decision 0005](decisions/0005-foundation.md) covers implementation tradeoffs.
+
+```text
+Browser → Vite (5173) → FastAPI (8000) → PostgreSQL + pgvector
+                            │                 ↑
+                            └→ Redis          │
+Operator → API container → Redis → Celery ────┘
+Provisioning → PostgreSQL init → Alembic → API and worker startup
+```
+
+Vite proxies the API, health and documentation routes. TanStack Query refreshes the status view every 30 seconds in the foreground. The FastAPI factory owns a lifespan-scoped engine and Redis client. Synchronous dependencies provide a session per check. The transaction ends before Redis I/O. Liveness stays independent of these pools. Logs allowlist fields, correlate on UUIDs and use route templates. OpenTelemetry API spans surround HTTP and worker operations. Export is disabled until a provider is configured.
+
+The operator command commits a queued probe before publishing its UUID. Celery accepts JSON, updates PostgreSQL and acknowledges after handling. Polling opens a fresh short session per read. Duplicate or late deliveries cannot change a terminal state. The web view shows the last requested check separately from current dependency health. A probe is optional and is never dispatched by opening the page.
+
+## Target architecture
+
+The remaining sections describe the roadmap. Only the preceding subset is implemented. [Decisions](decisions/README.md) explain the tradeoffs. [Contracts](API_CONTRACTS.md) define client boundaries.
 
 ## Components
 
@@ -31,7 +49,7 @@ Use a modular monolith. Domain code depends on typed ports for source access, pa
 | `evals/datasets/` and `evals/runners/` | Licensed fixtures, labels, manifests and repeatable evaluation commands |
 | `tests/` and `docs/` | Repository-wide checks, technical guidance and decision history |
 
-Create CI workflows under `.github/workflows/` in Phase 1. Placeholder files keep empty roots in Git. Delete each placeholder when its directory gains content.
+CI runs from `.github/workflows/ci.yml`. Compose lives at the repository root. Placeholder files keep the future evaluation roots in Git.
 
 ## Indexing pipeline
 

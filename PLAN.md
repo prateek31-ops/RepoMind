@@ -1,6 +1,6 @@
 # Implementation plan
 
-Each phase delivers a usable slice and updates [progress](PROGRESS.md). Phase 0 is the current authorization boundary. Later gates describe future work. Complete each gate with the relevant tests, lint and type checks in [Testing](docs/TESTING.md), current docs and decisions, then a verified local commit. Record failures and blocked checks explicitly.
+Each phase delivers a usable slice and updates [progress](PROGRESS.md). Phase 1 is the current authorization boundary. Later gates describe future work. Complete each gate with the relevant tests, lint and type checks in [Testing](docs/TESTING.md), current docs and decisions, then a verified local commit. Record failures and blocked checks explicitly.
 
 ## Phase 0 — Design and readiness
 

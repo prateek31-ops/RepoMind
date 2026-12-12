@@ -1,0 +1,55 @@
+from typing import Literal
+
+from pydantic import Field, HttpUrl, SecretStr, field_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+from sqlalchemy import URL
+
+
+class DatabaseSettings(BaseSettings):
+    model_config = SettingsConfigDict(env_prefix="RM_", hide_input_in_errors=True)
+
+    db_host: str = Field(default="db", pattern=r"^[a-zA-Z0-9.-]+$")
+    db_port: int = Field(default=5432, ge=1, le=65535)
+    db_user: Literal["repomind_app", "repomind_migrator"] = "repomind_app"
+    db_password: SecretStr = Field(min_length=24, max_length=128)
+
+    @property
+    def database_url(self) -> URL:
+        return URL.create(
+            "postgresql+psycopg",
+            username=self.db_user,
+            password=self.db_password.get_secret_value(),
+            host=self.db_host,
+            port=self.db_port,
+            database="repomind",
+        )
+
+
+class Settings(DatabaseSettings):
+    redis_host: str = Field(default="redis", pattern=r"^[a-zA-Z0-9.-]+$")
+    redis_port: int = Field(default=6379, ge=1, le=65535)
+    redis_password: SecretStr = Field(min_length=24, max_length=128)
+    worker_concurrency: int = Field(default=1, ge=1, le=8)
+    cors_origins: list[HttpUrl] = Field(default_factory=list)
+
+    @field_validator("cors_origins")
+    @classmethod
+    def exact_origins(cls, origins: list[HttpUrl]) -> list[HttpUrl]:
+        for url in origins:
+            if (
+                url.username
+                or url.password
+                or url.path != "/"
+                or url.query
+                or url.fragment
+                or "*" in str(url)
+            ):
+                raise ValueError("CORS requires exact HTTP origins")
+        return origins
+
+    @property
+    def broker_url(self) -> str:
+        from urllib.parse import quote
+
+        password = quote(self.redis_password.get_secret_value(), safe="")
+        return f"redis://:{password}@{self.redis_host}:{self.redis_port}/0"

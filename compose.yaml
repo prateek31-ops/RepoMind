@@ -1,0 +1,145 @@
+name: repomind
+
+x-runtime: &runtime
+  build:
+    context: backend
+    target: runtime
+  init: true
+  read_only: true
+  tmpfs: [/tmp:size=16m]
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  mem_limit: 320m
+  stop_grace_period: 25s
+
+x-settings: &settings
+  RM_DB_PASSWORD: ${RM_APP_PASSWORD:?provide app password}
+  RM_REDIS_PASSWORD: ${RM_REDIS_PASSWORD:?provide Redis password}
+
+x-deps: &deps
+  migrate:
+    condition: service_completed_successfully
+  redis:
+    condition: service_healthy
+
+x-health: &health
+  interval: 10s
+  timeout: 5s
+  retries: 6
+  start_period: 10s
+  start_interval: 2s
+
+services:
+  db:
+    image: pgvector/pgvector:1.0.0-pg17-bookworm@sha256:0a878d7e36210c23fc5a08d526a399a0c27726ac33e739e3dbfc78f5dea106ba
+    environment:
+      POSTGRES_DB: repomind
+      POSTGRES_PASSWORD: ${RM_ADMIN_PASSWORD:?provide admin password}
+      RM_MIGRATION_PASSWORD: ${RM_MIGRATION_PASSWORD:?provide migration password}
+      RM_APP_PASSWORD: ${RM_APP_PASSWORD:?provide app password}
+    command: [postgres, -c, shared_buffers=64MB, -c, work_mem=2MB, -c, max_connections=25, -c, max_parallel_workers=0]
+    mem_limit: 384m
+    volumes:
+      - postgres:/var/lib/postgresql/data
+      - ./infra/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    networks: [private]
+    healthcheck:
+      <<: *health
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, postgres, -d, repomind]
+
+  redis:
+    image: redis:8-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
+    user: redis
+    environment:
+      REDISCLI_AUTH: ${RM_REDIS_PASSWORD:?provide Redis password}
+    command:
+      - sh
+      - -ec
+      - |
+        case "$$REDISCLI_AUTH" in *[!0-9a-fA-F]*|'') echo 'Expected a hex Redis password' >&2; exit 1;; esac
+        umask 077
+        printf 'requirepass %s\n' "$$REDISCLI_AUTH" > /tmp/redis.conf
+        exec redis-server /tmp/redis.conf --maxmemory 48mb --maxmemory-policy noeviction --save "" --appendonly no
+    mem_limit: 128m
+    networks: [private]
+    tmpfs: [/tmp:size=4m, /data:size=8m]
+    healthcheck:
+      <<: *health
+      test: [CMD-SHELL, "redis-cli ping | grep -qx PONG"]
+
+  migrate:
+    <<: *runtime
+    command: [alembic, upgrade, head]
+    environment:
+      RM_DB_USER: repomind_migrator
+      RM_DB_PASSWORD: ${RM_MIGRATION_PASSWORD:?provide migration password}
+    networks: [private]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    <<: *runtime
+    environment:
+      <<: *settings
+      RM_CORS_ORIGINS: "${RM_CORS_ORIGINS:-[]}"
+    ports: ["127.0.0.1:${RM_API_PORT:-8000}:8000"]
+    networks: [default, private]
+    depends_on: *deps
+    healthcheck:
+      <<: *health
+      test: [CMD, python, -c, "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health/ready',timeout=4)"]
+
+  worker:
+    <<: *runtime
+    command: [celery, -A, repomind.worker:app, worker, --loglevel=INFO, --without-gossip, --without-mingle]
+    environment:
+      <<: *settings
+      RM_WORKER_CONCURRENCY: ${RM_WORKER_CONCURRENCY:-1}
+    networks: [private]
+    depends_on: *deps
+    healthcheck:
+      <<: *health
+      interval: 45s
+      timeout: 12s
+      start_interval: 6s
+      test: [CMD-SHELL, 'celery -A repomind.worker:app inspect ping -d "celery@$$HOSTNAME" -t 4']
+
+  web:
+    build:
+      context: web
+      target: dev
+    init: true
+    mem_limit: 512m
+    environment:
+      API_TARGET: http://api:8000
+    ports: ["127.0.0.1:${RM_WEB_PORT:-5173}:5173"]
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      <<: *health
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:5173').then(r=>process.exit(r.ok?0:1))"]
+    develop:
+      watch:
+        - action: sync
+          path: ./web/src
+          target: /app/src
+        - action: rebuild
+          path: ./web/package-lock.json
+
+  test:
+    profiles: [tools]
+    build:
+      context: backend
+      target: test
+    environment: *settings
+    networks: [private]
+    mem_limit: 768m
+
+networks:
+  private:
+    internal: true
+
+volumes:
+  postgres:

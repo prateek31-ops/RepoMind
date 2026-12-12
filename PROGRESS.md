@@ -1,5 +1,13 @@
 # Implementation progress
 
+## Phase 1 — Reproducible foundation · 2026-12-12
+
+Implemented the Linux Python 3.12 API, Alembic migration, least-privilege PostgreSQL runtime, Redis broker, Celery probe, local Compose helper, web shell and GitHub Actions workflow. See [setup](docs/DEPLOYMENT.md), [verification](docs/TESTING.md) and [decision 0005](docs/decisions/0005-foundation.md).
+
+Local checks passed on Windows with Docker Desktop. Pytest passed 18 tests, Vitest passed 9, and Playwright passed 4 on desktop and mobile Edge viewports. Ruff, strict mypy, ESLint, Prettier, strict TypeScript and Vite builds passed. A new volume migrated to 0001_worker_probes. The vector extension reported 1.0.0 and orthogonal cosine distance 1. A real Redis outage produced 503 readiness while liveness stayed at 200. Recovery and worker delivery succeeded. GitHub-hosted CI has not run.
+
+No repository or identity endpoints, model downloads, evaluation results or external deployment. A clean-checkout rehearsal is the remaining Phase 1 release check.
+
 ## Phase 0 — Design and readiness · Completed 2026-12-12
 
 Scope is limited to planning, environment inspection, documentation and the directory scaffold. No application, schema migrations, live endpoints, model inference or benchmarks exist yet.
@@ -17,4 +25,4 @@ Scope is limited to planning, environment inspection, documentation and the dire
 
 Docker Desktop is installed but its WSL 2 distribution was stopped and the Linux engine was unreachable. The CLI was accessible by explicit path. Python 3.12 is absent on the host. Target Linux containers for Python and Celery. The small memory budget warrants measuring model fit separately. No full application dependency resolution, native grammar loading, container smoke tests or model runs have been attempted.
 
-Next recommended work is Phase 1, the reproducible foundation. Verify the Linux engine first, then lock and test the minimal API, worker, database, broker and web shell. Phase 1 has not started.
+This historical snapshot is superseded by the Phase 1 verification above.

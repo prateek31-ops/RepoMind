@@ -1,6 +1,23 @@
 # Database design
 
-Proposed PostgreSQL 17 schema, introduced incrementally by Alembic. Phase 0 creates no tables or migrations. Use UUID primary keys named `id` unless a composite key is given, UTC `timestamptz` for events, explicit foreign keys, non-null fields by default, checked status values and bounded JSONB only for versioned variable payloads. A question mark denotes a nullable field. U denotes a unique constraint.
+## Implemented schema
+
+PostgreSQL 17 initializes the vector extension and two login roles from [init.sql](../infra/init.sql) only on a new volume. The provisioning account stays in the database container. The migration role can create objects in public. The application role can read Alembic's revision and read, insert and update only the state and completion time of existing probes. It has no schema creation or migration update rights.
+
+[Revision 0001_worker_probes](../backend/migrations/versions/0001_worker_probes.py) exercises the vector operator before creating the only domain-independent operational relation. Alembic manages its own version table.
+
+| Column | Invariant |
+| --- | --- |
+| id | UUID primary key, also the Celery task ID |
+| state | Required varchar(12), constrained to queued, running, succeeded or failed |
+| queued_at | Required timestamptz with database time default, B-tree for newest-first status |
+| finished_at | Nullable timestamptz, present exactly for terminal states and never before queued_at |
+
+The worker locks a row before claiming it and uses a conditional terminal update. An expired or failed probe cannot overwrite a success. A client crash can leave an unfinished probe. There is no automatic cleanup or transactional outbox in Phase 1. Downgrading the initial migration discards check history and leaves the provisioned extension intact. Back up the volume first. Run `alembic check` and test the head against a clean volume after schema changes. Update the readiness revision with the migration.
+
+## Proposed product schema
+
+The tables below are future work. Use UUID primary keys named `id` unless a composite key is given, UTC `timestamptz` for events, explicit foreign keys, non-null fields by default, checked status values and bounded JSONB only for versioned variable payloads. A question mark denotes a nullable field. U denotes a unique constraint.
 
 ## Access and work coordination
 

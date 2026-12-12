@@ -1,23 +1,29 @@
 # RepoMind
 
-RepoMind is a planned code intelligence platform for answering questions about a repository, investigating issues, tracing change impact and reviewing pull requests with verifiable source references.
+RepoMind is a code intelligence platform in development. Phase 1 provides a working local stack, a responsive service status page and a real end-to-end worker check. Repository access, indexing and AI features are future phases.
 
-**Phase 0 contains design documents, a directory scaffold and documentation checks.** There is no application to launch, database to migrate or benchmark result to report yet.
+## Run locally
 
-## Start here
+Start Docker Desktop in Linux container mode. Use a terminal in the repository root with Python 3.12 or newer. The helper uses only the standard library on the host. Application Python runs inside Linux containers.
 
-- [Project scope](docs/PROJECT_SPEC.md) · [Phase plan and acceptance criteria](PLAN.md) · [Verified progress](PROGRESS.md)
-- [Architecture](docs/ARCHITECTURE.md) · [Database design](docs/DATABASE_DESIGN.md) · [API contracts](docs/API_CONTRACTS.md)
-- [Security](docs/SECURITY.md) · [Environment and compatibility](docs/DEPLOYMENT.md) · [Verification and evaluation](docs/TESTING.md)
-- [Architecture decisions](docs/decisions/README.md) · [Contributor instructions](AGENTS.md)
-
-## Check the scaffold
-
-From the repository root with Python 3.12 or newer, run the standard-library checks below. They require no containers or model downloads.
-
-```sh
-python -m unittest discover -s tests -v
-git diff --check
+```powershell
+python infra/compose.py config --quiet
+python infra/compose.py up -d --build --wait --wait-timeout 120
+python infra/smoke.py
 ```
 
-Phase 1 will establish the development runtime, real database and queue connectivity, health checks and continuous integration. See the plan for what qualifies as complete.
+Open [System status](http://127.0.0.1:5173), [API docs](http://127.0.0.1:8000/docs) or [readiness](http://127.0.0.1:8000/health/ready). The smoke check requests a real Celery task. Refresh the page to see its result.
+
+```powershell
+python infra/compose.py ps -a
+python infra/compose.py stop
+```
+
+Use the same up command to resume. The helper generates local credentials outside the checkout on first use. Preserve them with the database volume. No model, external account or paid service is required.
+
+## Project guide
+
+- [Setup, configuration and troubleshooting](docs/DEPLOYMENT.md) · [Test commands](docs/TESTING.md) · [Verified progress](PROGRESS.md)
+- [Scope](docs/PROJECT_SPEC.md) · [Plan and acceptance criteria](PLAN.md) · [Contributor instructions](AGENTS.md)
+- [Architecture](docs/ARCHITECTURE.md) · [Database](docs/DATABASE_DESIGN.md) · [API](docs/API_CONTRACTS.md)
+- [Security boundaries](docs/SECURITY.md) · [Decision records](docs/decisions/README.md)

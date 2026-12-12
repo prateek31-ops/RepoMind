@@ -1,6 +1,16 @@
 # Security design and risk register
 
-These are planned controls and negative test requirements. Phase 0 provides no live security enforcement. Apply them before enabling the corresponding data path. Treat local repositories as untrusted too.
+## Phase 1 boundary
+
+Run only on a trusted development machine. The browser and API ports bind to IPv4 loopback. PostgreSQL and Redis have no published ports. The private Compose network is internal. The API bridges it to the web network. The application and worker use a restricted database role, non-root users, read-only filesystems, dropped capabilities and no new privileges. The Vite process runs as node. CORS allows no cross-origin reads by default. The CLI validates settings through the same Python models as the API.
+
+Credentials are generated outside the repository. Keep that file private and preserve it with the volume. Environment variables are visible to privileged Docker users. Never share rendered Compose configuration, inspect output or raw environment dumps. Use `config --quiet` for validation. The application log formatter drops arbitrary message text, exception values, query strings and headers. HTTP exceptions omit inputs. Traces do not record automatic exception details. Docker engine logs and third-party startup banners are outside the formatter.
+
+The operator diagnostic accepts no browser input. Redis requires a password and Celery accepts only JSON. The status endpoint reveals only coarse checks and last probe state and timestamps. No authentication, repository authorization, TLS termination, production secret manager, API throttling, RLS, content screening or model integration exists yet. Keep services private. No repository data is handled.
+
+## Required before enabling later workflows
+
+The following are planned controls and negative tests. Treat local repositories as untrusted too.
 
 ## Identity and isolation
 

@@ -1,6 +1,22 @@
 # API contracts
 
-Proposed interfaces only. FastAPI will generate OpenAPI from strict Pydantic request and response types. Generate TypeScript clients from that schema and check compatibility in CI. HTTP JSON uses snake_case, UUIDs, UTC RFC 3339 timestamps, opaque cursors and one-based inclusive display lines. Use additive changes within `/api/v1`.
+## Implemented in Phase 1
+
+These read-only routes require no login and are for loopback use. See [the API factory](../backend/src/repomind/api.py) and generated `/openapi.json`, `/docs` and `/redoc` on the API port. The web client validates the status payload at runtime. An optional X-Request-ID UUID is echoed in canonical form. Invalid or absent IDs are replaced. Application responses include Cache-Control no-store.
+
+| GET route | Contract |
+| --- | --- |
+| /health/live | 200 with status alive, independent of external dependencies |
+| /health/ready | 200 with status ready when PostgreSQL, vector version and cosine operation, migration revision, probe table and authenticated Redis ping pass. Otherwise 503 with Retry-After 5 |
+| /api/v1/status | 200 with boolean database, vector, schema_current, redis and nullable last_probe. False means the check did not establish readiness, including a missing prerequisite |
+
+last_probe holds state, queued_at and nullable finished_at. Timestamps include a timezone. Null indicates no visible probe or an unavailable history. Worker liveness is separate from readiness. There is no public task submission route. The CLI is documented in [Deployment](DEPLOYMENT.md).
+
+Application errors use `application/problem+json` with type, title, status, code and request_id. The code is the lowercase HTTP status name. Validation errors omit input and internal failures omit exception details. Proxy and CORS preflight errors can originate outside these handlers.
+
+## Proposed interfaces for later phases
+
+Generate TypeScript clients from OpenAPI and check compatibility in CI as contracts grow. HTTP JSON uses snake_case, UUIDs, UTC RFC 3339 timestamps, opaque cursors and one-based inclusive display lines. Use additive changes within `/api/v1`.
 
 ## Access and transport
 

@@ -1,6 +1,7 @@
 # Local configuration, credentials and repository data
 .env
 .env.*
+*.env
 !.env.example
 *.pem
 *.key
