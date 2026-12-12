@@ -1,6 +1,6 @@
 # Implementation plan
 
-Each phase delivers a usable slice and updates [progress](PROGRESS.md). Phase 1 is the current authorization boundary. Later gates describe future work. Complete each gate with the relevant tests, lint and type checks in [Testing](docs/TESTING.md), current docs and decisions, then a verified local commit. Record failures and blocked checks explicitly.
+Each phase delivers a usable slice and updates [progress](PROGRESS.md). Phase 2 is the current authorization boundary. Later gates describe future work. Complete each gate with the relevant tests, lint and type checks in [Testing](docs/TESTING.md), current docs and decisions, then a verified local commit. Record failures and blocked checks explicitly.
 
 ## Phase 0 — Design and readiness
 
@@ -18,6 +18,7 @@ Each phase delivers a usable slice and updates [progress](PROGRESS.md). Phase 1 
 
 - Deliver authenticated sessions, CSRF protection, owner-managed grants, repository registration and settings, scoped credentials, quotas and an audit trail. Show real repositories and empty states.
 - Demonstrate that two users cannot see each other's records, including through direct IDs, connection reuse or revoked grants. Test owner invariants, duplicate creation, invalid origins, expiry and throttling. Migrate from Phase 1.
+- Verify independent accounts in desktop and mobile browsers. Exercise simultaneous owner departures, credential revocation, and PostgreSQL audit persistence. Keep GitHub and approved local registration metadata-only. See [decision 0006](docs/decisions/0006-identity.md).
 
 ## Phase 3 — Safe, incremental ingestion
 

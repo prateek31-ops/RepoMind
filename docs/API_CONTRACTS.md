@@ -1,5 +1,33 @@
 # API contracts
 
+## Phase 2 API
+
+All paths in this table are relative to /api/v1. Browser writes require an exact configured Origin. For POST, PUT and PATCH send application/json. Registration and login require X-RepoMind set to 1. For authenticated mutations send X-CSRF-Token from login or GET /me. The browser sends its HttpOnly cookie automatically on same-origin requests. No tokens belong in URLs.
+
+| Method and resource | Inputs and response |
+| --- | --- |
+| POST /users | email and password. Identical 202 accepted for new and duplicate valid submissions. No session or verification email |
+| POST /sessions | email and password. 201 sets a fresh cookie and returns id, email, email_verified false, expires_at and csrf_token. Unknown email and bad password produce the same 401 |
+| GET /me | 200 with the same account fields or 401 when absent, revoked, disabled or expired |
+| DELETE /sessions/current | 204 revokes the current session and expires its cookie |
+| POST /repositories | source_kind, source_locator, optional display_name and default_ref. 201 returns metadata with role owner |
+| GET /repositories | Filters q (literal case-insensitive name substring), source_kind and role. limit 1–100, default 20. Returns items and next_cursor |
+| GET R | Metadata for a member or one matching read credential |
+| PATCH R | One or both of display_name and default_ref. Use null to clear the branch. 200 updated metadata |
+| DELETE R | 204 archives immediately and revokes all associated keys. No hard deletion |
+| GET R/members | Owners see account UUIDs, roles and grant times in grant order |
+| PUT R/members/{user_id} | Body contains only role in owner, maintainer or viewer. 204 after atomic add or change |
+| DELETE R/members/{user_id} | 204 removes the grant. Last-owner changes return 409 |
+| GET R/credentials | Owners see active credential IDs, issuing account, scope and expiry |
+| POST R/credentials | Empty JSON object. 201 includes a one-time raw token. Scope and lifetime cannot be supplied |
+| DELETE R/credentials/{key_id} | 204 revokes a matching credential |
+
+R denotes /repositories/{repo_id}. A repository response contains id, display_name, source_kind, source_locator, default_ref, created_at, role and indexing_status. Status is always not_indexed in this phase. Credential access uses Authorization Bearer on GET R alone and reports viewer-level access. It never falls back to a browser session for a mismatched key.
+
+GitHub input must match https://github.com/owner/repository with optional .git suffix and trailing slash. Stored locators are lowercase owner/name. No credentials, query, fragment, custom port, encoded separators, extra paths or alternate protocols. Public visibility and existence are unchecked until ingestion. Local locators are allowlisted opaque IDs of 1–64 ASCII letters, digits, underscores or hyphens. No paths are accepted. Names are printable and limited to 80 characters. Branches use a restricted 120-character subset of Git refs.
+
+Lists sort by created_at and UUID descending. Return next_cursor unchanged, URL-encoded with the same filters. The cursor supplies only a timestamp and UUID ordering boundary. Every page rechecks grants and filters, independently of cursor contents. Reset it when changing filters. Missing, archived and unrelated records return 404. A prohibited operation on a visible record returns 403. Additional failures include 409 for duplicate or quota conflicts, 413 for oversized requests, 422 for invalid input, 429 for throttling and 503 for unavailable required stores. See the [permission matrix](SECURITY.md).
+
 ## Implemented in Phase 1
 
 These read-only routes require no login and are for loopback use. See [the API factory](../backend/src/repomind/api.py) and generated `/openapi.json`, `/docs` and `/redoc` on the API port. The web client validates the status payload at runtime. An optional X-Request-ID UUID is echoed in canonical form. Invalid or absent IDs are replaced. Application responses include Cache-Control no-store.
@@ -24,14 +52,10 @@ Use same-origin authenticated browser sessions with CSRF protection for mutation
 
 `GET /health/live` tests process responsiveness. `GET /health/ready` checks required database schema, extension and broker with deadlines. Return 200 or 503 with coarse status and no infrastructure details. Worker heartbeat and optional model availability appear in authenticated capability data.
 
-The following routes are relative to `/api/v1`. R abbreviates `/repositories/{repo_id}`. A viewer may read authorized snapshots and create private read-only analyses within quota. Editors may also index and draft reviews. Owners administer membership, repository policy and publication. Runs default to the creator and authorized owners. Approval requires a fresh human owner session.
+The following future routes are relative to `/api/v1`. R abbreviates `/repositories/{repo_id}`. A viewer may read authorized snapshots and create private read-only analyses within quota. Maintainers may also index and draft reviews. Owners administer membership, repository policy and publication. Runs default to the creator and authorized owners. Approval requires a fresh human owner session.
 
 | Method and path | Behavior |
 | --- | --- |
-| POST /sessions, DELETE /sessions/current, GET /me | Authenticate, revoke or return principal and capabilities |
-| GET /repositories, POST /repositories | Cursor list or create with GitHub owner/name or an approved local source ID. Creator becomes owner. Return 201 |
-| GET R, PATCH R, DELETE R | Metadata, policy/settings update, or 202 tombstone and purge |
-| GET R/members, PUT or DELETE R/members/{user_id} | Owner-managed grants |
 | GET R/branches, GET R/snapshots/{id} | Active pointers, commit, capabilities and coverage |
 | POST R/index-jobs, GET R/index-jobs, GET R/index-jobs/{id} | Queue a branch, list jobs or read stage, counts, skip reasons and safe errors |
 | POST R/index-jobs/{id}/cancel | Cooperative cancellation, 202 pending or 200 terminal |

@@ -1,6 +1,14 @@
 # System architecture
 
-## Running in Phase 1
+## Phase 2 identity and ownership
+
+The [identity router](../backend/src/repomind/identity.py) handles enrollment, authentication and logout. [Shared security code](../backend/src/repomind/security.py) enforces the request body budget, origin checks, digest lookup, session expiry and CSRF. The [repository router](../backend/src/repomind/repositories.py) centralizes authorization in access(), which joins the authenticated user to the requested repository. Metadata changes, grants, archival and credential revocation acquire a repository lock and re-read permissions. Authorization runs on every request and transaction-local context is reset on commit or rollback.
+
+React Router retains the public status page at /. A TanStack Query request to /me gates workspace routes. The server sets the session cookie. The CSRF value lives in memory. Private query keys include the user and request path. Sign-in and sign-out clear prior repository queries and notify other tabs without sharing secrets. Expiry timers, 401 handling, focus checks and foreground polling update the UI. A denied data request hides stale results. Revocation is enforced on the next backend call even before a screen refresh.
+
+The dashboard uses server-side filtering and cursor pagination. Repository details expose metadata edits to maintainers and owners, and account-ID grants and short-lived metadata keys to owners. Registration never resolves a filesystem path or contacts GitHub. See [decision 0006](decisions/0006-identity.md) and the [security matrix](SECURITY.md).
+
+## Running foundation from Phase 1
 
 The local stack has five long-lived services and one migration command. [Decision 0005](decisions/0005-foundation.md) covers implementation tradeoffs.
 
@@ -18,7 +26,7 @@ The operator command commits a queued probe before publishing its UUID. Celery a
 
 ## Target architecture
 
-The remaining sections describe the roadmap. Only the preceding subset is implemented. [Decisions](decisions/README.md) explain the tradeoffs. [Contracts](API_CONTRACTS.md) define client boundaries.
+The remaining sections describe the roadmap including future ingestion and AI components. [Decisions](decisions/README.md) explain the tradeoffs. [Contracts](API_CONTRACTS.md) define client boundaries.
 
 ## Components
 

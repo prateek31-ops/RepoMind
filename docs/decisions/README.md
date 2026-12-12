@@ -7,3 +7,4 @@ These decisions guide implementation. Supersede a record with a linked successor
 - [0003 · Retrieval and evidence](0003-retrieval.md)
 - [0004 · Agent authority and model access](0004-authority.md)
 - [0005 · Local foundation and diagnostics](0005-foundation.md)
+- [0006 · Browser identity and repository boundaries](0006-identity.md)

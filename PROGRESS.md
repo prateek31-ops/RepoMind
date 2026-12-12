@@ -1,5 +1,17 @@
 # Implementation progress
 
+## Phase 2 — Identity and repository ownership · Completed locally 2026-12-12
+
+Implemented registration, Argon2id login, expiring and revocable server sessions, CSRF protection, Redis throttling and database audit events. Added repository metadata, grants, scoped read credentials and archival. Browser routes use the same API with protected navigation, session expiry handling and responsive account and repository workflows. See [decision 0006](docs/decisions/0006-identity.md), [permissions](docs/SECURITY.md) and [contracts](docs/API_CONTRACTS.md).
+
+### Verification and limits
+
+- Passed 48 Pytest, nine Vitest, eight Playwright and five documentation tests. The [verification record](docs/TESTING.md) covers regression, role isolation, owner races, outage recovery and static checks. Production assets built locally. Hosted CI remains unverified.
+- Verified a pre-upgrade database dump inventory and retained all nine probe records when migrating the main volume to 0002_identity. Alembic reported no drift. The main database had no synthetic accounts or repositories. All five services were healthy, with approximately 537 MiB combined in an [idle sample](docs/DEPLOYMENT.md). The separate test project was stopped without deleting its volume.
+- Email remains unverified. No recovery flow, MFA, production TLS termination, automatic audit purge or tamper-proof storage. Local registration accepts only configured source identifiers. GitHub URLs are normalized without network access. No cloning, indexing, model downloads or external deployment.
+
+**Recommended next phase** is Phase 3, safe incremental ingestion, pending approval. Work stops at Phase 2.
+
 ## Phase 1 — Reproducible foundation · Completed locally 2026-12-12
 
 Implemented the Linux Python 3.12 API, Alembic migration, least-privilege PostgreSQL runtime, Redis broker, Celery probe, local Compose helper, web shell and GitHub Actions workflow. See [setup](docs/DEPLOYMENT.md), [verification](docs/TESTING.md) and [decision 0005](docs/decisions/0005-foundation.md).
@@ -13,7 +25,7 @@ Local checks passed on Windows with Docker Desktop. Pytest passed 18 tests, Vite
 - The [resource sample](docs/DEPLOYMENT.md) totaled roughly 512 MiB across the main containers. npm audit reported no known vulnerabilities. The PyPI metadata check found no active listed advisory for the 54 locked registry releases. These are point-in-time checks. Tracked files contained no generated local credentials or recognized private-key markers.
 - No repository or identity endpoints, model downloads, evaluation results or external deployment. OpenTelemetry hooks have no exporter. GitHub Actions is configured and awaits its first hosted run.
 
-**Next recommended phase** is Phase 2, identity and repository ownership. It has not started.
+Phase 1 was approved before Phase 2 began.
 
 ## Phase 0 — Design and readiness · Completed 2026-12-12
 

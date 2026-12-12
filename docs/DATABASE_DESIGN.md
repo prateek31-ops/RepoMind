@@ -15,6 +15,23 @@ PostgreSQL 17 initializes the vector extension and two login roles from [init.sq
 
 The worker locks a row before claiming it and uses a conditional terminal update. An expired or failed probe cannot overwrite a success. A client crash can leave an unfinished probe. There is no automatic cleanup or transactional outbox in Phase 1. Downgrading the initial migration discards check history and leaves the provisioned extension intact. Back up the volume first. Run `alembic check` and test the head against a clean volume after schema changes. Update the readiness revision with the migration.
 
+## Phase 2 identity schema
+
+[Migration 0002_identity](../backend/migrations/versions/0002_identity_access.py) adds six tables without replacing the existing probe or its history. [SQLAlchemy models](../backend/src/repomind/models.py) define the application mapping. UUID keys, timezone-aware timestamps, foreign keys and checked values are enforced in PostgreSQL. Hard deletes are restricted by foreign keys and the runtime role has no DELETE privilege except on memberships.
+
+| Table | Stored state and constraints |
+| --- | --- |
+| users | Unique normalized_email, password_hash, created_at and optional disabled_at. No verified-email claim |
+| sessions | User FK, unique SHA-256 token digest, created_at, indexed expires_at and optional revoked_at. Expiry must follow creation. User FK indexed |
+| repositories | Creator FK, source_kind checked to github/local, immutable locator, nonblank display_name, optional default_ref, created_at and deleted_at. Unique creator, kind and locator among unarchived rows. Composite time and UUID ordering index |
+| members | Composite repository and user PK with FKs, checked owner/maintainer/viewer role and granted_at. Reverse user and repository index |
+| credentials | Repository and issuer FKs, unique digest, fixed metadata:read scope, creation, checked expiry and nullable revocation time. Index by repository |
+| audit_events | Nullable actor and repository FKs, action, decision, resource_id, request_id and occurred_at. Indexes support actor or repository timelines and request correlation. A denied resource ID can refer to an absent target |
+
+The migration grants limited operations to repomind_app and enables row security on all six tables. Transaction-local settings select a login identifier, session digest, credential digest or actor. The runtime cannot update passwords, change repository creators, edit audit events or create schema objects. The migration owner retains privileged access. The rm_role helper joins active repositories and memberships with a fixed search path. Repository INSERT creates the initial owner in a trigger. The last-owner trigger also protects direct membership writes.
+
+Repository creation serializes quota checks by creator with a transaction-scoped advisory lock. The quota counts active records created by and still visible to that user. Changes to grants serialize on the repository row. Owner demotion or removal revokes their keys before the membership change. Archival preserves grant and audit history but hides the record and invalidates keys. Successful changes and their events commit together. Denials roll back work before separately committing an event. The migration downgrade discards Phase 2 data. Use a verified backup before any rollback.
+
 ## Proposed product schema
 
 The tables below are future work. Use UUID primary keys named `id` unless a composite key is given, UTC `timestamptz` for events, explicit foreign keys, non-null fields by default, checked status values and bounded JSONB only for versioned variable payloads. A question mark denotes a nullable field. U denotes a unique constraint.
@@ -23,18 +40,12 @@ The tables below are future work. Use UUID primary keys named `id` unless a comp
 
 | Table | Essential fields and constraints |
 | --- | --- |
-| users | normalized_email U, password_hash, disabled_at?, created_at |
-| sessions | user_id, token_digest U, csrf_digest, expires_at, revoked_at? |
-| repositories | created_by, source_kind, source_locator, display_name, default_ref, policy_version, provider_policy, deleted_at?, U(created_by, source_kind, source_locator) for live rows |
-| members | PK(repo_id, user_id), role in owner/editor/viewer, granted_at |
-| credentials | user_id, repo_id, audience, scopes, token_digest U, expires_at, revoked_at?. Store no provider secrets here |
 | branches | repo_id, name, desired_generation, active_snapshot_id?, U(repo_id, name) |
 | snapshots | repo_id, commit_oid, pipeline_digest, state, capabilities, embedding_profile_id?, created_at, ready_at?, U(repo_id, commit_oid, pipeline_digest) |
 | jobs | repo_id, actor_id, branch_id, generation, requested_ref, commit_oid?, snapshot_id?, state, stage, attempt, lease_epoch, lease_until?, processed, total?, skipped, bytes_read, cancel_requested_at?, error_code?, timestamps, U(branch_id, generation) |
 | job_events | PK(job_id, sequence), repo_id, state, stage, attempt, counts, safe_code?, occurred_at |
 | commands | repo_id, actor_id, operation, key, payload_digest, resource_id, expires_at, U(repo_id, actor_id, operation, key) |
 | outbox | repo_id, event_kind, aggregate_id, sequence, available_at, dispatched_at?, attempts, U(aggregate_id, event_kind, sequence) |
-| audit_events | repo_id, actor_id, action, resource_id, decision, request_id, occurred_at. Append only, no content |
 
 Lock the repository row for changes that could remove the last owner. Track ref names separately from commits. Validate full SHA-1 or SHA-256 hex OIDs with algorithm recorded. A local locator is an opaque registered source key. Public GitHub locators are canonical owner/name pairs.
 

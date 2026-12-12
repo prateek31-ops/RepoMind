@@ -1,10 +1,15 @@
 # Verification and evaluation
 
-## Phase 1 verification
+## Phase 2 verification and foundation regression
 
-Start with [local setup](DEPLOYMENT.md). Run from the project root. The test service is in the tools profile. Compose activates it when explicitly targeted. A new PostgreSQL volume exercises initialization and migration from empty. Repeated startup must preserve prior rows. Never reset an existing volume to test a fresh database.
+Start with [local setup](DEPLOYMENT.md). Use a separate PowerShell window in the project root for all commands below. The integration and browser tests leave synthetic accounts, audit rows and repositories. Isolate them in a separate Compose project with its own volume and ports. The tools profile activates when explicitly targeted. A new volume exercises initialization and migration from empty. Repeated startup must preserve prior rows. Never reset an existing volume to test a fresh database.
 
 ```powershell
+$env:COMPOSE_PROJECT_NAME="repomind-p2"
+$env:RM_WEB_PORT="15172"
+$env:RM_API_PORT="18002"
+$env:WEB_URL="http://127.0.0.1:15172"
+python infra/compose.py up -d --build --wait --wait-timeout 120
 python -m unittest discover -s tests -v
 python infra/compose.py build test
 python infra/compose.py run --rm --no-deps migrate alembic current --check-heads
@@ -36,6 +41,16 @@ Set-Location ..
 ```
 
 The build runs strict TypeScript before Vite. For Linux CI use npm, leave BROWSER_CHANNEL unset and run `npx --no-install playwright install --with-deps chromium` on the disposable runner before browser tests. The suite checks live API results through the proxy, both screen sizes, details, manual refresh, simulated request failure and recovery. Screenshots go into ignored test-results. For host Vite development stop the web container and use `npm.cmd run dev` in web. The API container must remain available.
+
+After testing, run `python infra/compose.py -p repomind-p2 down` from the root to stop the test project and retain its volume. Close that PowerShell window to discard the port and project overrides.
+
+### Local results on 2026-12-12
+
+- Pytest passed 48 cases in Linux Python 3.12. This includes 18 foundation cases, 16 source validation cases and 14 identity and authorization cases. Tests cover generic duplicate and invalid login responses, expiry, revocation, request limits, CSRF, throttling, quotas and audit redaction.
+- Real PostgreSQL and Redis tests exercised independent accounts, direct UUID substitution, forbidden elevation, revocation, scoped keys and tenant changes on a reused connection. When two owners concurrently removed or demoted themselves, each race produced one 204 and one 409 and kept a final owner.
+- Vitest passed nine tests. Playwright passed eight on desktop and mobile Edge viewports, including four existing status checks and four identity and repository workflows. Real browser contexts exercised separate accounts through the web proxy.
+- Five documentation checks passed. Ruff lint and format, strict mypy, Prettier, ESLint, strict TypeScript and the Vite production build passed locally. Hosted CI has not run.
+- Alembic reached 0002_identity and reported no schema drift. An existing installation retained all nine prior worker records. During a test Redis outage readiness returned 503 and liveness returned 200. Readiness recovered and a new Celery round trip succeeded.
 
 ### Locks and continuous integration
 

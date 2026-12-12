@@ -1,12 +1,32 @@
 # Security design and risk register
 
-## Phase 1 boundary
+## Phase 2 permission matrix
+
+| Action | Viewer | Maintainer | Owner |
+| --- | --- | --- | --- |
+| List and read granted metadata | Yes | Yes | Yes |
+| Update name and default branch | No | Yes | Yes |
+| List, grant, change and remove members | No | No | Yes |
+| Issue, list and revoke metadata keys | No | No | Yes |
+| Archive repository | No | No | Yes |
+
+Every signed-in account can create its own repository within quota. There is no global administrator. Public GitHub source does not make a workspace record public. Grant only to independently confirmed account UUIDs. Email ownership is unverified. A nonmember cannot distinguish a repository from an absent UUID. No role can remove the final owner. Metadata tokens permit one repository detail read operation only, for up to 24 hours. They cannot list repositories or grant privileges.
+
+## Threats and controls implemented
+
+- **Password theft and account discovery.** Normalize email with email-validator without DNS, trim whitespace and lowercase both parts. Require 15–128 characters, at least four distinct characters and a nonblank password. Argon2id uses randomized salts, 19 MiB, two iterations and one lane. Two hashing slots bound memory. Unknown users pay for a dummy verification. Valid new and duplicate registrations return the same 202. No email ownership, account recovery or MFA is provided.
+- **Session theft and CSRF.** Login rotates the presented session and returns a new 256-bit opaque host-only cookie. Only its digest is persisted. Expiry is absolute, eight hours by default. Logout revokes the current row. Disabled accounts are denied. HTTPS uses the __Host-repomind name, Secure, HttpOnly, SameSite Strict and path /. Only explicit loopback HTTP uses repomind_local without Secure. Every write checks Origin. Anonymous auth also needs a custom header. Session writes compare an HMAC-derived CSRF value in constant time. No credentials in localStorage. Use only trusted local services on the same host because cookies are not port-isolated.
+- **Abuse and failure.** Redis Lua counters allow 40 attempts per network peer and five per normalized account per 60-second fixed window, separately for registration and login. The Vite proxy can share a peer bucket across clients. Forwarded source headers are not trusted. Counters reset on broker loss. Redis failure blocks new logins and registration with 503. Existing PostgreSQL sessions can still be used and revoked. Required database failures return 503. Health remains independent. The API caps actual request bytes at 64 KiB and rejects unknown mutation fields. Default limits are 50 active visible creations per creator, 100 members and ten live keys per repository.
+- **Unauthorized access.** The API binds actor identity from the credential, checks membership and permission on each request, and rechecks after acquiring mutation locks. RLS isolates transaction contexts. Runtime grants and fixed SQL helpers add containment. Database and Docker access remain privileged. Read [the decision](decisions/0006-identity.md) for the trust assumptions.
+- **Audit privacy.** Record authentication outcomes, rotation and logout, throttling, repository writes, role transitions, key lifecycle and access denials. Store identifiers, controlled action names, decisions and timestamps. Anonymous failures have no actor. Denied resource IDs may be attacker-supplied. No password, cookie, bearer value, email, content or arbitrary exception text belongs in the audit table. The runtime cannot edit or delete events. Administrators can, so the log is not tamper-proof. The local database retains rows until operator maintenance. Restrict backups as personal data and establish a retention window, purge process and access review before external deployment.
+
+## Local infrastructure boundary
 
 Run only on a trusted development machine. The browser and API ports bind to IPv4 loopback. PostgreSQL and Redis have no published ports. The private Compose network is internal. The API bridges it to the web network. The application and worker use a restricted database role, non-root users, read-only filesystems, dropped capabilities and no new privileges. The Vite process runs as node. CORS allows no cross-origin reads by default. The CLI validates settings through the same Python models as the API.
 
 Credentials are generated outside the repository. Keep that file private and preserve it with the volume. Environment variables are visible to privileged Docker users. Never share rendered Compose configuration, inspect output or raw environment dumps. Use `config --quiet` for validation. The application log formatter drops arbitrary message text, exception values, query strings and headers. HTTP exceptions omit inputs. Traces do not record automatic exception details. Docker engine logs and third-party startup banners are outside the formatter.
 
-The operator diagnostic accepts no browser input. Redis requires a password and Celery accepts only JSON. The status endpoint reveals only coarse checks and last probe state and timestamps. No authentication, repository authorization, TLS termination, production secret manager, API throttling, RLS, content screening or model integration exists yet. Keep services private. No repository data is handled.
+The operator diagnostic accepts no browser input. Redis requires a password and Celery accepts only JSON. The status endpoint reveals only coarse checks and last probe state and timestamps. TLS termination, production secret management, content screening, generalized API quotas and model integration remain future work. Keep services private. Only repository metadata is handled.
 
 ## Required before enabling later workflows
 
@@ -14,7 +34,7 @@ The following are planned controls and negative tests. Treat local repositories 
 
 ## Identity and isolation
 
-- Start local-only with explicit first-owner bootstrap, Argon2id password hashing, opaque rotated sessions, Secure/HttpOnly/SameSite cookies over HTTPS, CSRF tokens and Origin checks. No default password or open registration. Rate-limit authentication by source and account. Use short-lived high-entropy scoped credentials for tools, storing only digests.
+- Keep self-service enrollment restricted to trusted local development. Configure an explicit enrollment policy and separate audience-specific credentials before enabling remote clients.
 - Check membership and action at each interface and service, including polling, file spans, graph traversal, search, cached results, external provider use and job resumption. Revoke access immediately on membership removal. Include repository, principal or permission version, snapshot and configuration in cache keys.
 - Use [PostgreSQL row security](https://www.postgresql.org/docs/17/ddl-rowsecurity.html) as a second layer. Deny missing identity, avoid owner and bypass roles and reset transaction-local state on every pooled connection. Give the relay access to routing metadata only.
 - Use same-origin defaults, explicit CORS allowlists, TLS across trust boundaries and redacted errors. Escape code and filenames. Sanitize Markdown, disallow raw HTML, remote images, active links with unsafe schemes and executable editor plugins. Follow [OWASP REST guidance](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html).

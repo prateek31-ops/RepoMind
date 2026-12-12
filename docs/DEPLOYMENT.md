@@ -18,6 +18,12 @@ The helper locates Docker on PATH or in the per-user Windows Desktop installatio
 
 A fresh PostgreSQL volume runs [init.sql](../infra/init.sql) to enable pgvector and provision roles. After PostgreSQL is healthy, the migrator runs once. Its expected status is Exited (0). The API and Celery require successful migration and healthy Redis. Web waits for API readiness. Open [web](http://127.0.0.1:5173/) and [API docs](http://127.0.0.1:8000/docs). No browser action can enqueue work. A blank worker history before the first check is expected.
 
+## Local accounts
+
+Open [registration](http://127.0.0.1:5173/register) and sign in through the same web origin. A fresh install has no default accounts. Use a unique passphrase of 15–128 characters with at least four distinct characters. Email is an unverified login name. To share a repository, privately confirm the recipient's account UUID from their signed-in workspace. See [permissions and limits](SECURITY.md).
+
+Before upgrading an existing installation, back up the PostgreSQL database outside the checkout. The migration to 0002_identity retains probe history. Protect the dump and credentials separately. An archive operation hides metadata and revokes keys while retaining database records.
+
 ## Routine operations
 
 ```powershell
@@ -48,20 +54,25 @@ All four credentials default to independently generated 256-bit hex values. Keep
 | RM_WORKER_CONCURRENCY | Host override, one prefork slot by default. Accepted range 1–8. Reassess memory and connection budgets before raising |
 | RM_CORS_ORIGINS | Host override, JSON array of exact HTTP origins. Empty by default. The same-origin Vite proxy requires no exceptions |
 | RM_API_PORT, RM_WEB_PORT | Host loopback ports 8000 and 5173. Set in the shell for both the helper and smoke script |
+| RM_WEB_ORIGIN | Application default https://localhost. Compose uses http://127.0.0.1 on the selected web port. HTTP is allowed only on localhost or 127.0.0.1 |
+| RM_ALLOW_REGISTRATION | False by default in the application. Local Compose enables self-registration. Set to false and recreate the API to close enrollment |
+| RM_LOCAL_SOURCES | JSON list of approved opaque source IDs, empty by default. For example set `$env:RM_LOCAL_SOURCES='["project-a"]'` before startup. No directories are mounted or read |
+| RM_SESSION_SECONDS | Absolute lifetime in seconds, default 28800, range 60–86400 |
+| RM_REPOSITORY_LIMIT | Active creations quota per account, default 50, range 1–1000 |
 | API_TARGET | Server-side Vite proxy target. Compose uses http://api:8000 and host Vite defaults to http://127.0.0.1:8000 |
 | WEB_URL, BROWSER_CHANNEL | Playwright base URL and optional browser channel. Defaults to local web and bundled Chromium |
 
 ## Resource budget
 
-One Docker stats sample after smoke and browser checks on the 8 GB Windows host follows. These numbers exclude Docker Desktop, WSL overhead and build peaks. They are not performance benchmarks.
+One Phase 2 Docker stats sample after the upgrade and smoke check on the 8 GB Windows host totaled about 537 MiB and 0.74% CPU. This idle sample excludes Docker Desktop, WSL overhead, the isolated test project and build peaks. Password hashing can use another 19 MiB per active hash, bounded to two concurrent hashes per API process.
 
 | Container | Memory sample | Limit |
 | --- | ---: | ---: |
-| PostgreSQL 17.12 with vector 1.0.0 | 66.61 MiB | 384 MiB |
-| Redis 8.12.2 | 5.09 MiB | 128 MiB |
-| FastAPI | 77.34 MiB | 320 MiB |
-| Celery | 131.20 MiB | 320 MiB |
-| Vite | 231.50 MiB | 512 MiB |
+| PostgreSQL 17.12 with vector 1.0.0 | 78.36 MiB | 384 MiB |
+| Redis 8.12.2 | 9.89 MiB | 128 MiB |
+| FastAPI | 78.66 MiB | 320 MiB |
+| Celery | 130.70 MiB | 320 MiB |
+| Vite | 238.90 MiB | 512 MiB |
 
 PostgreSQL limits connections to 25, shared buffers to 64 MiB and work memory to 2 MiB. Application pools hold at most two connections per engine with zero overflow. Redis caps data at 48 MiB with no eviction. Celery prefetches one per slot, has 10/15 second soft/hard task limits, two transient database retries and a 60 second visibility timeout. A probe waits up to 20 seconds after publication. These settings apply to diagnostics only. Revisit them before indexing. The tools profile runs a separate short-lived test container with a 768 MiB limit.
 
