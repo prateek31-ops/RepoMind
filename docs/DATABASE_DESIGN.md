@@ -1,0 +1,72 @@
+# Database design
+
+Proposed PostgreSQL 17 schema, introduced incrementally by Alembic. Phase 0 creates no tables or migrations. Use UUID primary keys named `id` unless a composite key is given, UTC `timestamptz` for events, explicit foreign keys, non-null fields by default, checked status values and bounded JSONB only for versioned variable payloads. A question mark denotes a nullable field. U denotes a unique constraint.
+
+## Access and work coordination
+
+| Table | Essential fields and constraints |
+| --- | --- |
+| users | normalized_email U, password_hash, disabled_at?, created_at |
+| sessions | user_id, token_digest U, csrf_digest, expires_at, revoked_at? |
+| repositories | created_by, source_kind, source_locator, display_name, default_ref, policy_version, provider_policy, deleted_at?, U(created_by, source_kind, source_locator) for live rows |
+| members | PK(repo_id, user_id), role in owner/editor/viewer, granted_at |
+| credentials | user_id, repo_id, audience, scopes, token_digest U, expires_at, revoked_at?. Store no provider secrets here |
+| branches | repo_id, name, desired_generation, active_snapshot_id?, U(repo_id, name) |
+| snapshots | repo_id, commit_oid, pipeline_digest, state, capabilities, embedding_profile_id?, created_at, ready_at?, U(repo_id, commit_oid, pipeline_digest) |
+| jobs | repo_id, actor_id, branch_id, generation, requested_ref, commit_oid?, snapshot_id?, state, stage, attempt, lease_epoch, lease_until?, processed, total?, skipped, bytes_read, cancel_requested_at?, error_code?, timestamps, U(branch_id, generation) |
+| job_events | PK(job_id, sequence), repo_id, state, stage, attempt, counts, safe_code?, occurred_at |
+| commands | repo_id, actor_id, operation, key, payload_digest, resource_id, expires_at, U(repo_id, actor_id, operation, key) |
+| outbox | repo_id, event_kind, aggregate_id, sequence, available_at, dispatched_at?, attempts, U(aggregate_id, event_kind, sequence) |
+| audit_events | repo_id, actor_id, action, resource_id, decision, request_id, occurred_at. Append only, no content |
+
+Lock the repository row for changes that could remove the last owner. Track ref names separately from commits. Validate full SHA-1 or SHA-256 hex OIDs with algorithm recorded. A local locator is an opaque registered source key. Public GitHub locators are canonical owner/name pairs.
+
+Create a partial unique index on snapshot_id for running jobs in the build stage. Other jobs targeting that snapshot wait on the build and publish their own branch pointer conditionally. Serialize snapshot creation by its unique key. A failed build can be reclaimed with a new lease epoch. Fence all staging writes by the current build owner and epoch. Keep a partial index on pending outbox entries by available time and on active jobs by lease expiry. Enqueue IDs only after the command transaction commits.
+
+## Source and retrieval
+
+All following repository artifacts include `repo_id`. Snapshot-specific rows also carry `snapshot_id`. Use composite foreign keys to unique parent tuples such as `(repo_id, snapshot_id, id)` so two individually valid IDs cannot form a cross-snapshot edge.
+
+| Table | Essential fields and constraints |
+| --- | --- |
+| contents | sanitized_sha256, text, byte_count, line_count, policy_digest, U(repo_id, sanitized_sha256, policy_digest) |
+| artifacts | content_id, language, extractor_digest, input_context_digest, diagnostics, U(repo_id, content_id, language, extractor_digest, input_context_digest) |
+| files | snapshot_id, path, git_blob_oid, artifact_id?, skip_code?, is_test, U(snapshot_id, path). Exactly one of artifact or skip reason for recorded entries |
+| symbols | artifact_id, parent_id?, qualified_name, kind, start_byte, end_byte, start_line, end_line, U(artifact_id, kind, start_byte, end_byte, qualified_name) |
+| references_raw | artifact_id, enclosing_symbol_id?, relation, specifier, target_name?, start_line, end_line. Unresolved syntactic evidence |
+| edges | snapshot_id, from_file_id, from_symbol_id?, to_file_id?, to_symbol_id?, reference_id, relation, resolution, rule, rationale, score?, U NULLS NOT DISTINCT(snapshot_id, from_file_id, reference_id, to_file_id, to_symbol_id, relation) |
+| chunks | artifact_id, ordinal, symbol_id?, start_byte, end_byte, start_line, end_line, token_count, tokenizer_digest, U(artifact_id, tokenizer_digest, ordinal) |
+| postings | PK(chunk_id, term), tf greater than zero. Index (repo_id, term, chunk_id) |
+| corpus_stats | PK(snapshot_id, tokenizer_digest), chunk_count, avg_length |
+| term_stats | PK(snapshot_id, tokenizer_digest, term), document_frequency |
+| embedding_profiles | model_id, immutable_revision, dimensions, preprocessing_digest, distance_metric, U(model_id, immutable_revision, preprocessing_digest, dimensions, distance_metric). Global public configuration |
+| embeddings | profile_id, input_digest, value vector, U(repo_id, profile_id, input_digest) |
+| chunk_embeddings | PK(chunk_id, profile_id), embedding_id. Enforce matching repository and profile |
+
+Use the tuple `(snapshot_id, file_id, chunk_id)` as the result identity. A shared artifact in two paths produces two documents for BM25. Join through the authorized manifest before ranking. Count document frequency by path and chunk. Include path-dependent extraction inputs in the context digest. When an embedding includes a path, bind it via a path-specific artifact. Skipped content is never persisted. Aggregate sensitive skip reasons without storing revealing paths.
+
+Validate byte spans against the content length and require `1 <= start_line <= end_line`. Match each reference and symbol to its file's artifact using composite keys or constraint triggers. Exact and heuristic edges require a target. Unresolved references have none. Index both edge directions on snapshot, endpoint, relation and resolution. Index qualified names, artifact spans, and snapshot paths for prefix scans. Validate finite nonzero vectors and profile dimensions on insertion. Use exact cosine scans on one profile initially. A later HNSW index needs a measured recall case and a fixed-dimension expression or partition per profile.
+
+## Workflows and evaluation
+
+| Table | Essential fields and constraints |
+| --- | --- |
+| runs | repo_id, actor_id, kind, snapshot_id, state, screened_input, config_digest, budget, checkpoint_version, checkpoint, stop_reason?, started_at, ended_at? |
+| run_steps | PK(run_id, sequence), action, arguments_digest, status, latency_ms, evidence_ids, safe_error_code? |
+| evidence | repo_id, run_id, snapshot_id, file_id, chunk_id?, start_line, end_line, span_digest, side?, U(run_id, file_id, start_line, end_line) |
+| investigations | run_id PK, issue_number?, issue_digest?, hypotheses, proposed_fixes, uncertainties |
+| reviews | run_id PK, repo_id, pr_number, base_snapshot_id, head_snapshot_id, diff_digest, draft_revision, payload_digest |
+| findings | review_id, dedup_key, category, severity, confidence, side, path, line, description, recommendation, U(review_id, dedup_key) |
+| finding_evidence | PK(finding_id, evidence_id). Both must belong to the same review run |
+| approvals | review_id, approver_id, draft_revision, head_oid, payload_digest, approved_at, expires_at, consumed_at?, revoked_at? |
+| publications | review_id, approval_id U, payload_digest, state, external_id?, attempted_at?, U(review_id, payload_digest) |
+| evaluation_runs | repo_id, snapshot_id, dataset_digest, code_revision, configuration, hardware, seed, state, started_at, finished_at? |
+| measurements | evaluation_run_id, case_id, mode, repetition, metric, value?, unit, missing_reason?, artifact_digest?, U(evaluation_run_id, case_id, mode, repetition, metric) |
+
+Index runs and jobs by repository and descending creation time plus ID. Enforce nonnegative durations and confidence in [0,1] when supplied. A missing measurement needs a reason. Restrict evidence to the run snapshot or its review's frozen sides. Reject dangling evidence before completing a run.
+
+## Isolation, migrations and retention
+
+- Enable row-level security on repository tables, including join tables through their parents. Use a non-owner runtime role without bypass privileges, transaction-local identity, explicit membership predicates and deny-by-default policies. Use a narrowly scoped membership lookup to avoid recursive policies. Separate migration and relay privileges. Exercise isolation with pooled connections.
+- Apply the vector extension with a provisioning role before dependent migrations. Check extension version and migration head on readiness. Add schema by phase, backfill before tightening constraints, test upgrade from the previous revision and rehearse restore for irreversible changes.
+- Pin active, in-flight and cited snapshots. Garbage-collect superseded snapshots after the configured retention period, then unreferenced artifacts in bounded transactions. Repository deletion revokes access first, cancels pending work and purges derived data, caches, traces and credentials. Retain only non-content audit records per policy. Secret discovery takes precedence over historical citation availability. Return unavailable evidence after purge.

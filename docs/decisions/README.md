@@ -1,0 +1,8 @@
+# Architecture decision records
+
+These decisions guide implementation. Supersede a record with a linked successor when measurements or requirements change.
+
+- [0001 · Runtime and process boundaries](0001-runtime.md)
+- [0002 · Immutable snapshots and idempotency](0002-snapshots.md)
+- [0003 · Retrieval and evidence](0003-retrieval.md)
+- [0004 · Agent authority and model access](0004-authority.md)

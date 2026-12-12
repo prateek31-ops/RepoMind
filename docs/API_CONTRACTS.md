@@ -1,0 +1,58 @@
+# API contracts
+
+Proposed interfaces only. FastAPI will generate OpenAPI from strict Pydantic request and response types. Generate TypeScript clients from that schema and check compatibility in CI. HTTP JSON uses snake_case, UUIDs, UTC RFC 3339 timestamps, opaque cursors and one-based inclusive display lines. Use additive changes within `/api/v1`.
+
+## Access and transport
+
+Use same-origin authenticated browser sessions with CSRF protection for mutations. Scoped service credentials never grant interactive approval. Resolve the principal from authentication. Reject unknown fields, caller-supplied identity, source roots and provider URLs. Apply [security controls](SECURITY.md) before queries, cache hits, job submission and every tool call.
+
+`GET /health/live` tests process responsiveness. `GET /health/ready` checks required database schema, extension and broker with deadlines. Return 200 or 503 with coarse status and no infrastructure details. Worker heartbeat and optional model availability appear in authenticated capability data.
+
+The following routes are relative to `/api/v1`. R abbreviates `/repositories/{repo_id}`. A viewer may read authorized snapshots and create private read-only analyses within quota. Editors may also index and draft reviews. Owners administer membership, repository policy and publication. Runs default to the creator and authorized owners. Approval requires a fresh human owner session.
+
+| Method and path | Behavior |
+| --- | --- |
+| POST /sessions, DELETE /sessions/current, GET /me | Authenticate, revoke or return principal and capabilities |
+| GET /repositories, POST /repositories | Cursor list or create with GitHub owner/name or an approved local source ID. Creator becomes owner. Return 201 |
+| GET R, PATCH R, DELETE R | Metadata, policy/settings update, or 202 tombstone and purge |
+| GET R/members, PUT or DELETE R/members/{user_id} | Owner-managed grants |
+| GET R/branches, GET R/snapshots/{id} | Active pointers, commit, capabilities and coverage |
+| POST R/index-jobs, GET R/index-jobs, GET R/index-jobs/{id} | Queue a branch, list jobs or read stage, counts, skip reasons and safe errors |
+| POST R/index-jobs/{id}/cancel | Cooperative cancellation, 202 pending or 200 terminal |
+| GET R/files, GET R/files/{id}/lines | Snapshot tree by prefix or bounded line range using a file ID |
+| GET R/symbols, GET R/dependencies | Qualified name lookup or traversal by file/symbol, direction, depth and edge class |
+| POST R/search | Query, snapshot, mode, top_k and filters. Return ranked spans, effective mode and diagnostics |
+| POST R/runs, GET R/runs/{id}, GET R/runs/{id}/steps | Start and inspect question, investigation, impact or review workflows |
+| POST R/runs/{id}/cancel | Stop future steps and preserve safe partial results |
+| GET R/reviews/{id}, PATCH R/reviews/{id} | Read findings or edit a draft with If-Match. Invalidate prior approval |
+| POST R/reviews/{id}/approvals, POST R/reviews/{id}/publications | Confirm exact draft revision, head and digest, then request separate publication with approval ID |
+| GET R/evaluations, GET R/evaluations/{id} | Read run metadata, measured metrics, case counts and missing reasons |
+
+## Request and result shapes
+
+- **Index** accepts a validated branch name. Resolve to a commit once, never accept shell arguments. Respond 202 with job ID, state and Location for polling. Include snapshot ID after resolution. Report null totals while unknown.
+- **Search** requires snapshot ID, a 1–2,000 character screened query and a mode in `keyword | vector | hybrid | dependency_hybrid`. Default top_k is 10, maximum 50. Filters include path prefix, languages, symbol kinds and include_tests. Return hits with file ID, chunk ID, excerpt, citation, per-list ranks and graph rationale where applicable. Reject unavailable modes with 409 unless explicit fallback is requested.
+- **Citation** contains repository ID, snapshot ID, commit OID, file ID, path, start_line, end_line and span digest. Read with the same snapshot and file IDs. Return only authorized, screened content. Missing evidence never resolves against a newer branch.
+- **Run** is a discriminated union. Question takes text and snapshot. Investigation takes exactly one of bug text or same-repository issue number plus snapshot. Impact takes snapshot and changed file or symbol IDs. Review takes a same-repository PR number and freezes base/head OIDs before analysis. Return 202 and a run URL. States are queued, running, completed, partial, failed or cancelled.
+- **Result** includes stop reason, evidence, coverage limits and typed output. Hypotheses carry uncertainty and fix suggestions. Impact items include ordered edge paths and inferred status. Findings require category, severity, confidence, base/head side, path, line, explanation, recommendation and evidence IDs. Diff locations are verified against the pinned side.
+- **Steps** include sequence, tool name, status, duration, evidence IDs and safe error codes. Never return hidden reasoning, credentials or raw model prompts.
+
+## Reliability and errors
+
+Require an Idempotency-Key on index, run, approval and publication commands. Within 24 hours replay the same resource for a matching actor, repository, operation, key and body digest. Reject changed bodies with 409. Publication uniqueness outlives key expiry. Cap page size at 100 and bind cursors to query, snapshot and stable order. Honor Retry-After for polling and throttling.
+
+Use `application/problem+json` with type, title, status, stable code, request_id and optional field errors without input values. Return 401 for absent authentication, 404 for inaccessible objects, 403 for disallowed actions on visible resources, 409 for stale state, 412 for failed preconditions, 413 for oversize, 422 for invalid fields, 429 for limits and 503 for unavailable dependencies. An accepted operation reports later failures in job state.
+
+## MCP adapter
+
+Start with local stdio and a short-lived, revocable RepoMind credential supplied by the trusted host outside tool arguments. Require audience `repomind-mcp`, repository grant and matching read scope. Use strict schemas with the same snapshot, pagination and traversal limits. No arbitrary filesystem paths or raw database queries.
+
+| Tool | Inputs beyond repository and snapshot | Scope |
+| --- | --- | --- |
+| search_code | query, filters, mode, top_k | search:read |
+| find_symbol | name, language, cursor | symbols:read |
+| read_file | file_id, start_line, end_line | files:read |
+| get_dependencies | seed_id, direction, depth, edge_types | graph:read |
+| analyze_impact | changed_ids, depth | graph:read |
+
+Return screened structured results and explicit truncation. Require files:read for source excerpts. Impact uses bounded synchronous graph traversal with no model call or persistent workflow creation. No write or publisher capabilities. Remote HTTP transport is deferred pending the [MCP authorization requirements](https://modelcontextprotocol.io/specification/latest/basic/authorization) including protected resource metadata and audience checks.
