@@ -1,0 +1,451 @@
+/* Shared controls for account and repository management. */
+.workspace-heading .source-name {
+  margin-bottom: 0;
+}
+.workspace-heading > div {
+  min-width: 0;
+}
+.workspace-heading .primary {
+  flex-shrink: 0;
+}
+.nav-login,
+.primary,
+.danger,
+.signout button,
+.back,
+.index-state,
+.pager,
+.actions,
+.account-id {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+.nav-login,
+.primary,
+.danger {
+  min-height: 40px;
+  border-radius: 9px;
+  font-weight: 590;
+  font-size: 14px;
+  padding: 9px 17px;
+}
+.primary,
+.nav-login {
+  color: #17230e;
+  background: var(--lime);
+}
+.primary:hover,
+.nav-login:hover {
+  color: #0d1407;
+  background: #d1ffa1;
+}
+.danger,
+.remove {
+  color: #ffaba3;
+}
+.danger {
+  background: #2a1c1c;
+  border: 1px solid #543533;
+}
+.signout {
+  position: relative;
+}
+.signout button {
+  font-size: 14px;
+  color: var(--soft);
+}
+.signout p {
+  position: absolute;
+  right: 0;
+  top: 32px;
+  width: 180px;
+  background: #302219;
+  padding: 10px;
+  z-index: 1;
+}
+.auth-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  max-width: 920px;
+  margin: clamp(36px, 10vh, 110px) auto;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  background: #161a1b;
+}
+.auth-art {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 50% 47%, #2a4226, transparent 68%), #131e18;
+  overflow: hidden;
+}
+.auth-art img {
+  width: 150%;
+  max-width: none;
+  transform: translateX(-3%);
+}
+.auth-form {
+  padding: 46px;
+}
+.fields,
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.fields label {
+  display: block;
+  color: #e2e7e6;
+  font-size: 14px;
+  font-weight: 535;
+}
+small {
+  display: block;
+  color: var(--soft);
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 400;
+}
+input,
+select {
+  min-width: 0;
+  background: #101314;
+  border: 1px solid #373e40;
+  color: #f0f4f4;
+  border-radius: 8px;
+  padding: 11px 12px;
+  font-size: 14px;
+  font-weight: 430;
+}
+input::placeholder {
+  color: #899294;
+}
+.fields input,
+.fields select {
+  width: 100%;
+  margin-top: 7px;
+}
+.password,
+.search {
+  position: relative;
+}
+.password input {
+  padding-right: 44px;
+}
+.icon,
+.search svg {
+  position: absolute;
+  top: 50%;
+  color: var(--soft);
+}
+.icon {
+  right: 12px;
+  transform: translateY(-32%);
+}
+.search svg {
+  left: 14px;
+  transform: translateY(-50%);
+}
+.search {
+  flex: 1;
+  min-width: 0;
+}
+.search input {
+  padding-left: 40px;
+  width: 100%;
+}
+.notice {
+  border: 1px solid var(--border);
+  padding: 15px;
+  background: #1b271d;
+  border-radius: 9px;
+  margin: 18px 0;
+}
+.auth-form p,
+.form-body p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+.auth-form h1,
+.narrow h1 {
+  margin-bottom: 6px;
+}
+.toolbar,
+.repo-row,
+.grant,
+.member {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.toolbar {
+  margin-bottom: 18px;
+}
+.repo-row,
+.empty {
+  padding: 22px 24px;
+}
+.repo-row + .repo-row,
+.member {
+  border-top: 1px solid var(--border);
+}
+.repo-row:hover {
+  background: #1c2222;
+}
+.repo-name,
+.member code {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.repo-name small {
+  margin-top: 3px;
+}
+.repo-row .tile {
+  color: var(--lime);
+}
+.repo-row .pill,
+.repo-title .pill {
+  color: #c9d8ca;
+}
+.empty {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  padding: 75px 20px;
+  color: var(--soft);
+  font-size: 14px;
+}
+.empty h2 {
+  border: none;
+  padding: 18px 0 6px;
+  color: white;
+  font-size: 21px;
+  letter-spacing: -0.6px;
+}
+.account-id,
+.pager {
+  display: flex;
+  color: var(--soft);
+  font-size: 13px;
+  margin: 25px 0;
+  flex-wrap: wrap;
+}
+.account-id {
+  justify-content: flex-start;
+  padding-bottom: 25px;
+}
+.account-id code,
+.member code,
+.keys code {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  color: #d8dfdc;
+}
+.account-id button {
+  padding: 5px;
+}
+.narrow {
+  width: min(100%, 590px);
+  margin: 0 auto 60px;
+}
+.back {
+  color: var(--soft);
+  margin: 34px 0 20px;
+  font-size: 14px;
+}
+.form-body {
+  padding: 24px;
+}
+.narrow .panel {
+  margin-top: 24px;
+}
+.repo-title h1,
+.source-name {
+  overflow-wrap: anywhere;
+}
+.repo-title svg,
+.repo-title span,
+.repo-row svg,
+.repo-row .tile {
+  flex-shrink: 0;
+}
+.source-name {
+  margin: 5px 0 26px;
+}
+.repo-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
+  gap: 22px;
+  margin-bottom: 28px;
+}
+.index-state {
+  color: var(--soft);
+  margin-bottom: 19px;
+}
+.grant {
+  margin: 16px 0 22px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.grant input {
+  flex: 1;
+  min-width: 120px;
+}
+.member {
+  padding: 14px 0;
+  flex-wrap: wrap;
+}
+.member:last-child {
+  padding-bottom: 0;
+}
+.member select,
+.grant select {
+  font-size: 13px;
+}
+.remove,
+.actions button {
+  font-size: 13px;
+}
+.actions {
+  margin-top: 14px;
+}
+.keys summary {
+  font-weight: 580;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.keys summary:after {
+  content: "+";
+  color: var(--lime);
+  font-size: 20px;
+}
+.keys[open] summary:after {
+  content: "−";
+}
+.keys .form-body {
+  padding-top: 0;
+}
+.keys .refresh {
+  margin: 15px 0;
+}
+.keys .notice code {
+  display: block;
+  margin: 10px 0;
+}
+.keys .notice button {
+  font-size: 13px;
+  color: var(--lime);
+}
+@media (max-width: 880px) {
+  header .wrap {
+    gap: 16px;
+  }
+  nav {
+    gap: 15px;
+    margin-left: 5px;
+  }
+  .repo-grid {
+    grid-template-columns: 1fr;
+  }
+  .auth-layout {
+    grid-template-columns: 0.75fr 1fr;
+  }
+  .auth-form {
+    padding: 32px;
+  }
+}
+@media (max-width: 720px) {
+  .auth-art,
+  .signout span,
+  nav a:last-child {
+    display: none;
+  }
+  .auth-layout {
+    grid-template-columns: 1fr;
+    max-width: 445px;
+  }
+  .auth-form {
+    padding: 26px;
+  }
+  nav {
+    margin-left: auto;
+  }
+  header .wrap > div {
+    margin-left: 0;
+  }
+  .workspace-heading {
+    flex-wrap: wrap;
+  }
+  .form-body {
+    padding: 18px;
+  }
+}
+@media (max-width: 570px) {
+  header .wrap {
+    height: auto;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0;
+    padding-top: 14px;
+  }
+  header nav {
+    grid-column: 1/3;
+    grid-row: 2;
+    margin: 0;
+    height: 48px;
+    justify-content: space-between;
+  }
+  header nav a:last-child,
+  .signout span {
+    display: flex;
+  }
+  header nav a {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .nav-login {
+    min-height: 32px;
+    font-size: 13px;
+    padding: 6px 12px;
+  }
+  .repo-row {
+    padding: 16px 12px;
+    gap: 9px;
+  }
+  .member code {
+    min-width: 100%;
+  }
+  .grant input {
+    min-width: 100%;
+  }
+  .grant > * {
+    flex: 1;
+  }
+  .toolbar {
+    gap: 6px;
+  }
+  .toolbar select {
+    width: 115px;
+  }
+  .repo-grid {
+    gap: 16px;
+  }
+  .account-id {
+    gap: 5px;
+  }
+  .account-id code {
+    font-size: 12px;
+  }
+  .account-id span {
+    width: 100%;
+  }
+  .repo-title {
+    flex-wrap: wrap;
+  }
+}

@@ -6,6 +6,13 @@ const target = process.env.API_TARGET ?? "http://127.0.0.1:8000";
 export default defineConfig({
   plugins: [react(), tailwind()],
   server: {
+    headers: {
+      "X-Frame-Options": "DENY",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Content-Security-Policy":
+        "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'",
+    },
     proxy: Object.fromEntries(
       ["/api/", "/health/", "/docs", "/openapi.json"].map((path) => [
         path,
