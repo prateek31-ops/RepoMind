@@ -1,5 +1,6 @@
+import asyncio
 from collections.abc import AsyncIterator
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, suppress
 from http import HTTPStatus
 from typing import Annotated, Literal
 
@@ -16,10 +17,11 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from repomind import identity, repositories
+from repomind import browsing, identity, repositories
 from repomind.config import Settings
 from repomind.database import open_engine
 from repomind.health import ServiceStatus, inspect_services
+from repomind.ingestion import relay
 from repomind.observability import configure_logs, correlate, logger
 from repomind.security import BodyLimit, get_session
 
@@ -97,13 +99,19 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             retry=Retry(NoBackoff(), 0),
         )
         app.state.engine, app.state.broker = engine, broker
+        task = asyncio.create_task(relay(engine)) if config.relay_enabled else None
         try:
             yield
         finally:
+            if task:
+                task.cancel()
+                with suppress(asyncio.CancelledError):
+                    await task
             broker.close()
             engine.dispose()
 
-    app = FastAPI(title="RepoMind", version="0.2.0", lifespan=lifespan)
+    app = FastAPI(title="RepoMind", version="0.3.0", lifespan=lifespan)
+    app.include_router(browsing.router)
     app.state.settings = config
     app.include_router(identity.router)
     app.include_router(repositories.router)

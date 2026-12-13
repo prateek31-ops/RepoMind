@@ -26,6 +26,20 @@ class DatabaseSettings(BaseSettings):
 
 
 class Settings(DatabaseSettings):
+    # Local IDs are registered separately. A mount alone never grants ingestion.
+    local_grants: dict[str, list[str]] = Field(default_factory=dict)
+    acquisition_bytes: int = Field(default=32 << 20, ge=1024, le=128 << 20)
+    max_entries: int = Field(default=5000, ge=1, le=10000)
+    max_file_bytes: int = Field(default=512 << 10, ge=1, le=1 << 20)
+    source_bytes: int = Field(default=8 << 20, ge=1, le=16 << 20)
+    response_bytes: int = Field(default=128 << 10, ge=8192, le=1 << 20)
+    max_depth: int = Field(default=32, ge=1, le=40)
+    ingestion_seconds: int = Field(default=180, ge=10, le=600)
+    network_seconds: int = Field(default=10, ge=1, le=20)
+    github_requests: int = Field(default=55, ge=1, le=200)
+    ingestion_retries: int = Field(default=2, ge=0, le=3)
+    source_excludes: list[str] = Field(default_factory=list)
+    relay_enabled: bool = False
     web_origin: HttpUrl = Field(default=HttpUrl("https://localhost"))
     allow_registration: bool = False
     session_seconds: int = Field(default=28800, ge=60, le=86400)

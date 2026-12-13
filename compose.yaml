@@ -13,6 +13,17 @@ x-runtime: &runtime
   stop_grace_period: 25s
 
 x-settings: &settings
+  RM_ACQUISITION_BYTES: ${RM_ACQUISITION_BYTES:-33554432}
+  RM_MAX_ENTRIES: ${RM_MAX_ENTRIES:-5000}
+  RM_MAX_FILE_BYTES: ${RM_MAX_FILE_BYTES:-524288}
+  RM_SOURCE_BYTES: ${RM_SOURCE_BYTES:-8388608}
+  RM_RESPONSE_BYTES: ${RM_RESPONSE_BYTES:-131072}
+  RM_MAX_DEPTH: ${RM_MAX_DEPTH:-32}
+  RM_INGESTION_SECONDS: ${RM_INGESTION_SECONDS:-180}
+  RM_NETWORK_SECONDS: ${RM_NETWORK_SECONDS:-10}
+  RM_GITHUB_REQUESTS: ${RM_GITHUB_REQUESTS:-55}
+  RM_INGESTION_RETRIES: ${RM_INGESTION_RETRIES:-2}
+  RM_SOURCE_EXCLUDES: "${RM_SOURCE_EXCLUDES:-[]}"
   RM_DB_PASSWORD: ${RM_APP_PASSWORD:?provide app password}
   RM_REDIS_PASSWORD: ${RM_REDIS_PASSWORD:?provide Redis password}
 
@@ -85,6 +96,7 @@ services:
       RM_CORS_ORIGINS: "${RM_CORS_ORIGINS:-[]}"
       RM_WEB_ORIGIN: "${RM_WEB_ORIGIN:-http://127.0.0.1:${RM_WEB_PORT:-5173}}"
       RM_ALLOW_REGISTRATION: "${RM_ALLOW_REGISTRATION:-true}"
+      RM_RELAY_ENABLED: "true"
       RM_LOCAL_SOURCES: "${RM_LOCAL_SOURCES:-[]}"
       RM_SESSION_SECONDS: "${RM_SESSION_SECONDS:-28800}"
       RM_REPOSITORY_LIMIT: "${RM_REPOSITORY_LIMIT:-50}"
@@ -97,11 +109,14 @@ services:
 
   worker:
     <<: *runtime
+    cpus: 1.0
+    tmpfs: ["/tmp:size=${RM_TEMP_MIB:-16}m,noexec,nosuid,nodev"]
     command: [celery, -A, repomind.worker:app, worker, --loglevel=INFO, --without-gossip, --without-mingle]
     environment:
       <<: *settings
       RM_WORKER_CONCURRENCY: ${RM_WORKER_CONCURRENCY:-1}
-    networks: [private]
+      RM_LOCAL_GRANTS: '${RM_LOCAL_GRANTS:-{}}'
+    networks: [private, acquisition]
     depends_on: *deps
     healthcheck:
       <<: *health
@@ -143,6 +158,7 @@ services:
     mem_limit: 768m
 
 networks:
+  acquisition: {}
   private:
     internal: true
 

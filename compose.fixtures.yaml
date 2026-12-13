@@ -1,0 +1,13 @@
+# Synthetic QA only. Never use this public fixture grant with personal sources.
+services:
+  api:
+    environment:
+      RM_LOCAL_SOURCES: '["sample","packed","small","medium"]'
+  worker:
+    environment:
+      RM_LOCAL_GRANTS: '{"sample":["*"],"packed":["*"],"small":["*"],"medium":["*"]}'
+    volumes:
+      - ./.local/phase3:/sources:ro
+  test:
+    volumes:
+      - ./.local/phase3:/sources:ro

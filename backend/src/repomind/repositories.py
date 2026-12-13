@@ -12,7 +12,8 @@ from sqlalchemy import func, insert, select, text, tuple_, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from repomind.models import Credential, Member, Repository, User
+from repomind.models import Credential, Job, Member, Repository, Snapshot, User
+from repomind.screening import sensitive
 from repomind.security import DB, Actor, audit, bind, config, current, deny, digest
 
 Role = Literal["owner", "maintainer", "viewer"]
@@ -50,7 +51,7 @@ class Metadata(BaseModel):
     @field_validator("display_name")
     @classmethod
     def printable(cls, value: str | None) -> str:
-        if not value or not value.isprintable():
+        if not value or not value.isprintable() or sensitive(value.encode()):
             raise ValueError("Invalid name")
         return value
 
@@ -60,6 +61,7 @@ class Metadata(BaseModel):
         if value and (
             not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9._/-]*", value)
             or ".." in value
+            or sensitive(value.encode())
             or any(
                 not part or part.startswith(".") or part.endswith((".lock", "."))
                 for part in value.split("/")
@@ -76,7 +78,9 @@ class Registration(Metadata):
     @field_validator("source_locator", mode="before")
     @classmethod
     def exact_source(cls, value: object) -> object:
-        if isinstance(value, str) and value != value.strip():
+        if isinstance(value, str) and (
+            value != value.strip() or sensitive(value.encode())
+        ):
             raise ValueError("Unexpected source whitespace")
         return value
 
@@ -89,7 +93,7 @@ class RepoView(BaseModel):
     default_ref: str | None
     created_at: datetime
     role: str
-    indexing_status: Literal["not_indexed"] = "not_indexed"
+    indexing_status: str = "not_indexed"
 
 
 class Page(BaseModel):
@@ -109,8 +113,24 @@ class MemberView(BaseModel):
     granted_at: datetime
 
 
-def view(repo: Repository, role: str) -> RepoView:
+def view(repo: Repository, role: str, db: Session | None = None) -> RepoView:
+    status = "not_indexed"
+    if db is not None:
+        bind(db, "repo", repo.id)
+        state = db.scalar(
+            select(Job.state)
+            .where(Job.repo_id == repo.id)
+            .order_by(Job.generation.desc())
+            .limit(1)
+        )
+        if state:
+            status = state
+            if state in ("completed", "failed", "cancelled") and db.scalar(
+                select(Snapshot.id).where(Snapshot.repo_id == repo.id).limit(1)
+            ):
+                status = "ready"
     return RepoView(
+        indexing_status=status,
         id=repo.id,
         display_name=repo.display_name,
         source_kind=repo.source_kind,
@@ -240,7 +260,7 @@ def listing(
             limit + 1
         )
     ).all()
-    items = [view(repo, member_role) for repo, member_role in rows[:limit]]
+    items = [view(repo, member_role, db) for repo, member_role in rows[:limit]]
     next_cursor = (
         f"{items[-1].created_at.isoformat()}|{items[-1].id}"
         if len(rows) > limit
@@ -253,7 +273,7 @@ def listing(
 def detail(repo_id: UUID, request: Request, db: DB) -> RepoView:
     auth = request.headers.get("authorization")
     if auth is None:
-        return view(*access(db, request, repo_id, current(request, db).user.id))
+        return view(*access(db, request, repo_id, current(request, db).user.id), db)
     if not re.fullmatch(r"Bearer rm_[A-Za-z0-9_-]{43}", auth):
         deny(db, request, 401, "credential.invalid")
     fingerprint = digest(auth[7:])
@@ -274,7 +294,7 @@ def detail(repo_id: UUID, request: Request, db: DB) -> RepoView:
     if not user or user.disabled_at:
         deny(db, request, 401, "credential.invalid")
     repo, _ = access(db, request, repo_id, key.user_id, "manage")
-    return view(repo, "viewer")
+    return view(repo, "viewer", db)
 
 
 @router.patch("/{repo_id}")
@@ -289,8 +309,9 @@ def edit(
     if "default_ref" in data.model_fields_set:
         repo.default_ref = data.default_ref
     audit(db, request, "repository.updated", actor.user.id, repo_id)
+    response = view(repo, role, db)
     db.commit()
-    return view(repo, role)
+    return response
 
 
 def revoke_keys(db: Session, repo_id: UUID, user: UUID | None = None) -> None:

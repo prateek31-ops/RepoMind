@@ -27,7 +27,7 @@ def test_schema_and_runtime_grants(engine: Engine) -> None:
     with engine.connect() as conn:
         assert (
             conn.scalar(text("SELECT version_num FROM alembic_version"))
-            == "0002_identity"
+            == "0003_ingestion"
         )
         assert conn.scalar(
             text("SELECT to_regclass('public.worker_probes') IS NOT NULL")

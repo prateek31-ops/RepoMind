@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 
 from repomind.config import Settings
 from repomind.database import WorkerProbe, open_engine
+from repomind.ingestion import execute
 from repomind.observability import configure_logs, logger
 
 
@@ -56,6 +57,19 @@ def process_probe(session: Session, probe_id: UUID) -> None:
             .where(WorkerProbe.id == probe_id, WorkerProbe.state == "running")
             .values(state="succeeded", finished_at=func.now())
         )
+
+
+@app.task(
+    name="repomind.ingest",
+    soft_time_limit=settings.ingestion_seconds,
+    time_limit=settings.ingestion_seconds + 5,
+)
+def ingest(identifier: str) -> None:
+    engine = open_engine(settings)
+    try:
+        execute(engine, settings, UUID(identifier))
+    finally:
+        engine.dispose()
 
 
 @app.task(

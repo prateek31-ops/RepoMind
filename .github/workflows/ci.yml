@@ -1,4 +1,4 @@
-name: Foundation
+name: RepoMind
 on: [push, pull_request]
 permissions:
   contents: read
@@ -9,6 +9,7 @@ jobs:
     timeout-minutes: 20
     env:
       COMPOSE_PARALLEL_LIMIT: "2"
+      COMPOSE_FILE: "compose.yaml:compose.fixtures.yaml"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -20,6 +21,7 @@ jobs:
       - name: Validate checkout and build
         run: |
           python3 -m unittest discover -s tests -v
+          python3 infra/fixtures.py
           python3 infra/compose.py config --quiet
           python3 infra/compose.py build api worker migrate web test
           python3 infra/compose.py up -d --wait --wait-timeout 120
@@ -28,7 +30,7 @@ jobs:
           python3 infra/compose.py run --rm --no-deps migrate alembic current --check-heads
           python3 infra/compose.py run --rm --no-deps migrate alembic check
           python3 infra/compose.py run --rm --no-deps test sh -ec 'ruff check . && ruff format --check . && mypy && pytest -p no:cacheprovider'
-          python3 infra/compose.py run --rm --no-deps -v "$PWD/infra:/tools:ro" -v "$PWD/tests:/checks:ro" test sh -ec 'ruff check /tools /checks && ruff format --check /tools /checks && mypy --strict /tools /checks'
+          python3 infra/compose.py run --rm --no-deps -v "$PWD/infra:/tools:ro" -v "$PWD/tests:/checks:ro" -v "$PWD/evals/runners:/runners:ro" test sh -ec 'ruff check /tools /checks /runners && ruff format --check /tools /checks /runners && mypy --strict /tools /checks /runners'
       - name: Verify outage and recovery
         run: python3 infra/smoke.py --outage
       - name: Web checks and browser smoke
