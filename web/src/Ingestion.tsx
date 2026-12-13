@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { api, client, type Account, type Repository } from "./client";
 import "./ingestion.css";
+import { Intelligence } from "./Intelligence";
 
 type Props = { user: Account; repo: Repository; path: string };
 type Page<T> = { items: T[]; next_offset: number | null };
@@ -307,6 +308,7 @@ export function Ingestion({ user, repo, path }: Props) {
                   user={user}
                   path={path + "/snapshots/" + recent.id}
                   info={recent}
+                  canWrite={canWrite && !active}
                 />
               </>
             ) : (
@@ -346,6 +348,7 @@ function Attempts({ user, path }: { user: Account; path: string }) {
 }
 
 function Snapshot({
+  canWrite,
   user,
   path,
   info,
@@ -353,9 +356,11 @@ function Snapshot({
   user: Account;
   path: string;
   info: Stats;
+  canWrite: boolean;
 }) {
   const [prefix, setPrefix] = useState("");
   const [file, setFile] = useState("");
+  const [line, setLine] = useState(1);
   const [offset, setOffset] = useState(0);
   const tree = useRecord<Page<Node>>(
     user,
@@ -398,7 +403,20 @@ function Snapshot({
           ))}
         </details>
       )}
-      <div className="crumbs">
+      <Intelligence
+        user={user}
+        path={path}
+        file={file}
+        canWrite={canWrite}
+        jump={(id, at) => {
+          setFile(id);
+          setLine(at);
+          document
+            .getElementById("pinned-source")
+            ?.scrollIntoView({ block: "start" });
+        }}
+      />
+      <div className="crumbs" id="pinned-source">
         <button onClick={() => open("")}>Files</button>
         {prefix
           .split("/")
@@ -427,7 +445,7 @@ function Snapshot({
                 key={node.name}
                 onClick={() =>
                   node.file_id
-                    ? setFile(node.file_id)
+                    ? (setLine(1), setFile(node.file_id))
                     : open(prefix + node.name + "/")
                 }
               >
@@ -448,7 +466,8 @@ function Snapshot({
           </nav>
           {file ? (
             <Viewer
-              key={file}
+              key={file + ":" + line}
+              line={line}
               user={user}
               path={path + "/files/" + file + "/content"}
             />
@@ -464,9 +483,20 @@ function Snapshot({
   );
 }
 
-function Viewer({ user, path }: { user: Account; path: string }) {
+function Viewer({
+  user,
+  path,
+  line,
+}: {
+  user: Account;
+  path: string;
+  line: number;
+}) {
   const [pages, setPages] = useState<number[]>([0]);
-  const result = useRecord<Source>(user, path + "?offset=" + pages.at(-1));
+  const result = useRecord<Source>(
+    user,
+    path + (pages.length === 1 ? "?line=" + line : "?offset=" + pages.at(-1)),
+  );
   if (result.isError) return <p role="alert">{result.error.message}</p>;
   if (result.isPending) return <p>Loading file…</p>;
   const data = result.data;
@@ -477,10 +507,14 @@ function Viewer({ user, path }: { user: Account; path: string }) {
       {data.text ? (
         <pre tabIndex={0} aria-label="Source code">
           <code>
-            {lines.map((line, i) => (
-              <span className="source-line" key={i}>
+            {lines.map((sourceLine, i) => (
+              <span
+                className="source-line"
+                data-selected={line === data.start_line + i}
+                key={i}
+              >
                 <span aria-hidden="true">{data.start_line + i}</span>
-                {line}
+                {sourceLine}
                 {"\n"}
               </span>
             ))}

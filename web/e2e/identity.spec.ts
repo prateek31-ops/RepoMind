@@ -169,3 +169,84 @@ test("owners manage metadata and grants across independent accounts", async ({
     await second.close();
   }
 });
+
+test("explore symbols, source evidence and dependency cycles", async ({
+  page,
+}, info) => {
+  test.setTimeout(100000);
+  await enroll(page);
+  await page.getByRole("link", { name: "Add repository" }).click();
+  await page.getByRole("combobox", { name: "Source" }).selectOption("local");
+  await page.getByLabel("Approved source ID").fill("project");
+  await page.getByRole("button", { name: "Register repository" }).click();
+  await page.getByLabel("Branch to ingest").fill("base");
+  await page.getByRole("button", { name: "Start ingestion" }).click();
+  const panel = page.getByRole("region", { name: "Code intelligence" });
+  const button = (name: string) =>
+    panel.getByRole("button", { name, exact: true });
+  await button("Analyze snapshot").click({ timeout: 35000 });
+  await expect(button("Analyze again")).toBeVisible({ timeout: 35000 });
+  await panel.getByLabel("Search symbols").fill("total");
+  await panel.getByLabel("Symbol kind").selectOption("function");
+  await panel.getByRole("button", { name: /total.*function/ }).click();
+  await expect(
+    page.getByLabel("Source code").locator("[data-selected=true]"),
+  ).toHaveText("4def total(price):");
+  const lines = page.getByLabel("Source code").locator(".source-line");
+  await expect(lines.nth(1)).toHaveText("5    log(price)");
+  const coords = await lines.evaluateAll((rows) =>
+    rows.map((row) => {
+      const { x, y } = row.getBoundingClientRect();
+      return { x, y };
+    }),
+  );
+  if (!coords[0] || !coords[1]) throw new Error("Missing source lines");
+  expect(coords[1].x).toBe(coords[0].x);
+  expect(coords[1].y).toBeGreaterThan(coords[0].y);
+  await button("File outline").click();
+  await expect(panel.getByText("total", { exact: true })).toBeVisible();
+  await button("Graph").click();
+  await panel
+    .getByRole("combobox", { name: "Relationship", exact: true })
+    .selectOption("imports");
+  await panel.getByLabel("Graph depth").selectOption("2");
+  const graph = panel.getByLabel("Dependency graph");
+  await expect(
+    graph.getByRole("button", { name: /audit.py.*Cycle/ }),
+  ).toBeVisible();
+  await expect(graph.locator("path[marker-end]").first()).toBeVisible();
+  await button("Incoming").click();
+  await expect(graph.getByRole("button", { name: /cli.py/ })).toBeVisible();
+  await graph.getByRole("button", { name: /audit.py/ }).click();
+  await expect(graph.getByRole("button", { pressed: true })).toContainText(
+    "audit.py",
+  );
+  await fits(page);
+  await page.screenshot({ path: info.outputPath("graph.png"), fullPage: true });
+  await button("Diagnostics").click();
+  await expect(panel.getByText(/broken.py/)).toBeVisible();
+  await button("Imports").click();
+  await panel.getByLabel("Resolution").selectOption("dynamic");
+  await expect(panel.getByText(/tools.js/).first()).toBeVisible();
+  await page.getByLabel("Branch to ingest").fill("main");
+  await page.getByRole("button", { name: "Start ingestion" }).click();
+  const snapshot = page.getByLabel("Select snapshot");
+  await expect(snapshot.locator("option:checked")).toContainText("main", {
+    timeout: 35000,
+  });
+  const id = await snapshot.inputValue();
+  const accepted = page.waitForResponse(
+    (r) =>
+      r.url().endsWith("/snapshots/" + id + "/analysis") &&
+      r.request().method() === "POST",
+  );
+  await button("Analyze snapshot").click({ timeout: 35000 });
+  expect((await accepted).status()).toBe(202);
+  await expect(panel.getByText("12 reused", { exact: true })).toBeVisible({
+    timeout: 35000,
+  });
+  await button("Imports").click();
+  await panel.getByLabel("Resolution").selectOption("unresolved");
+  await expect(panel.getByText(/export_not_found/)).toBeVisible();
+  await fits(page);
+});

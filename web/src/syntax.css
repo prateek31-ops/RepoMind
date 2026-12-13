@@ -1,0 +1,87 @@
+.syntax .ingest-row > strong:first-of-type {
+  margin-right: auto;
+}
+.syntax [aria-pressed="true"],
+.syntax-list button:hover,
+.diagram button:hover {
+  color: var(--lime);
+  background: #223022;
+}
+.syntax .ingest-row input {
+  flex: 2;
+  min-width: 0;
+}
+.syntax-list {
+  list-style: none;
+  max-height: 320px;
+  overflow: auto;
+  margin: 0;
+  padding: 0;
+}
+.syntax-list li {
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+}
+.syntax-list button {
+  display: block;
+  padding: 9px;
+  text-align: left;
+  min-width: 0;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+.syntax-list li > button:first-child {
+  flex: auto;
+}
+.syntax small {
+  display: block;
+  color: var(--soft);
+  font-size: 12px;
+  margin-top: 3px;
+}
+.syntax small svg {
+  display: inline;
+}
+.graph-scroll {
+  max-height: 440px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: auto;
+  background:
+    radial-gradient(#253030 1px, transparent 1px) 0 0/16px 16px,
+    #101415;
+}
+.diagram {
+  position: relative;
+  margin: auto;
+}
+.diagram button {
+  position: absolute;
+  width: 180px;
+  height: 46px;
+  border-radius: 8px;
+  background: #192222;
+  border: 1px solid #455350;
+  font: 13px monospace;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding: 5px 8px;
+}
+.diagram button[aria-pressed="true"] {
+  border-color: var(--lime);
+}
+.source-line {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+}
+.source-line[data-selected="true"] {
+  background: #273728;
+}
+#pinned-source {
+  scroll-margin-top: 72px;
+}
