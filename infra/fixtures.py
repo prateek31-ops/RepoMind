@@ -10,6 +10,45 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1] / ".local" / "phase3"
 
 
+def project() -> dict[str, bytes]:
+    return {
+        "billing/__init__.py": b"from .orders import total\n",
+        "billing/orders.py": b"from .rates import tax as vat\nfrom .audit import log\n\ndef total(price):\n    log(price)\n    return price + vat(price)\n",
+        "billing/rates.py": b"def tax(price):\n    return price / 5\n",
+        "billing/audit.py": b"from .orders import total\ndef log(price):\n    print(price)\n",
+        "cli.py": b"from billing.orders import total\nprint(total(12))\n",
+        "tsconfig.json": b'{"compilerOptions":{"paths":{"@ui/*":["ui/*"]}}}',
+        "ui/index.ts": b'export {Invoice} from "./invoice"\n',
+        "ui/model.ts": b"export interface Order { price: number }\n",
+        "ui/invoice.tsx": b'import type {Order} from "@ui/model"\nimport {format} from "./format"\nexport const Invoice = (order: Order) => <p>{format(order.price)}</p>\n',
+        "ui/format.js": b"export function format(value) {return String(value)}\n",
+        "app.jsx": b'import {Invoice} from "./ui"\nexport const App = () => <Invoice price={12}/>\n',
+        "tools.js": b'const ui = require("./ui"); require(plugin); import("./missing");\n',
+        "broken.py": b"def unfinished(\n",
+        "README.md": b"# Billing\n",
+    }
+
+
+def atlas(count: int) -> dict[str, bytes]:
+    files: dict[str, bytes] = {}
+    for i in range(count):
+        j = (i + 1) % count
+        files[f"rate{i}.py"] = (
+            f"from rate{j} import price{j}\n\n"
+            f"class Plan{i}:\n    def quote(self, value):\n        return price{j}(value)\n\n"
+            f"def price{i}(value):\n    return value * {i + 1}\n"
+        ).encode()
+        ext = ("js", "ts", "jsx", "tsx")[i % 4]
+        files[f"view{i}.{ext}"] = (
+            f'import {{format{j}}} from "./view{j}"\n'
+            f"export function format{i}(v) {{return String(v + {i})}}\n"
+            f"export const render{i} = v => "
+            + (f"<p>{{format{j}(v)}}</p>" if ext.endswith("x") else f"format{j}(v)")
+            + "\n"
+        ).encode()
+    return files
+
+
 def generate(folder: Path, count: int = 0, packed: bool = False) -> None:
     (folder / "objects" / "pack").mkdir(parents=True)
     (folder / "refs" / "heads").mkdir(parents=True)
@@ -55,6 +94,20 @@ def generate(folder: Path, count: int = 0, packed: bool = False) -> None:
         )
         return key
 
+    if folder.name == "project" or folder.name.startswith("atlas"):
+        files = project() if not count else atlas(count)
+        base = commit("base", files)
+        if count:
+            for path in list(files)[: count // 5]:
+                files[path] += b"\n"
+        else:
+            files["billing/ledger.py"] = files.pop("billing/audit.py")
+            del files["ui/format.js"]
+            files["billing/rates.py"] = b"def duty(price):\n    return price / 6\n"
+            files["billing/currency.py"] = b'CODE = "EUR"\n'
+        commit("main", files, base)
+        (folder / "HEAD").write_bytes(b"ref: refs/heads/main\n")
+        return
     files = {
         "src/hello.py": b"print('first')\n",
         "src/stable.py": b"answer = 42\n",
@@ -123,7 +176,15 @@ def generate(folder: Path, count: int = 0, packed: bool = False) -> None:
 
 if __name__ == "__main__":
     ROOT.mkdir(parents=True, exist_ok=True)
-    for name, count in (("sample", 0), ("packed", 0), ("small", 100), ("medium", 1000)):
+    for name, count in (
+        ("sample", 0),
+        ("packed", 0),
+        ("small", 100),
+        ("medium", 1000),
+        ("project", 0),
+        ("atlas20", 20),
+        ("atlas200", 200),
+    ):
         if (ROOT / name).exists():
             continue
         with tempfile.TemporaryDirectory(dir=ROOT.parent) as temp:

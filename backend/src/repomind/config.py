@@ -26,6 +26,16 @@ class DatabaseSettings(BaseSettings):
 
 
 class Settings(DatabaseSettings):
+    parse_bytes: int = Field(default=262144, ge=1024, le=524288)
+    parse_ms: int = Field(default=1500, ge=50, le=5000)
+    syntax_nodes: int = Field(default=40000, ge=50, le=100000)
+    syntax_depth: int = Field(default=128, ge=8, le=256)
+    symbols_per_file: int = Field(default=300, ge=1, le=500)
+    chunk_bytes: int = Field(default=2048, ge=128, le=8192)
+    chunks_per_file: int = Field(default=256, ge=1, le=512)
+    analysis_edges: int = Field(default=12000, ge=10, le=20000)
+    graph_depth: int = Field(default=5, ge=1, le=8)
+    graph_limit: int = Field(default=80, ge=2, le=150)
     # Local IDs are registered separately. A mount alone never grants ingestion.
     local_grants: dict[str, list[str]] = Field(default_factory=dict)
     acquisition_bytes: int = Field(default=32 << 20, ge=1024, le=128 << 20)

@@ -198,6 +198,7 @@ class File(Base):
             ["repo_id", "digest"], ["source_content.repo_id", "source_content.digest"]
         ),
         UniqueConstraint("repo_id", "snapshot_id", "path"),
+        UniqueConstraint("repo_id", "snapshot_id", "id", name="uq_manifest_identity"),
         CheckConstraint("size >= 0"),
     )
     id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
@@ -232,6 +233,13 @@ class Job(Base):
     __tablename__ = "index_jobs"
     __table_args__ = (
         ForeignKeyConstraint(
+            ["repo_id", "target_id"],
+            ["snapshots.repo_id", "snapshots.id"],
+            name="fk_analysis_target",
+        ),
+        UniqueConstraint("repo_id", "target_id", "id", name="uq_job_target"),
+        Index("ix_syntax_history", "repo_id", "target_id", "generation"),
+        ForeignKeyConstraint(
             ["repo_id", "snapshot_id"], ["snapshots.repo_id", "snapshots.id"]
         ),
         UniqueConstraint("repo_id", "id"),
@@ -254,6 +262,7 @@ class Job(Base):
     repo_id: Mapped[UUID] = mapped_column(ForeignKey("repositories.id"))
     actor_id: Mapped[UUID] = mapped_column(ForeignKey("users.id"))
     command: Mapped[UUID]
+    target_id: Mapped[UUID | None]
     request_digest: Mapped[str] = mapped_column(String(64))
     generation: Mapped[int]
     requested_ref: Mapped[str | None] = mapped_column(String(120))

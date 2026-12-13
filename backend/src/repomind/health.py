@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session
 
 from repomind.database import WorkerProbe
 
-REVISION = "0003_ingestion"
+REVISION = "0005_artifact_reads"
 
 
 class ProbeStatus(BaseModel):

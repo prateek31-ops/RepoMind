@@ -138,7 +138,7 @@ def claim(
         job.attempt += 1
         job.lease_until = now() + timedelta(seconds=LEASE)
         job.due = job.lease_until
-        job.state = "acquiring"
+        job.state = "parsing" if job.target_id else "acquiring"
         job.total = None
         job.done = 0
         job.error = None
@@ -368,7 +368,12 @@ def execute(engine: Engine, cfg: Settings, identifier: UUID) -> None:
             return
         job, repo = claimed
         try:
-            acquire(engine, cfg, job, repo)
+            if job.target_id:
+                from repomind.analysis import analyze
+
+                analyze(engine, cfg, job, repo)
+            else:
+                acquire(engine, cfg, job, repo)
         except LostLease:
             raise
         except Failure as exc:

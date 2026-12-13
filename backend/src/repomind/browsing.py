@@ -64,6 +64,7 @@ class Row(BaseModel):
 
 
 class JobInfo(Row):
+    target_id: UUID | None
     id: UUID
     requested_ref: str | None
     branch: str | None
@@ -128,8 +129,11 @@ def submit(
     key: UUID,
     command: Command,
     retry: UUID | None = None,
+    target: Snapshot | None = None,
 ) -> JobInfo:
-    fingerprint = digest(str(retry) + command.model_dump_json())
+    fingerprint = digest(
+        (str(target.id) if target else "") + str(retry) + command.model_dump_json()
+    )
     job = db.scalar(
         select(Job).where(
             Job.repo_id == repo.id, Job.actor_id == actor.user.id, Job.command == key
@@ -141,11 +145,13 @@ def submit(
     else:
         if retry:
             old = find_job(db, repo, retry)
-            if old.state != "failed":
+            if old.state != "failed" or old.target_id != (
+                target.id if target else None
+            ):
                 raise HTTPException(409)
             ref = old.requested_ref
         else:
-            ref = command.branch or repo.default_ref
+            ref = target.branch if target else command.branch or repo.default_ref
         if ref and sensitive(ref.encode()):
             raise HTTPException(422)
         latest = db.scalar(
@@ -161,13 +167,17 @@ def submit(
                 select(func.count())
                 .select_from(Job)
                 .where(
-                    Job.repo_id == repo.id, Job.created_at > now() - timedelta(hours=1)
+                    Job.repo_id == repo.id,
+                    Job.created_at > now() - timedelta(hours=1),
+                    Job.target_id.is_not(None) if target else Job.target_id.is_(None),
                 )
             )
             or 0
         ) >= 5:
             raise HTTPException(429, headers={"Retry-After": "3600"})
         job = Job(
+            target_id=target.id if target else None,
+            commit_oid=target.commit_oid if target else None,
             repo_id=repo.id,
             actor_id=actor.user.id,
             command=key,
@@ -180,7 +190,11 @@ def submit(
         audit(
             db,
             request,
-            "ingestion.retry" if retry else "ingestion.submitted",
+            "syntax.submitted"
+            if target
+            else "ingestion.retry"
+            if retry
+            else "ingestion.submitted",
             actor.user.id,
             repo.id,
             job.id,
@@ -233,7 +247,7 @@ def cancel(db: DB, request: Request, actor: Actor, repo: Repo, job_id: UUID) -> 
 def jobs(db: DB, repo: Repo, window: Paging) -> Page[JobInfo]:
     rows = db.scalars(
         select(Job)
-        .where(Job.repo_id == repo.id)
+        .where(Job.repo_id == repo.id, Job.target_id.is_(None))
         .order_by(Job.generation.desc())
         .offset(window.offset)
         .limit(window.limit + 1)
@@ -425,6 +439,7 @@ def content(
     record: Pinned,
     file_id: UUID,
     offset: int = Query(0, ge=0, le=1 << 20),
+    line: int | None = Query(None, ge=1, le=1 << 20),
 ) -> Source:
     row = db.execute(
         select(File.path, Content.data)
@@ -440,6 +455,11 @@ def content(
     if not row:
         raise HTTPException(404)
     data = bytes(row.data)
+    if line is not None:
+        if offset or line > data.count(b"\n") + 1:
+            raise HTTPException(422)
+        for _ in range(line - 1):
+            offset = data.index(b"\n", offset) + 1
     if offset > len(data) or (offset < len(data) and data[offset] & 192 == 128):
         raise HTTPException(422)
     # Leave room for UTF-8 path and metadata plus worst-case escapes in screened text.

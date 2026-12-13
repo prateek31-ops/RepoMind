@@ -119,7 +119,7 @@ def view(repo: Repository, role: str, db: Session | None = None) -> RepoView:
         bind(db, "repo", repo.id)
         state = db.scalar(
             select(Job.state)
-            .where(Job.repo_id == repo.id)
+            .where(Job.repo_id == repo.id, Job.target_id.is_(None))
             .order_by(Job.generation.desc())
             .limit(1)
         )
