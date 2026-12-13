@@ -1,5 +1,18 @@
 # Implementation progress
 
+## Phase 3 — Safe incremental repository ingestion · 2026-12-13
+
+Implemented authenticated asynchronous ingestion, GitHub and approved local Git object readers, filtering, immutable manifests, per-repository content reuse, branch pointers, job recovery and an authorized file explorer. [Implementation guide](docs/INGESTION.md), [ADR 0007](docs/decisions/0007-ingestion.md) and [benchmarks](docs/BENCHMARKS.md) preserve the design and measurements.
+
+### Verification and limits
+
+- Local verification covered 89 Pytest, nine Vitest, ten Playwright and five documentation tests, including all 70 earlier cases. Ruff, strict mypy, ESLint, Prettier, TypeScript, Vite, migration and smoke checks are described in [Testing](docs/TESTING.md).
+- The main Phase 2 archive inventory contained all prior application tables. A separate populated migration rehearsal preserved one row in each of those seven tables. All eleven prior worker probes survived the main upgrade. The smoke check added a twelfth. Synthetic tests and benchmarks used isolated volumes.
+- A killed test worker left the original manifest available. The replacement reclaimed the job at attempt two and published one new version. Real public GitHub acquisition was verified separately on octocat/Hello-World. Synthetic trials used controlled changes to 5% of files and matched full rebuild checksums.
+- The public reader has anonymous GitHub and per-attempt limits. Local imports require approved SHA-1 Git metadata mounts. Secret detection is heuristic. Historical storage has no automatic purge. Hosted CI and external deployment have not run.
+
+**Recommended next phase** is Phase 4, syntax and dependencies, pending approval. No AST parsing, model or embedding work started.
+
 ## Phase 2 — Identity and repository ownership · Completed locally 2026-12-12
 
 Implemented registration, Argon2id login, expiring and revocable server sessions, CSRF protection, Redis throttling and database audit events. Added repository metadata, grants, scoped read credentials and archival. Browser routes use the same API with protected navigation, session expiry handling and responsive account and repository workflows. See [decision 0006](docs/decisions/0006-identity.md), [permissions](docs/SECURITY.md) and [contracts](docs/API_CONTRACTS.md).
@@ -10,7 +23,7 @@ Implemented registration, Argon2id login, expiring and revocable server sessions
 - Verified a pre-upgrade database dump inventory and retained all nine probe records when migrating the main volume to 0002_identity. Alembic reported no drift. The main database had no synthetic accounts or repositories. All five services were healthy, with approximately 537 MiB combined in an [idle sample](docs/DEPLOYMENT.md). The separate test project was stopped without deleting its volume.
 - Email remains unverified. No recovery flow, MFA, production TLS termination, automatic audit purge or tamper-proof storage. Local registration accepts only configured source identifiers. GitHub URLs are normalized without network access. No cloning, indexing, model downloads or external deployment.
 
-**Recommended next phase** is Phase 3, safe incremental ingestion, pending approval. Work stops at Phase 2.
+Phase 2 was approved before Phase 3 began.
 
 ## Phase 1 — Reproducible foundation · Completed locally 2026-12-12
 

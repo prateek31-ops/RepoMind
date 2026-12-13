@@ -1,6 +1,6 @@
 # Implementation plan
 
-Each phase delivers a usable slice and updates [progress](PROGRESS.md). Phase 2 is the current authorization boundary. Later gates describe future work. Complete each gate with the relevant tests, lint and type checks in [Testing](docs/TESTING.md), current docs and decisions, then a verified local commit. Record failures and blocked checks explicitly.
+Each phase delivers a usable slice and updates [progress](PROGRESS.md). Phase 3 is the current authorization boundary. Later gates describe future work. Complete each gate with the relevant tests, lint and type checks in [Testing](docs/TESTING.md), current docs and decisions, then a verified local commit. Record failures and blocked checks explicitly.
 
 ## Phase 0 — Design and readiness
 
@@ -21,6 +21,8 @@ Each phase delivers a usable slice and updates [progress](PROGRESS.md). Phase 2 
 - Verify independent accounts in desktop and mobile browsers. Exercise simultaneous owner departures, credential revocation, and PostgreSQL audit persistence. Keep GitHub and approved local registration metadata-only. See [decision 0006](docs/decisions/0006-identity.md).
 
 ## Phase 3 — Safe, incremental ingestion
+
+Implementation details are in [ADR 0007](docs/decisions/0007-ingestion.md), the [ingestion guide](docs/INGESTION.md) and [measurements](docs/BENCHMARKS.md).
 
 - Import public GitHub and approved local Git commits. Persist branches, manifests, progress, skip reasons, job history and a browsable sanitized file tree. Start full and incremental timing capture.
 - Golden fixtures cover ignores, secrets, binaries, generated and vendored code, hostile paths, symlinks, quota breaches and moving branches. Verify no imported code runs.

@@ -1,6 +1,6 @@
 # Security design and risk register
 
-## Phase 2 permission matrix
+## Phase 3 permission matrix
 
 | Action | Viewer | Maintainer | Owner |
 | --- | --- | --- | --- |
@@ -9,6 +9,14 @@
 | List, grant, change and remove members | No | No | Yes |
 | Issue, list and revoke metadata keys | No | No | Yes |
 | Archive repository | No | No | Yes |
+| Read jobs, snapshots, changes and screened files | Yes | Yes | Yes |
+| Submit, retry or cancel ingestion | No | Yes | Yes |
+
+The metadata-only bearer credential is excluded from all ingestion operations. Removing a membership denies subsequent requests including pinned file reads. Previously delivered data cannot be recalled. Archive also removes visibility. Recheck the original requesting account on every worker checkpoint. Transaction-local job, actor and repository settings are discarded on commit or rollback.
+
+Local registration alone cannot expose a Git store. Mount one approved object directory and separately authorize the repository creator as described in [deployment](DEPLOYMENT.md). That creator can share the resulting source with other members. The wildcard grant in the test override is for generated public fixtures only. Keep the host source stable, reject junctions at the mount boundary and use a trusted operator. Imported Git objects and names never become executable code, commands or output paths.
+
+The worker has a separate outbound bridge for GitHub. The client pins a public address and uses only api.github.com over TLS. The network itself has no destination firewall. GitHub sees public repository identifiers and requested objects. No user credentials are sent. The local reader does no networking. PostgreSQL and Redis remain internal. Source text is retrieved as JSON and rendered as escaped text. See [filtering and its limitations](INGESTION.md).
 
 Every signed-in account can create its own repository within quota. There is no global administrator. Public GitHub source does not make a workspace record public. Grant only to independently confirmed account UUIDs. Email ownership is unverified. A nonmember cannot distinguish a repository from an absent UUID. No role can remove the final owner. Metadata tokens permit one repository detail read operation only, for up to 24 hours. They cannot list repositories or grant privileges.
 
@@ -26,7 +34,7 @@ Run only on a trusted development machine. The browser and API ports bind to IPv
 
 Credentials are generated outside the repository. Keep that file private and preserve it with the volume. Environment variables are visible to privileged Docker users. Never share rendered Compose configuration, inspect output or raw environment dumps. Use `config --quiet` for validation. The application log formatter drops arbitrary message text, exception values, query strings and headers. HTTP exceptions omit inputs. Traces do not record automatic exception details. Docker engine logs and third-party startup banners are outside the formatter.
 
-The operator diagnostic accepts no browser input. Redis requires a password and Celery accepts only JSON. The status endpoint reveals only coarse checks and last probe state and timestamps. TLS termination, production secret management, content screening, generalized API quotas and model integration remain future work. Keep services private. Only repository metadata is handled.
+The operator diagnostic accepts no browser input. Redis requires a password and Celery accepts only JSON. The status endpoint reveals only coarse checks and last probe state and timestamps. TLS termination, production secret management, generalized API quotas and model integration remain future work. Keep services and database backups private. A recognized secret excludes its entire file. Heuristic screening cannot guarantee secret-free storage.
 
 ## Required before enabling later workflows
 
@@ -41,7 +49,7 @@ The following are planned controls and negative tests. Treat local repositories 
 
 ## Untrusted input and resource budgets
 
-Proposed initial defaults are configurable limits for testing, not observed performance. Reject over-budget repositories without replacing an active snapshot. Report scope exclusions separately from failures.
+See [the running configuration](DEPLOYMENT.md) for Phase 3 hard limits. The following are longer-term design targets including future parsers and AI services. Reject over-budget repositories without replacing an active snapshot. Report scope exclusions separately from failures.
 
 | Boundary | Initial ceiling and response |
 | --- | --- |

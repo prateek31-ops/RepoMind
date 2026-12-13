@@ -1,6 +1,6 @@
 # RepoMind
 
-RepoMind is a code intelligence platform in development. Phase 2 supports local accounts, private workspaces, repository metadata, membership management, scoped read credentials and security audit events. The public service status page and worker diagnostic remain available. No source files are fetched or indexed yet.
+RepoMind is a code intelligence platform in development. Phase 3 adds asynchronous, incremental ingestion of public GitHub and approved local Git repositories. Explore immutable source snapshots, inspect changes and manage access from a private workspace. The public service status page and worker diagnostic remain available.
 
 ## Run locally
 
@@ -18,7 +18,9 @@ Open [System status](http://127.0.0.1:5173), [API docs](http://127.0.0.1:8000/do
 
 1. [Create an account](http://127.0.0.1:5173/register) with a valid email and a 15–128 character passphrase containing at least four distinct characters. No email is sent and addresses are unverified.
 2. Sign in and open [Repositories](http://127.0.0.1:5173/repositories). Choose **Add repository** and enter a public GitHub HTTPS URL. The application validates its shape offline. Local IDs require an operator allowlist.
-3. To share a record, ask the other user to copy their account ID from their workspace. Confirm it independently before granting a role. Only owners can grant access or archive the record.
+3. Open the repository. Enter a branch or leave it blank to use the configured or source default. Choose **Start ingestion**. For a small public example use `https://github.com/octocat/Hello-World`. The worker checks public visibility without credentials. Large imports can exceed the anonymous request budget.
+4. Review the job and its attempts. Choose a completed snapshot and navigate the file tree. Repeating the same commit and policy reuses the snapshot. Source is displayed as plain text. No imported code runs.
+5. To share a record, ask the other user to copy their account ID from their workspace. Confirm it independently before granting a role. Every member can see retained source history. Only owners can grant access or archive the record.
 
 The local stack accepts loopback HTTP and registration. Do not expose it externally. For upgrades, preserve the credential file and volume and follow the [deployment guide](docs/DEPLOYMENT.md).
 
@@ -32,6 +34,8 @@ python infra/compose.py stop
 Use the same up command to resume. The helper generates local credentials outside the checkout on first use. Preserve them with the database volume. No model, external account or paid service is required.
 
 ## Project guide
+
+- [Ingestion and recovery](docs/INGESTION.md) · [Measured synthetic benchmarks](docs/BENCHMARKS.md)
 
 - [Setup, configuration and troubleshooting](docs/DEPLOYMENT.md) · [Test commands](docs/TESTING.md) · [Verified progress](PROGRESS.md)
 - [Scope](docs/PROJECT_SPEC.md) · [Plan and acceptance criteria](PLAN.md) · [Contributor instructions](AGENTS.md)

@@ -1,5 +1,24 @@
 # API contracts
 
+## Phase 3 ingestion API
+
+Use the same authenticated session, Origin and CSRF headers as Phase 2. Metadata credentials cannot access these routes. R means `/api/v1/repositories/{repo_id}`, J means `R/index-jobs/{job_id}`, S means `R/snapshots/{snapshot_id}`. JSON names match [the typed handlers](../backend/src/repomind/browsing.py). OpenAPI is available at `/openapi.json`.
+
+| Route | Contract |
+| --- | --- |
+| POST R/index-jobs | Owner or maintainer. JSON object with optional branch. Blank selection in the UI sends an empty object. Falls back to default_ref then provider default. UUID Idempotency-Key required. Returns 202, job and Location |
+| GET R/index-jobs, GET J | Newest first. Stage, attempt, done, nullable total, requested and resolved refs, commit, snapshot, timestamps, cache_hit and safe error. Detail includes ordered attempts, outcomes and timings |
+| POST J/cancel | Owner or maintainer. Empty JSON object. Returns 200 cancelled, including replay. Other terminal states return 409 |
+| POST J/retry | Owner or maintainer. Empty JSON object and fresh UUID Idempotency-Key. A failed job creates a new command for the original requested branch. Returns 202 |
+| GET R/branches | Name-ordered active pointers and generations |
+| GET R/snapshots, GET S | Newest first. Commit, first branch, provider, policy, previous_id, manifest, acquisition and creation times, ready state, included/excluded/processed/reused counts, byte statistics, exclusion and change summaries |
+| GET S/changes | Path-ordered change records with kind and optional old_path |
+| GET S/files | Path-ordered file IDs, path, filename, extension, language, size, encoding, Git OID and SHA-256 digest |
+| GET S/tree | Optional prefix, empty for root or ending in /. Direct children, directories first. Null file_id denotes directory |
+| GET S/files/{file_id}/content | Optional UTF-8 byte offset. Returns text, path, commit_oid, snapshot_id, file_id, one-based start_line and end_line and nullable next_byte. Resume at next_byte. Very long lines can span pages |
+
+All members can read. Every request checks current membership. List responses contain items and next_offset. Use offset from zero, limit 1–100, default 25 or 50 for tree. Follow the returned offset on the same resource. New jobs can shift a live page, so refresh from zero for changes. A repeated key and matching command replays its job. Changed payloads or a competing active job return 409. Admission allows five new jobs per repository per rolling hour. Excess returns 429. Failures after acceptance appear in the durable job. The [lifecycle](INGESTION.md) explains retries and recovery.
+
 ## Phase 2 API
 
 All paths in this table are relative to /api/v1. Browser writes require an exact configured Origin. For POST, PUT and PATCH send application/json. Registration and login require X-RepoMind set to 1. For authenticated mutations send X-CSRF-Token from login or GET /me. The browser sends its HttpOnly cookie automatically on same-origin requests. No tokens belong in URLs.
@@ -22,7 +41,7 @@ All paths in this table are relative to /api/v1. Browser writes require an exact
 | POST R/credentials | Empty JSON object. 201 includes a one-time raw token. Scope and lifetime cannot be supplied |
 | DELETE R/credentials/{key_id} | 204 revokes a matching credential |
 
-R denotes /repositories/{repo_id}. A repository response contains id, display_name, source_kind, source_locator, default_ref, created_at, role and indexing_status. Status is always not_indexed in this phase. Credential access uses Authorization Bearer on GET R alone and reports viewer-level access. It never falls back to a browser session for a mismatched key.
+R denotes /repositories/{repo_id}. A repository response contains id, display_name, source_kind, source_locator, default_ref, created_at, role and indexing_status. Status starts at not_indexed, reflects active work and shows ready when a published snapshot exists after a terminal job. Credential access uses Authorization Bearer on GET R alone and reports viewer-level access. It never falls back to a browser session for a mismatched key.
 
 GitHub input must match https://github.com/owner/repository with optional .git suffix and trailing slash. Stored locators are lowercase owner/name. No credentials, query, fragment, custom port, encoded separators, extra paths or alternate protocols. Public visibility and existence are unchecked until ingestion. Local locators are allowlisted opaque IDs of 1–64 ASCII letters, digits, underscores or hyphens. No paths are accepted. Names are printable and limited to 80 characters. Branches use a restricted 120-character subset of Git refs.
 
@@ -56,10 +75,6 @@ The following future routes are relative to `/api/v1`. R abbreviates `/repositor
 
 | Method and path | Behavior |
 | --- | --- |
-| GET R/branches, GET R/snapshots/{id} | Active pointers, commit, capabilities and coverage |
-| POST R/index-jobs, GET R/index-jobs, GET R/index-jobs/{id} | Queue a branch, list jobs or read stage, counts, skip reasons and safe errors |
-| POST R/index-jobs/{id}/cancel | Cooperative cancellation, 202 pending or 200 terminal |
-| GET R/files, GET R/files/{id}/lines | Snapshot tree by prefix or bounded line range using a file ID |
 | GET R/symbols, GET R/dependencies | Qualified name lookup or traversal by file/symbol, direction, depth and edge class |
 | POST R/search | Query, snapshot, mode, top_k and filters. Return ranked spans, effective mode and diagnostics |
 | POST R/runs, GET R/runs/{id}, GET R/runs/{id}/steps | Start and inspect question, investigation, impact or review workflows |
@@ -70,7 +85,7 @@ The following future routes are relative to `/api/v1`. R abbreviates `/repositor
 
 ## Request and result shapes
 
-- **Index** accepts a validated branch name. Resolve to a commit once, never accept shell arguments. Respond 202 with job ID, state and Location for polling. Include snapshot ID after resolution. Report null totals while unknown.
+- **Index** follows the Phase 3 contract above. A snapshot ID becomes available after atomic publication. Unknown totals remain null.
 - **Search** requires snapshot ID, a 1–2,000 character screened query and a mode in `keyword | vector | hybrid | dependency_hybrid`. Default top_k is 10, maximum 50. Filters include path prefix, languages, symbol kinds and include_tests. Return hits with file ID, chunk ID, excerpt, citation, per-list ranks and graph rationale where applicable. Reject unavailable modes with 409 unless explicit fallback is requested.
 - **Citation** contains repository ID, snapshot ID, commit OID, file ID, path, start_line, end_line and span digest. Read with the same snapshot and file IDs. Return only authorized, screened content. Missing evidence never resolves against a newer branch.
 - **Run** is a discriminated union. Question takes text and snapshot. Investigation takes exactly one of bug text or same-repository issue number plus snapshot. Impact takes snapshot and changed file or symbol IDs. Review takes a same-repository PR number and freezes base/head OIDs before analysis. Return 202 and a run URL. States are queued, running, completed, partial, failed or cancelled.

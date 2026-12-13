@@ -32,7 +32,25 @@ The migration grants limited operations to repomind_app and enables row security
 
 Repository creation serializes quota checks by creator with a transaction-scoped advisory lock. The quota counts active records created by and still visible to that user. Changes to grants serialize on the repository row. Owner demotion or removal revokes their keys before the membership change. Archival preserves grant and audit history but hides the record and invalidates keys. Successful changes and their events commit together. Denials roll back work before separately committing an event. The migration downgrade discards Phase 2 data. Use a verified backup before any rollback.
 
+## Phase 3 ingestion schema
+
+[Revision 0003_ingestion](../backend/migrations/versions/0003_ingestion_ingestion.py) adds seven relations. All timestamps are timezone-aware. All seven have RLS. A transaction must set the principal and the matching repository. Read access requires live membership. Writes require owner or maintainer permission. Worker inserts also require a matching live job owned by the actor. The runtime cannot delete rows or modify published files, content, changes or snapshots.
+
+| Relation | Constraints and access paths |
+| --- | --- |
+| index_jobs | Repository and actor FKs, unique generation per repository, unique actor/repository command UUID, body digest, pinned branch and commit, nullable snapshot, timestamps, state, lease, progress and error. One unfinished row per repository. Partial due index for dispatch |
+| job_attempts | Repository/job composite FK and numbered attempt PK, start, end, outcome and measured successful stages |
+| snapshots | Unique repository, commit and policy. Composite FK to prior snapshot. Ordered creation index, manifest checksum, acquisition time, counts, logical bytes, aggregate exclusion reasons and change counts. Presence means ready |
+| branches | Repository/name PK, generation and composite FK to active snapshot |
+| source_content | Repository and SHA-256 PK, screened UTF-8 bytes. No cross-repository sharing |
+| manifest_files | Stable UUID, unique repository/snapshot/path, composite snapshot and content FKs, blob OID, size and language. Filename and extension derive from path |
+| snapshot_changes | Repository/snapshot/path PK and composite snapshot FK, checked kind and optional previous path |
+
+Two fixed-search-path database helpers reserve due IDs and look up the requesting actor for a specific unfinished job. The latter closes a job when actor authorization is gone. The worker uses transaction-local settings, rechecks permissions after acquiring the repository lock and fences writes by lease and attempt. Dispatch and source I/O occur outside database transactions. Repository archival hides all related history immediately. A failed publication rolls back the complete write set. Downgrade removes Phase 3 data. Keep backups private and plan retention before long-term use.
+
 ## Proposed product schema
+
+The following target design covers later extensions and earlier proposed shapes. The consolidated job outbox and actual source relations above take precedence in Phase 3.
 
 The tables below are future work. Use UUID primary keys named `id` unless a composite key is given, UTC `timestamptz` for events, explicit foreign keys, non-null fields by default, checked status values and bounded JSONB only for versioned variable payloads. A question mark denotes a nullable field. U denotes a unique constraint.
 

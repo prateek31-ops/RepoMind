@@ -1,5 +1,11 @@
 # System architecture
 
+## Phase 3 source ingestion
+
+The [ingestion guide](INGESTION.md) includes architecture and sequence diagrams. The [command and browsing routes](../backend/src/repomind/browsing.py) admit owner and maintainer jobs through the existing application session. [The relay and ingestion service](../backend/src/repomind/ingestion.py) share one durable job record. Celery receives only UUIDs. A worker resolves the principal from PostgreSQL, reads a bounded Git object graph, screens content and publishes a full path manifest under an attempt fence. The [browser](../web/src/Ingestion.tsx) polls live jobs, keeps query keys scoped to the user and resource, and reads source through immutable snapshot and file IDs.
+
+The current capability ends at screened source and path changes. See [ADR 0007](decisions/0007-ingestion.md) for the narrower resource envelope, admission serialization and consolidated outbox. The target architecture below retains later intelligence and retrieval stages.
+
 ## Phase 2 identity and ownership
 
 The [identity router](../backend/src/repomind/identity.py) handles enrollment, authentication and logout. [Shared security code](../backend/src/repomind/security.py) enforces the request body budget, origin checks, digest lookup, session expiry and CSRF. The [repository router](../backend/src/repomind/repositories.py) centralizes authorization in access(), which joins the authenticated user to the requested repository. Metadata changes, grants, archival and credential revocation acquire a repository lock and re-read permissions. Authorization runs on every request and transaction-local context is reset on commit or rollback.
@@ -26,7 +32,7 @@ The operator command commits a queued probe before publishing its UUID. Celery a
 
 ## Target architecture
 
-The remaining sections describe the roadmap including future ingestion and AI components. [Decisions](decisions/README.md) explain the tradeoffs. [Contracts](API_CONTRACTS.md) define client boundaries.
+The remaining sections describe the roadmap including future AI components. [Decisions](decisions/README.md) explain the tradeoffs. [Contracts](API_CONTRACTS.md) define client boundaries.
 
 ## Components
 

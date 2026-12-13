@@ -1,14 +1,16 @@
 # Verification and evaluation
 
-## Phase 2 verification and foundation regression
+## Phase 3 verification and regression
 
 Start with [local setup](DEPLOYMENT.md). Use a separate PowerShell window in the project root for all commands below. The integration and browser tests leave synthetic accounts, audit rows and repositories. Isolate them in a separate Compose project with its own volume and ports. The tools profile activates when explicitly targeted. A new volume exercises initialization and migration from empty. Repeated startup must preserve prior rows. Never reset an existing volume to test a fresh database.
 
 ```powershell
-$env:COMPOSE_PROJECT_NAME="repomind-p2"
-$env:RM_WEB_PORT="15172"
-$env:RM_API_PORT="18002"
-$env:WEB_URL="http://127.0.0.1:15172"
+$env:COMPOSE_PROJECT_NAME="repomind-p3"
+$env:COMPOSE_FILE="compose.yaml;compose.fixtures.yaml"
+$env:RM_WEB_PORT="15173"
+$env:RM_API_PORT="18003"
+$env:WEB_URL="http://127.0.0.1:15173"
+python infra/fixtures.py
 python infra/compose.py up -d --build --wait --wait-timeout 120
 python -m unittest discover -s tests -v
 python infra/compose.py build test
@@ -18,7 +20,7 @@ python infra/compose.py run --rm --no-deps test ruff check .
 python infra/compose.py run --rm --no-deps test ruff format --check .
 python infra/compose.py run --rm --no-deps test mypy
 python infra/compose.py run --rm --no-deps test pytest -p no:cacheprovider
-python infra/compose.py run --rm --no-deps -v "${PWD}/infra:/tools:ro" -v "${PWD}/tests:/checks:ro" test sh -ec 'ruff check /tools /checks && ruff format --check /tools /checks && mypy --strict /tools /checks'
+python infra/compose.py run --rm --no-deps -v "${PWD}/infra:/tools:ro" -v "${PWD}/tests:/checks:ro" -v "${PWD}/evals/runners:/runners:ro" test sh -ec 'ruff check /tools /checks /runners && ruff format --check /tools /checks /runners && mypy --strict /tools /checks /runners'
 python infra/smoke.py --outage
 ```
 
@@ -42,7 +44,19 @@ Set-Location ..
 
 The build runs strict TypeScript before Vite. For Linux CI use npm, leave BROWSER_CHANNEL unset and run `npx --no-install playwright install --with-deps chromium` on the disposable runner before browser tests. The suite checks live API results through the proxy, both screen sizes, details, manual refresh, simulated request failure and recovery. Screenshots go into ignored test-results. For host Vite development stop the web container and use `npm.cmd run dev` in web. The API container must remain available.
 
-After testing, run `python infra/compose.py -p repomind-p2 down` from the root to stop the test project and retain its volume. Close that PowerShell window to discard the port and project overrides.
+Generate the fixtures using Python and host Git before starting services. On Linux separate Compose filenames with a colon. The [generator](../infra/fixtures.py) writes new bare Git fixture directories and invokes Git only to pack trusted generated objects. No network or imported project is required for ingestion tests. Use an isolated test project with no personal data or unrelated jobs. The fixture override grants access to synthetic repositories for test accounts.
+
+Run [the benchmark](BENCHMARKS.md) before shutdown. The optional network smoke test is `python evals/runners/ingestion.py --github`. After testing, run `python infra/compose.py -p repomind-p3 down` from the root to stop the test project and retain its volume. Close that PowerShell window to discard the port and project overrides.
+
+### Local results on 2026-12-13
+
+- Pytest passed 89 tests including the 48 earlier cases, 33 source and manifest cases and eight ingestion integration tests. Real PostgreSQL, Redis and Celery verified asynchronous publication, duplicate commands, retry, expired attempts, permission loss and historical source reads. Forced failure just before publication rolled back content and snapshot records.
+- A separate crash rehearsal stopped only the test worker while processing a 1000-file revision. The baseline manifest stayed readable. Restart and lease recovery produced attempt outcomes lease_expired then completed, with exactly two snapshots. A real Redis outage returned 503 readiness and 200 liveness. Recovery and the Celery probe succeeded. Inspection of worker /tmp after ingestion showed only the multiprocessing runtime directory. Source acquisition never stages files there.
+- A separate database containing one row in each of the seven prior application tables retained each record across 0002_identity to 0003_ingestion. Alembic reported no drift. No downgrade or existing volume removal was used.
+- Vitest passed nine tests and Playwright passed ten desktop and mobile Edge cases. The new workflows exercised branch selection, an incremental update, file navigation, version switching, failure feedback and retry availability. ESLint, Prettier, strict TypeScript, production Vite build, Ruff lint and format and strict mypy passed. Hosted CI remains unverified.
+- Separate anonymous GitHub smoke against octocat/Hello-World resolved commit `7fd1a60b01f91b314f59955a4e4d4e80d8edf11d`, included one 13-byte file and excluded none. No network-dependent assertions are part of the deterministic suite.
+
+During development a registration test ran before Redis was ready and a smoke request overlapped web container replacement. Both passed after the readiness gates. A mock provider integrity test reused an exhausted path namespace. It now starts a fresh acquisition budget. The initial browser selector for the source menu timed out and was corrected to use its accessible role. All final suites ran without skips.
 
 ### Local results on 2026-12-12
 

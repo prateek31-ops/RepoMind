@@ -16,13 +16,13 @@ python infra/smoke.py
 
 The helper locates Docker on PATH or in the per-user Windows Desktop installation. It creates a file once at `%LOCALAPPDATA%\RepoMind\foundation.env` on Windows or `~/.config/RepoMind/foundation.env` on Linux. It passes this file to Compose. Use the helper consistently. If accessing Compose directly, supply the same file with `--env-file`. Never commit the file or publish rendered configuration.
 
-A fresh PostgreSQL volume runs [init.sql](../infra/init.sql) to enable pgvector and provision roles. After PostgreSQL is healthy, the migrator runs once. Its expected status is Exited (0). The API and Celery require successful migration and healthy Redis. Web waits for API readiness. Open [web](http://127.0.0.1:5173/) and [API docs](http://127.0.0.1:8000/docs). No browser action can enqueue work. A blank worker history before the first check is expected.
+A fresh PostgreSQL volume runs [init.sql](../infra/init.sql) to enable pgvector and provision roles. After PostgreSQL is healthy, the migrator runs once. Its expected status is Exited (0). The API and Celery require successful migration and healthy Redis. Web waits for API readiness. Open [web](http://127.0.0.1:5173/) and [API docs](http://127.0.0.1:8000/docs). Owners and maintainers can submit ingestion through the workspace. The diagnostic probe remains operator-only.
 
 ## Local accounts
 
 Open [registration](http://127.0.0.1:5173/register) and sign in through the same web origin. A fresh install has no default accounts. Use a unique passphrase of 15–128 characters with at least four distinct characters. Email is an unverified login name. To share a repository, privately confirm the recipient's account UUID from their signed-in workspace. See [permissions and limits](SECURITY.md).
 
-Before upgrading an existing installation, back up the PostgreSQL database outside the checkout. The migration to 0002_identity retains probe history. Protect the dump and credentials separately. An archive operation hides metadata and revokes keys while retaining database records.
+Before upgrading an existing installation, back up the PostgreSQL database outside the checkout. The migration to 0003_ingestion retains identity and probe history. Protect the dump and credentials separately. Archive hides metadata and source, revokes keys and retains database records.
 
 ## Routine operations
 
@@ -56,23 +56,64 @@ All four credentials default to independently generated 256-bit hex values. Keep
 | RM_API_PORT, RM_WEB_PORT | Host loopback ports 8000 and 5173. Set in the shell for both the helper and smoke script |
 | RM_WEB_ORIGIN | Application default https://localhost. Compose uses http://127.0.0.1 on the selected web port. HTTP is allowed only on localhost or 127.0.0.1 |
 | RM_ALLOW_REGISTRATION | False by default in the application. Local Compose enables self-registration. Set to false and recreate the API to close enrollment |
-| RM_LOCAL_SOURCES | JSON list of approved opaque source IDs, empty by default. For example set `$env:RM_LOCAL_SOURCES='["project-a"]'` before startup. No directories are mounted or read |
+| RM_LOCAL_SOURCES | JSON list of approved opaque registration IDs, empty by default. Ingestion also needs RM_LOCAL_GRANTS and an explicit read-only mount |
 | RM_SESSION_SECONDS | Absolute lifetime in seconds, default 28800, range 60–86400 |
 | RM_REPOSITORY_LIMIT | Active creations quota per account, default 50, range 1–1000 |
 | API_TARGET | Server-side Vite proxy target. Compose uses http://api:8000 and host Vite defaults to http://127.0.0.1:8000 |
 | WEB_URL, BROWSER_CHANNEL | Playwright base URL and optional browser channel. Defaults to local web and bundled Chromium |
 
+## Approved local Git directories
+
+Registration accepts an opaque ID from RM_LOCAL_SOURCES. The base stack has no host source mounts and no grants. For a private source, get the creator's account UUID from their workspace. Create a private Compose override at `.local/source.yaml` using a real absolute path to the single repository's .git directory or bare object store. Replace both placeholders. Ensure it is a real directory without host symlinks or junctions, readable by UID 10001. Keep it read-only and stable during acquisition.
+
+```yaml
+services:
+  api:
+    environment:
+      RM_LOCAL_SOURCES: '["project-a"]'
+  worker:
+    environment:
+      RM_LOCAL_GRANTS: '{"project-a":["CREATOR-UUID"]}'
+    volumes:
+      - type: bind
+        source: "C:/approved/project-a/.git"
+        target: /sources/project-a
+        read_only: true
+        bind:
+          create_host_path: false
+```
+
+Run `python infra/compose.py -f compose.yaml -f .local/source.yaml up -d --build --wait --wait-timeout 120`. Use the same file flags for later management. The creator registers Local source with ID project-a. Other accounts cannot import through that ID unless separately authorized. Maintainers can refresh an authorized repository. Never give personal sources a wildcard grant. The separate [fixture project](TESTING.md) is exclusively for self-authored samples.
+
+## Ingestion limits
+
+Set shell overrides before startup. The worker runs non-root on a read-only filesystem, with dropped capabilities, a dedicated outbound network for GitHub, no Docker socket and one CPU. No worktree or acquisition directory is created. The process holds bounded objects in memory and the writable tmpfs is restricted. All acquisition state disappears when the task or process exits.
+
+| Variable | Default and behavior |
+| --- | --- |
+| RM_ACQUISITION_BYTES | 33554432. Budget for GitHub response bodies or local Git object reads and expansion |
+| RM_MAX_ENTRIES, RM_MAX_DEPTH | 5000 tree entries including directories, 32 components. Path cap 1024 UTF-8 bytes |
+| RM_MAX_FILE_BYTES, RM_SOURCE_BYTES | 524288 bytes per accepted file and 8388608 per snapshot. Count every included path |
+| RM_SOURCE_EXCLUDES | Empty JSON list of additional Git-style ignore rules |
+| RM_RESPONSE_BYTES | 131072 for source text responses including room for JSON escaping and metadata |
+| RM_NETWORK_SECONDS, RM_GITHUB_REQUESTS | 10 seconds per socket operation, 55 requests per attempt. GitHub metadata responses have independent 2–4 MiB ceilings |
+| RM_INGESTION_SECONDS | 180 seconds per attempt with a hard deadline five seconds later |
+| RM_INGESTION_RETRIES | 2 automatic retries including stale leases. Range 0–3 |
+| RM_WORKER_CONCURRENCY, RM_TEMP_MIB | 1 shared worker slot and 16 MiB tmpfs. One active job per repository, five submissions per repository per hour |
+
+Local SHA-1 object support includes loose objects and v2 indexes for pack versions 2 and 3, up to 50000 indexed objects, a 2 MiB index per pack, 32 delta levels and 2 MiB materialized objects. Unsupported storage can fail the job. Check [job history](INGESTION.md) for the safe error code. The API relay starts automatically with Compose. A worker restart can leave an in-flight job waiting for its lease. Redis loss does not erase PostgreSQL jobs. Do not delete the volume to recover work.
+
 ## Resource budget
 
-One Phase 2 Docker stats sample after the upgrade and smoke check on the 8 GB Windows host totaled about 537 MiB and 0.74% CPU. This idle sample excludes Docker Desktop, WSL overhead, the isolated test project and build peaks. Password hashing can use another 19 MiB per active hash, bounded to two concurrent hashes per API process.
+One Phase 3 Docker stats sample between health checks after QA shutdown totaled 561.81 MiB and 0.85% CPU on the 8 GB Windows host. This excludes Docker Desktop, WSL overhead and build peaks. Worker CPU briefly reached one core in a separate sample. A worker health check timed out during verification and the next four passed. The worker remained healthy. Password hashing can use another 19 MiB per active hash, bounded to two concurrent hashes per API process.
 
 | Container | Memory sample | Limit |
 | --- | ---: | ---: |
-| PostgreSQL 17.12 with vector 1.0.0 | 78.36 MiB | 384 MiB |
-| Redis 8.12.2 | 9.89 MiB | 128 MiB |
-| FastAPI | 78.66 MiB | 320 MiB |
-| Celery | 130.70 MiB | 320 MiB |
-| Vite | 238.90 MiB | 512 MiB |
+| PostgreSQL 17.12 with vector 1.0.0 | 67.04 MiB | 384 MiB |
+| Redis 8.12.2 | 17.76 MiB | 128 MiB |
+| FastAPI | 86.81 MiB | 320 MiB |
+| Celery | 139.50 MiB | 320 MiB |
+| Vite | 250.70 MiB | 512 MiB |
 
 PostgreSQL limits connections to 25, shared buffers to 64 MiB and work memory to 2 MiB. Application pools hold at most two connections per engine with zero overflow. Redis caps data at 48 MiB with no eviction. Celery prefetches one per slot, has 10/15 second soft/hard task limits, two transient database retries and a 60 second visibility timeout. A probe waits up to 20 seconds after publication. These settings apply to diagnostics only. Revisit them before indexing. The tools profile runs a separate short-lived test container with a 768 MiB limit.
 
