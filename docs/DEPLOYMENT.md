@@ -22,7 +22,26 @@ A fresh PostgreSQL volume runs [init.sql](../infra/init.sql) to enable pgvector 
 
 Open [registration](http://127.0.0.1:5173/register) and sign in through the same web origin. A fresh install has no default accounts. Use a unique passphrase of 15–128 characters with at least four distinct characters. Email is an unverified login name. To share a repository, privately confirm the recipient's account UUID from their signed-in workspace. See [permissions and limits](SECURITY.md).
 
-Before upgrading an existing installation, back up the PostgreSQL database outside the checkout. The migration to 0003_ingestion retains identity and probe history. Protect the dump and credentials separately. Archive hides metadata and source, revokes keys and retains database records.
+Before upgrading an existing installation, back up the PostgreSQL database outside the checkout. Upgrade through 0004_syntax and 0005_artifact_reads with the bundled migrator. These changes keep earlier jobs and source snapshots. Verify the head and schema before processing jobs. Protect the dump and credentials separately. Archive hides metadata and source, revokes keys and retains database records.
+
+## Syntax operations
+
+Linux images install the pinned native grammars via the existing frozen lock. The child requires libseccomp.so.2. Preserve the non-root user, read-only root, dropped capabilities and existing CPU and memory controls. No new service, model, host mount or outbound request is required. Analyze after ingestion, review diagnostics, and retry failed jobs with a new command key once the cause is addressed. Cancellation retains prior projections. Existing source snapshots need explicit analysis. Profile changes become effective on the next submitted run. Do not purge units that historical nodes reference.
+
+| Compose variable | Default | Meaning |
+| --- | ---: | --- |
+| RM_PARSE_BYTES | 262144 | Maximum eligible file bytes |
+| RM_PARSE_MS | 1500 | Per-file child wall timer in ms |
+| RM_SYNTAX_NODES | 40000 | Tree descendants including punctuation |
+| RM_SYNTAX_DEPTH | 128 | Maximum walk depth |
+| RM_SYMBOLS_PER_FILE | 300 | Declarations, with four times this count for reference facts |
+| RM_CHUNK_BYTES | 2048 | UTF-8 bytes per chunk |
+| RM_CHUNKS_PER_FILE | 256 | Emitted chunks per file |
+| RM_ANALYSIS_EDGES | 12000 | Maximum relationships per projection, also caps symbol occurrences |
+| RM_GRAPH_DEPTH | 5 | Maximum hops |
+| RM_GRAPH_LIMIT | 80 | Maximum returned nodes and edges each |
+
+The [settings](../backend/src/repomind/config.py) validate bounds. The worker also enforces a 12 MiB serialized extraction budget, 20,000 chunk occurrences, a 4 MiB child response cap, one active job per repository, one execution slot, 320 MiB container memory and the existing 180 second soft deadline plus five seconds hard grace. Analysis has its own five submissions per repository per hour. Query pages and graphs respect the response byte budget, default 128 KiB. Reduce the requested graph size for 413. Keep UI presets within configured limits or expect 422 for higher presets. Inspect attempt outcome codes and redacted service health before retrying. Raise budgets only after measuring real workloads.
 
 ## Routine operations
 
@@ -104,6 +123,8 @@ Set shell overrides before startup. The worker runs non-root on a read-only file
 Local SHA-1 object support includes loose objects and v2 indexes for pack versions 2 and 3, up to 50000 indexed objects, a 2 MiB index per pack, 32 delta levels and 2 MiB materialized objects. Unsupported storage can fail the job. Check [job history](INGESTION.md) for the safe error code. The API relay starts automatically with Compose. A worker restart can leave an in-flight job waiting for its lease. Redis loss does not erase PostgreSQL jobs. Do not delete the volume to recover work.
 
 ## Resource budget
+
+One Phase 4 Docker sample after QA shutdown totaled 527.96 MiB and 0.93% CPU. Web used 216.5 MiB, API 88.15 MiB, worker 137.4 MiB, Redis 22.2 MiB and database 63.71 MiB. The worker lifetime peak during the isolated [analysis benchmark](BENCHMARKS.md) reached 264.95 MiB. Treat idle statistics as snapshots because health checks, service age and caches vary.
 
 One Phase 3 Docker stats sample between health checks after QA shutdown totaled 561.81 MiB and 0.85% CPU on the 8 GB Windows host. This excludes Docker Desktop, WSL overhead and build peaks. Worker CPU briefly reached one core in a separate sample. A worker health check timed out during verification and the next four passed. The worker remained healthy. Password hashing can use another 19 MiB per active hash, bounded to two concurrent hashes per API process.
 

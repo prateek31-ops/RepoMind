@@ -1,10 +1,14 @@
 # System architecture
 
+## Phase 4 syntax and dependencies
+
+[Processing and sequence diagrams](SYNTAX.md) trace the second job stage from authorized snapshot selection through isolated parsing, normalization and graph publication. The worker reads screened database bytes, reuses repository-local units and recomputes resolution against the entire pinned path set. Job progress commits independently from the atomic artifact publication. The [API](../backend/src/repomind/intelligence.py) uses scoped SQL for filtering and bounded graph walks. The [React workspace](../web/src/Intelligence.tsx) pins reads to the completed run and source to the immutable file. [ADR 0008](decisions/0008-syntax.md) covers alternatives and performance tradeoffs. Model, retrieval and agent stages remain future work.
+
 ## Phase 3 source ingestion
 
 The [ingestion guide](INGESTION.md) includes architecture and sequence diagrams. The [command and browsing routes](../backend/src/repomind/browsing.py) admit owner and maintainer jobs through the existing application session. [The relay and ingestion service](../backend/src/repomind/ingestion.py) share one durable job record. Celery receives only UUIDs. A worker resolves the principal from PostgreSQL, reads a bounded Git object graph, screens content and publishes a full path manifest under an attempt fence. The [browser](../web/src/Ingestion.tsx) polls live jobs, keeps query keys scoped to the user and resource, and reads source through immutable snapshot and file IDs.
 
-The current capability ends at screened source and path changes. See [ADR 0007](decisions/0007-ingestion.md) for the narrower resource envelope, admission serialization and consolidated outbox. The target architecture below retains later intelligence and retrieval stages.
+The source job ends at screened source and path changes. See [ADR 0007](decisions/0007-ingestion.md) for the narrower resource envelope, admission serialization and consolidated outbox. The target architecture below retains later intelligence and retrieval stages.
 
 ## Phase 2 identity and ownership
 

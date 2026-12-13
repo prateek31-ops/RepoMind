@@ -1,5 +1,13 @@
 # Security design and risk register
 
+## Phase 4 syntax trust boundary
+
+All members may read a retained projection of their repository. Only owners and maintainers may submit, retry or cancel jobs. Metadata credentials have no syntax access. Every read resolves the repository and pinned snapshot before accepting run, file or graph identifiers. Runtime permissions and RLS are described in [storage](DATABASE_DESIGN.md). A worker rechecks role, cancellation and lease on lock acquisition. Old workers cannot commit after losing their attempt. Only the job UUID travels through Redis.
+
+[Parser supervisor](../backend/src/repomind/parser_pool.py) starts the [child](../backend/src/repomind/parser_child.py) with isolated Python, closed extra descriptors, empty environment and no bytecode writes. After loading trusted grammars it applies a Linux syscall allowlist, disables core dumps and limits address space to 120 MiB. File opens, sockets, exec and subprocess creation are unavailable during extraction. A real timer bounds each extraction. Worker and container limits still apply. Malformed input yields location codes. A native crash or timeout fails analysis without publishing incomplete data. No source or child stderr enters normal logs. Keep base images and native grammars patched and review isolation independently before hostile multi-tenant use.
+
+The input is the same screened UTF-8 available through source browsing. Screening can miss secrets. Treat retained comments, signatures, documentation, path names and graph evidence as private untrusted source. Render as text, never as HTML or instructions. Resolve names only against the manifest and read a bounded JSON subset of tsconfig. Never load plugins, interpreters, package metadata scripts, dependencies or external modules from a snapshot. See [operator limits](DEPLOYMENT.md) and [known inference limits](SYNTAX.md).
+
 ## Phase 3 permission matrix
 
 | Action | Viewer | Maintainer | Owner |

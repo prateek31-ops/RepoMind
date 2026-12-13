@@ -1,5 +1,24 @@
 # Implementation progress
 
+## Phase 4 — Syntax and dependencies · 2026-12-13
+
+Implemented an explicit recoverable analysis job for existing screened snapshots. [Syntax design](docs/SYNTAX.md), [ADR 0008](docs/decisions/0008-syntax.md), [API contracts](docs/API_CONTRACTS.md) and [testing](docs/TESTING.md) cover the worker, adapter rules, evidence model, schema, access controls, UI and verification. PostgreSQL stores reusable syntax units separately from each snapshot's graph. The browser provides symbol navigation, outlines, diagnostics, imports, cycle labels, graph controls and actual processing counts.
+
+### Local evidence
+
+- 135 automated cases passed across 109 Pytest, nine Vitest, twelve Playwright and five documentation tests. Ruff, strict mypy, ESLint, Prettier, strict TypeScript, production build, Alembic and Git checks passed. Browser coverage includes desktop and mobile Edge. The graph layout and source line alignment were corrected during verification.
+- Parser instrumentation on the billing fixture observed only the two new or modified contents. A version change caused fresh extraction. The unchanged importer lost its deleted, renamed and changed-export targets. Historical source and analysis remained accessible under their original identifiers. Tests cover denied cross-user reads, worker authorization loss, stale attempts, cancellation, actual rollback after insert and retry.
+- A real isolated worker interruption during parsing left source ready and no partial projection. Attempt two completed after lease expiry. Redis outage and recovery checks passed. The migration rehearsal retained one synthetic row in every prior table and the main backup inventory was validated.
+- [Raw benchmarks](evals/phase4.json) and [interpretation](docs/BENCHMARKS.md) show matching independent full and incremental target hashes in all four comparisons. Incremental processing reused 90% of units. Mean worker durations changed from 823 to 699 ms at 40 files and from 4142 to 3763 ms at 400. Full graph publication remains material. The highest observed worker cgroup peak during benchmarking was 264.95 MiB.
+
+- The main upgrade to 0005_artifact_reads preserved all prior table counts including twelve probes. A new smoke probe succeeded. All five main services were healthy. Both Phase 4 test projects stopped with their volumes intact. Docker reported 527.96 MiB across the main containers in one post-test sample.
+
+### Remaining work
+
+Static resolution has explicit limits around dynamic loading, namespace packages, wildcard exports, shadowing and type dispatch. Text fallback has no syntax identity. The generated corpus supports controlled comparisons only. [Release risks](PLAN.md) retain the 55-request GitHub budget, limited public smoke evidence, independent reader review, historical storage management, earlier worker health timeout, hosted CI and full restoration checks. No external publication, deployment or model work occurred.
+
+**Next recommended phase** is Phase 5, search and evaluation baseline, pending approval.
+
 ## Phase 3 — Safe incremental repository ingestion · 2026-12-13
 
 Implemented authenticated asynchronous ingestion, GitHub and approved local Git object readers, filtering, immutable manifests, per-repository content reuse, branch pointers, job recovery and an authorized file explorer. [Implementation guide](docs/INGESTION.md), [ADR 0007](docs/decisions/0007-ingestion.md) and [benchmarks](docs/BENCHMARKS.md) preserve the design and measurements.
@@ -11,7 +30,7 @@ Implemented authenticated asynchronous ingestion, GitHub and approved local Git 
 - A killed test worker left the original manifest available. The replacement reclaimed the job at attempt two and published one new version. Real public GitHub acquisition was verified separately on octocat/Hello-World. Synthetic trials used controlled changes to 5% of files and matched full rebuild checksums.
 - The public reader has anonymous GitHub and per-attempt limits. Local imports require approved SHA-1 Git metadata mounts. Secret detection is heuristic. Historical storage has no automatic purge. Hosted CI and external deployment have not run.
 
-**Recommended next phase** is Phase 4, syntax and dependencies, pending approval. No AST parsing, model or embedding work started.
+Phase 3 ended at screened source. Phase 4 above records the subsequent analysis implementation.
 
 ## Phase 2 — Identity and repository ownership · Completed locally 2026-12-12
 

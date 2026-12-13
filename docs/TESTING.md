@@ -1,15 +1,15 @@
 # Verification and evaluation
 
-## Phase 3 verification and regression
+## Phase 4 verification and regression
 
 Start with [local setup](DEPLOYMENT.md). Use a separate PowerShell window in the project root for all commands below. The integration and browser tests leave synthetic accounts, audit rows and repositories. Isolate them in a separate Compose project with its own volume and ports. The tools profile activates when explicitly targeted. A new volume exercises initialization and migration from empty. Repeated startup must preserve prior rows. Never reset an existing volume to test a fresh database.
 
 ```powershell
-$env:COMPOSE_PROJECT_NAME="repomind-p3"
+$env:COMPOSE_PROJECT_NAME="repomind-p4"
 $env:COMPOSE_FILE="compose.yaml;compose.fixtures.yaml"
-$env:RM_WEB_PORT="15173"
-$env:RM_API_PORT="18003"
-$env:WEB_URL="http://127.0.0.1:15173"
+$env:RM_WEB_PORT="15174"
+$env:RM_API_PORT="18004"
+$env:WEB_URL="http://127.0.0.1:15174"
 python infra/fixtures.py
 python infra/compose.py up -d --build --wait --wait-timeout 120
 python -m unittest discover -s tests -v
@@ -46,9 +46,17 @@ The build runs strict TypeScript before Vite. For Linux CI use npm, leave BROWSE
 
 Generate the fixtures using Python and host Git before starting services. On Linux separate Compose filenames with a colon. The [generator](../infra/fixtures.py) writes new bare Git fixture directories and invokes Git only to pack trusted generated objects. No network or imported project is required for ingestion tests. Use an isolated test project with no personal data or unrelated jobs. The fixture override grants access to synthetic repositories for test accounts.
 
-Run [the benchmark](BENCHMARKS.md) before shutdown. The optional network smoke test is `python evals/runners/ingestion.py --github`. After testing, run `python infra/compose.py -p repomind-p3 down` from the root to stop the test project and retain its volume. Close that PowerShell window to discard the port and project overrides.
+Run [the benchmark](BENCHMARKS.md) before shutdown. With the Phase 3 project and ports described in the benchmark guide, the optional network smoke test is `python evals/runners/ingestion.py --github`. After testing, run `python infra/compose.py -p repomind-p4 down` from the root to stop the test project and retain its volume. Close that PowerShell window to discard the port and project overrides.
 
-### Local results on 2026-12-13
+### Phase 4 local evidence on 2026-12-13
+
+- All 109 Pytest cases passed, including the prior 89. [Parser cases](../backend/tests/test_syntax.py) cover all five language modes, byte and line goldens, overloads, decorators, Unicode windows, malformed and over-budget inputs, native parser timer, mapping, ambiguity, SCCs and version hashing. [Integration tests](../backend/tests/test_analysis.py) include rollback after inserts, lost authorization, direct RLS, lease expiry, duplicate delivery, actual parser invocation counts, historical analysis and new 400-file paging.
+- Ruff lint and format plus strict mypy passed on 39 backend and six helper/check/runner files. Alembic reported head 0005_artifact_reads and no drift. A separate repomind-upgrade4 rehearsal moved one synthetic row in each of the fourteen previous application tables through both revisions. All fourteen counts remained one. The project was stopped with its volume retained.
+- The isolated worker was killed while an atlas200 analysis was parsing. Its source remained ready with no analysis visible. After restarting the worker, the job reported lease_expired then completed in 52.64 seconds from submission, with 400 files, 1,000 symbols and 2,800 relationship records. The Redis outage check returned 503 readiness, 200 liveness and successful recovery. Do not run interruption tests on the main project.
+- Nine Vitest tests, ESLint, Prettier, strict TypeScript and Vite passed. All twelve Playwright cases passed on desktop and mobile Edge, including authenticated symbol search, source navigation, graph filtering, inbound edges, cycles, diagnostics and changes across snapshots. Initial graph checks exposed a zero-height connector crossing another node. The layout now groups nodes by distance. Screenshot inspection also identified a source alignment issue below the selected line, covered by a regression assertion. Further reruns caught a snapshot transition where no request was submitted and an ambiguous filter selector. Submission is hidden while source ingestion or status loading is active. The test matches the exact combobox and checks HTTP 202 against the selected snapshot UUID.
+- Run `python evals/runners/syntax_bench.py --trials 2 --output evals/phase4.json` on the isolated stack for the [performance comparisons](BENCHMARKS.md). Verify documentation with the unittest command above. Check both `git diff --check` and `git diff --cached --check`. Before committing, scan tracked files for local credential values, private key markers, GitHub and AWS key patterns and application tokens without printing secrets. Exclude local environments and fixture data from version control.
+
+### Phase 3 local results on 2026-12-13
 
 - Pytest passed 89 tests including the 48 earlier cases, 33 source and manifest cases and eight ingestion integration tests. Real PostgreSQL, Redis and Celery verified asynchronous publication, duplicate commands, retry, expired attempts, permission loss and historical source reads. Forced failure just before publication rolled back content and snapshot records.
 - A separate crash rehearsal stopped only the test worker while processing a 1000-file revision. The baseline manifest stayed readable. Restart and lease recovery produced attempt outcomes lease_expired then completed, with exactly two snapshots. A real Redis outage returned 503 readiness and 200 liveness. Recovery and the Celery probe succeeded. Inspection of worker /tmp after ingestion showed only the multiprocessing runtime directory. Source acquisition never stages files there.
@@ -58,7 +66,7 @@ Run [the benchmark](BENCHMARKS.md) before shutdown. The optional network smoke t
 
 During development a registration test ran before Redis was ready and a smoke request overlapped web container replacement. Both passed after the readiness gates. A mock provider integrity test reused an exhausted path namespace. It now starts a fresh acquisition budget. The initial browser selector for the source menu timed out and was corrected to use its accessible role. All final suites ran without skips.
 
-### Local results on 2026-12-12
+### Phase 2 local results on 2026-12-12
 
 - Pytest passed 48 cases in Linux Python 3.12. This includes 18 foundation cases, 16 source validation cases and 14 identity and authorization cases. Tests cover generic duplicate and invalid login responses, expiry, revocation, request limits, CSRF, throttling, quotas and audit redaction.
 - Real PostgreSQL and Redis tests exercised independent accounts, direct UUID substitution, forbidden elevation, revocation, scoped keys and tenant changes on a reused connection. When two owners concurrently removed or demoted themselves, each race produced one 204 and one 409 and kept a final owner.

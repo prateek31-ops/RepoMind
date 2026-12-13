@@ -1,5 +1,27 @@
 # API contracts
 
+## Phase 4 code intelligence
+
+Use the existing session and membership scope on `S = /api/v1/repositories/{repo_id}/snapshots/{snapshot_id}`. Let A be `S/analysis`. Owners and maintainers may write with Origin, X-RepoMind, CSRF and a UUID Idempotency-Key. Every member may read. No metadata credential access. See [routes](../backend/src/repomind/intelligence.py) and [evidence conventions](SYNTAX.md).
+
+| Request | Response and query |
+| --- | --- |
+| POST A | Send {} or {"retry":"failed-job-uuid"}. Returns 202 JobInfo with target_id, commit_oid and Location pointing to the shared index-jobs/{id} history. A repeat key with the same request returns the original job. Cancel through that job's /cancel route |
+| GET A | Latest job including attempts and latest successful analysis independently nullable. Analysis includes id, snapshot_id, commit_oid, profile, versions, stats, fingerprint, created_at |
+| GET A/symbols | Qualified name substring q, exact kind, optional file_id for an outline. Each item has graph id, unit, ordinal, parent ordinal, declaration metadata and evidence |
+| GET A/chunks | Optional file_id. Unit and ordinal identify a chunk. Symbol is its local owner ordinal or null. Includes utf8_bytes and range. The id refers to the file vertex |
+| GET A/diagnostics | Partial, limited and unsupported files with language, coded issues and available ranges |
+| GET A/imports | Filter file_id or resolution. Evidence includes specifier, imported name, alias, owner and location. Source and target are run-local vertex IDs. Missing targets are null |
+| GET A/nodes | Optional files=true or file_id. Vertex id, source identifiers, path, kind, symbol, name and cyclic component |
+| GET A/cycles | Vertices of cyclic components, including self-loops. Group by component within this run |
+| GET A/graph | Required node UUID. direction outgoing or incoming, kind imports by default, depth 1, limit 20, order bfs or dfs |
+| GET A/path | Required node and target. BFS defaults to depth 3 and limit 40. Same direction and kind controls. Returns ordered path IDs and inspected subgraph |
+| GET S/files/{file_id}/content | Optional one-based line starts a bounded source page. Cannot combine with nonzero byte offset. Continue via next_byte |
+
+Artifact routes accept run_id to pin a completed analysis. Omission selects the most recent completed run within the authorized snapshot. Collection responses use items and next_offset. Default limit 25, range 1–100, offset 0–1,000,000. Follow next_offset because byte limits can shorten pages. Unknown or foreign file filters return no matches. Missing node, run, snapshot or hidden repository returns 404. No completed projection, conflicting command or active job returns 409. Invalid bounds return 422. Over-budget graphs return 413 and clients should narrow the query. Per-stage submission quota returns 429.
+
+Graph kinds include all, imports (import, reexport, type_import, require and dynamic), individual static import kinds, contains, exports, inherits, implements and call. Edges keep their original orientation even on reverse walks. Results include run_id, nodes, edges, truncated and path. Each vertex carries repository, snapshot, commit and file identity. A path can include heuristics. Inspect resolution and rule on each hop. Truncation signals a result cap. Depth is always an explicit search horizon. Use the previous completed analysis during retries. Source history and source indexing status omit analysis jobs.
+
 ## Phase 3 ingestion API
 
 Use the same authenticated session, Origin and CSRF headers as Phase 2. Metadata credentials cannot access these routes. R means `/api/v1/repositories/{repo_id}`, J means `R/index-jobs/{job_id}`, S means `R/snapshots/{snapshot_id}`. JSON names match [the typed handlers](../backend/src/repomind/browsing.py). OpenAPI is available at `/openapi.json`.

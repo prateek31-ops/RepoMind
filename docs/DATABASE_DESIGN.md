@@ -32,6 +32,21 @@ The migration grants limited operations to repomind_app and enables row security
 
 Repository creation serializes quota checks by creator with a transaction-scoped advisory lock. The quota counts active records created by and still visible to that user. Changes to grants serialize on the repository row. Owner demotion or removal revokes their keys before the membership change. Archival preserves grant and audit history but hides the record and invalidates keys. Successful changes and their events commit together. Denials roll back work before separately committing an event. The migration downgrade discards Phase 2 data. Use a verified backup before any rollback.
 
+## Phase 4 analysis schema
+
+[0004_syntax](../backend/migrations/versions/0004_syntax_artifacts.py) extends index_jobs with nullable target_id, a same-repository snapshot FK. Historical ingestion jobs keep a null target. A completed job's snapshot_id is its result. The existing unique active-job index covers both types. Additional unique tuples let PostgreSQL verify the repository, target and job together and the repository, snapshot and file together.
+
+| Relation | Durable identity and facts |
+| --- | --- |
+| analyses | Job UUID, composite job FK, latest-by-snapshot index, profile, versions, semantic checksum, aggregate statistics |
+| syntax_units | Repository and content/language/profile key, content FK, coded diagnostics and ordered JSONB reference declarations with local ownership and spans |
+| symbols | Repository, unit, ordinal, same-unit parent FK, qualified name, kind, signature and documentation previews, visibility, byte/line range and hash |
+| syntax_chunks | Repository, unit, ordinal, optional owning declaration FK, range, kind and hash. Source remains in source_content |
+| graph_nodes | Repository, analysis and node UUID, constrained file association, unit and nullable symbol, cyclic component. NULLS NOT DISTINCT allows one file vertex per file |
+| dependency_edges | Repository, analysis and ordinal, same-run endpoints, kind, rule, resolution and evidence. Incoming and outgoing indexes include the relationship kind |
+
+[Runtime mappings](../backend/src/repomind/syntax_store.py) use positive, ordered line and byte checks. Only exact and heuristic edges have targets. Reference arrays live with reusable units to avoid a separate row and join per unbound syntax fact. Each resolved edge retains origin evidence so a reader can validate it against the pinned source. Node, edge, extraction and job completion writes share one transaction. The job row and repository are locked during publication. Inserts require the live finalizing job context. SELECT and INSERT are the only grants on new tables for the shared runtime role. RLS requires current repository equality and live membership. [0005_artifact_reads](../backend/migrations/versions/0005_artifact_reads.py) makes the invariant role lookup an uncorrelated scalar subquery, preserving the per-row repository predicate. Downgrade below 0004 discards analysis data and is unsuitable for recovery.
+
 ## Phase 3 ingestion schema
 
 [Revision 0003_ingestion](../backend/migrations/versions/0003_ingestion_ingestion.py) adds seven relations. All timestamps are timezone-aware. All seven have RLS. A transaction must set the principal and the matching repository. Read access requires live membership. Writes require owner or maintainer permission. Worker inserts also require a matching live job owned by the actor. The runtime cannot delete rows or modify published files, content, changes or snapshots.

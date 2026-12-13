@@ -1,6 +1,6 @@
 # Implementation plan
 
-Each phase delivers a usable slice and updates [progress](PROGRESS.md). Phase 3 is the current authorization boundary. Later gates describe future work. Complete each gate with the relevant tests, lint and type checks in [Testing](docs/TESTING.md), current docs and decisions, then a verified local commit. Record failures and blocked checks explicitly.
+Each phase delivers a usable slice and updates [progress](PROGRESS.md). Phase 4 is the current authorization boundary. Later gates describe future work. Complete each gate with the relevant tests, lint and type checks in [Testing](docs/TESTING.md), current docs and decisions, then a verified local commit. Record failures and blocked checks explicitly.
 
 ## Phase 0 — Design and readiness
 
@@ -30,8 +30,17 @@ Implementation details are in [ADR 0007](docs/decisions/0007-ingestion.md), the 
 
 ## Phase 4 — Syntax and dependencies
 
+See [the implemented algorithms](docs/SYNTAX.md) and [ADR 0008](docs/decisions/0008-syntax.md). Search and model integrations require separate approval.
+
 - Add pinned Tree-sitter grammars and syntax chunks, symbol navigation, imports and graph queries. Display evidence and unresolved edges.
 - Golden Python, JS/JSX and TS/TSX fixtures verify Unicode lines, nested declarations, aliases, malformed files, cycles and ambiguous targets. Demonstrate exact versus heuristic paths and full versus incremental graph equivalence after changing an exported name.
+
+### Release risks carried forward
+
+- Anonymous acquisition is limited to 55 GitHub requests per attempt. The successful public smoke test used a one-file repository. Before release, plan scalable authenticated or batched acquisition with least privilege, cost limits and controlled representative real repositories. Evaluate graph speed, accuracy, native parser resilience and error handling on those workloads.
+- Commission an independent review of the custom local Git object reader. Define retention, reachability checks and garbage collection for historical snapshots, content and syntax runs. Operators manage storage today.
+- Investigate the Phase 3 worker health timeout observed under load. Verify hosted CI and perform a full disaster-recovery restore before release. A dump inventory and populated migration test cover only part of recovery.
+- These risks do not block local Phase 4 because the worker analyzes existing screened data and the verification corpus uses isolated generated inputs. They limit claims about production readiness.
 
 ## Phase 5 — Search and evaluation baseline
 

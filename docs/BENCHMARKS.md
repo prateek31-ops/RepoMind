@@ -1,8 +1,41 @@
-# Ingestion benchmark
+# Local benchmarks
+
+## Phase 4 syntax and dependency analysis · 2026-12-13
+
+Follow [the isolated setup](TESTING.md) in a dedicated PowerShell session with the Phase 4 variables. From the root, while the project is running, use the following command to write a fresh report. Change the output filename to keep the [recorded measurements](../evals/phase4.json).
+
+```powershell
+python evals/runners/syntax_bench.py --trials 2 --output evals/phase4.json
+```
+
+[Dataset generator](../infra/fixtures.py) and [runner with ground truth](../evals/runners/syntax_bench.py) are deterministic for a given size. Atlas20 and Atlas200 contain 20 or 200 Python rate modules and the same number of JS, TS, JSX and TSX views combined. In each family a module imports one named declaration from its successor, wrapping around. Each graph therefore has two file cycles. The separate billing fixture exercises cross-file aliases, barrel exports, malformed input and missing targets. No benchmark requests GitHub.
+
+Each trial uses independent users and repositories. One analyzes base, then main with a trailing newline added to 10% of files. The other analyzes the identical main commit from scratch. The first repository cannot supply units to the second. The runner requires identical commits and semantic hashes, exact parser invocation counts, all manifest files and the expected directed file pairs. Test order is fixed. OS and service caches can be warm. These are small generated files with predictable topology. A newline change exercises byte invalidation with unchanged dependency topology. The integration suite separately changes exports and removes and renames targets.
+
+Worker duration spans the persisted attempt through completion before final commit. Wall time includes API submission, relay and polling every 250 ms. Neither includes source acquisition. Throughput divides newly parsed files by the extraction stage including process startup, reuse checks and hashing. Graph latency is the median of five authenticated depth-five outgoing import walks through the local proxy. Each reached six vertices. Storage sums pg_column_size of the six new tables for the repository and subtracts the base total for incremental runs. It excludes source rows, indexes, page overhead, TOAST overhead and WAL. Values describe logical row space, not physical disk growth.
+
+| Files | Trial | Mode | Worker ms | Wall ms | Parsed / reused | Parsed per extraction s | Graph ms | Added row bytes | Worker MiB after |
+| ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 40 | 1 | Full | 736.28 | 2254.88 | 40 / 0 | 129.84 | 40.03 | 182680 | 146.59 |
+| 40 | 1 | Incremental | 780.99 | 2296.82 | 4 / 36 | 11.23 | 48.18 | 111262 | 147.23 |
+| 40 | 2 | Full | 909.30 | 2283.08 | 40 / 0 | 140.55 | 43.70 | 182680 | 170.58 |
+| 40 | 2 | Incremental | 616.06 | 2507.75 | 4 / 36 | 14.67 | 39.91 | 111262 | 148.27 |
+| 400 | 1 | Full | 4132.01 | 6154.81 | 400 / 0 | 544.25 | 180.68 | 1827782 | 178.32 |
+| 400 | 1 | Incremental | 3446.79 | 4306.10 | 40 / 360 | 110.38 | 302.94 | 1109924 | 177.25 |
+| 400 | 2 | Full | 4151.81 | 6210.86 | 400 / 0 | 587.58 | 343.14 | 1827782 | 178.69 |
+| 400 | 2 | Incremental | 4079.58 | 4857.31 | 40 / 360 | 54.45 | 328.21 | 1109924 | 177.43 |
+
+The median across twenty target graph requests per dataset was 43.00 ms at 40 files and 305.85 ms at 400 files. Every comparison matched. At 40 files the result had 100 symbols, 120 chunks, 140 nodes and 280 relationship records. At 400 it had 1,000 symbols, 1,200 chunks, 1,400 nodes and 2,800 relationships. Exact file imports matched 40/40 or 400/400 in each run with zero extra exact pairs. This measures controlled imports only. Calls such as String remain unresolved and name bindings can be heuristic. See the raw report for every graph sample, commit, fingerprint, base, stage timing and resolution count.
+
+Mean worker times were 822.79 vs 698.53 ms and 4141.91 vs 3763.19 ms for full vs incremental respectively. Reusing 90% of units did not eliminate graph rebuilds. Publication alone took 2.71–3.24 seconds at 400 files. One small incremental attempt was slower than full, and both small end-to-end comparisons were slower. With two trials no general speedup follows. Worker cgroup memory.current was sampled after each measurement. Lifetime memory.peak reached 210.48 MiB for the first size and 264.95 MiB overall under the unchanged 320 MiB limit. These peaks include earlier worker activity, not isolated per-trial maxima.
+
+Initial large trials hit the two-second SQL timeout on joined node and import pages. Membership lookup now uses a statement-level subquery, vertex labels load for the selected page, and the imports endpoint pages edges before looking up paths. The timeout was kept. Only complete reruns of both sizes are in the report. Follow up with representative real repositories, more independent trials and sparse as well as high-fan-out graphs before release.
+
+## Phase 3 ingestion benchmark
 
 ## Reproduction
 
-Run [the isolated verification setup](TESTING.md) through the browser tests. Keep its PowerShell variables and services running. From the root run the following command. It creates synthetic test accounts and repository rows. Reserve this stack for testing.
+For this historical ingestion runner use [the isolated verification setup](TESTING.md) with COMPOSE_PROJECT_NAME=repomind-p3, RM_WEB_PORT=15173, RM_API_PORT=18003 and WEB_URL=http://127.0.0.1:15173. Keep those settings for shutdown, explicitly targeting repomind-p3. From the root run the following command. It creates synthetic test accounts and repository rows. Reserve this stack for testing.
 
 ```powershell
 python evals/runners/ingestion.py --trials 2 --output evals/phase3.json
