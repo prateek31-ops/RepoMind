@@ -1,0 +1,290 @@
+[
+  {
+    "dataset": "small",
+    "trial": 1,
+    "base": {
+      "worker_ms": 1891.95,
+      "end_to_end_ms": 3310.03,
+      "stages_ms": {
+        "scan": 185.27,
+        "persist": 276.65,
+        "process": 1293.02,
+        "resolve": 23.54
+      },
+      "entries": 102,
+      "included": 100,
+      "excluded": 2,
+      "processed": 100,
+      "reused": 0,
+      "processed_bytes": 202690,
+      "total_bytes": 202690,
+      "manifest": "b9f4ad8518892797902410d30d2016097d451911e29f5e5aa704752c970bd1f2",
+      "commit_oid": "13676342cd70c6237be2fb65c9a995ae983fcb94",
+      "changes": {
+        "added": 100
+      }
+    },
+    "incremental": {
+      "worker_ms": 753.58,
+      "end_to_end_ms": 2743.92,
+      "stages_ms": {
+        "scan": 207.06,
+        "persist": 300.95,
+        "process": 76.81,
+        "resolve": 21.13
+      },
+      "entries": 102,
+      "included": 100,
+      "excluded": 2,
+      "processed": 5,
+      "reused": 95,
+      "processed_bytes": 10185,
+      "total_bytes": 202745,
+      "manifest": "822f5cf25ccc4c0475875c511fb40ac0d6f89200ab7af60f68de7778512c4670",
+      "commit_oid": "25bdc51066a5634acb1e154cf8c1ff680477518f",
+      "changes": {
+        "modified": 5,
+        "unchanged": 95
+      }
+    },
+    "full": {
+      "worker_ms": 2695.89,
+      "end_to_end_ms": 3945.07,
+      "stages_ms": {
+        "scan": 193.34,
+        "persist": 467.78,
+        "process": 1869.49,
+        "resolve": 21.46
+      },
+      "entries": 102,
+      "included": 100,
+      "excluded": 2,
+      "processed": 100,
+      "reused": 0,
+      "processed_bytes": 202745,
+      "total_bytes": 202745,
+      "manifest": "822f5cf25ccc4c0475875c511fb40ac0d6f89200ab7af60f68de7778512c4670",
+      "commit_oid": "25bdc51066a5634acb1e154cf8c1ff680477518f",
+      "changes": {
+        "added": 100
+      }
+    },
+    "worker_cgroup_bytes_after": 151777280
+  },
+  {
+    "dataset": "small",
+    "trial": 2,
+    "base": {
+      "worker_ms": 2856.19,
+      "end_to_end_ms": 4948.34,
+      "stages_ms": {
+        "scan": 394.04,
+        "persist": 469.14,
+        "process": 1748.05,
+        "resolve": 38.39
+      },
+      "entries": 102,
+      "included": 100,
+      "excluded": 2,
+      "processed": 100,
+      "reused": 0,
+      "processed_bytes": 202690,
+      "total_bytes": 202690,
+      "manifest": "b9f4ad8518892797902410d30d2016097d451911e29f5e5aa704752c970bd1f2",
+      "commit_oid": "13676342cd70c6237be2fb65c9a995ae983fcb94",
+      "changes": {
+        "added": 100
+      }
+    },
+    "incremental": {
+      "worker_ms": 1093.17,
+      "end_to_end_ms": 2285.33,
+      "stages_ms": {
+        "scan": 295.48,
+        "persist": 490.75,
+        "process": 72.14,
+        "resolve": 33.84
+      },
+      "entries": 102,
+      "included": 100,
+      "excluded": 2,
+      "processed": 5,
+      "reused": 95,
+      "processed_bytes": 10185,
+      "total_bytes": 202745,
+      "manifest": "822f5cf25ccc4c0475875c511fb40ac0d6f89200ab7af60f68de7778512c4670",
+      "commit_oid": "25bdc51066a5634acb1e154cf8c1ff680477518f",
+      "changes": {
+        "modified": 5,
+        "unchanged": 95
+      }
+    },
+    "full": {
+      "worker_ms": 3019.87,
+      "end_to_end_ms": 3744.15,
+      "stages_ms": {
+        "scan": 252.89,
+        "persist": 448.71,
+        "process": 2132.0,
+        "resolve": 25.68
+      },
+      "entries": 102,
+      "included": 100,
+      "excluded": 2,
+      "processed": 100,
+      "reused": 0,
+      "processed_bytes": 202745,
+      "total_bytes": 202745,
+      "manifest": "822f5cf25ccc4c0475875c511fb40ac0d6f89200ab7af60f68de7778512c4670",
+      "commit_oid": "25bdc51066a5634acb1e154cf8c1ff680477518f",
+      "changes": {
+        "added": 100
+      }
+    },
+    "worker_cgroup_bytes_after": 155791360
+  },
+  {
+    "dataset": "medium",
+    "trial": 1,
+    "base": {
+      "worker_ms": 25875.12,
+      "end_to_end_ms": 27201.89,
+      "stages_ms": {
+        "scan": 231.03,
+        "persist": 4487.89,
+        "process": 20967.07,
+        "resolve": 25.15
+      },
+      "entries": 1002,
+      "included": 1000,
+      "excluded": 2,
+      "processed": 1000,
+      "reused": 0,
+      "processed_bytes": 2027890,
+      "total_bytes": 2027890,
+      "manifest": "2efdf2d381a354c5db4c7589dac7e4a68f3cd7d96d9ff06ea110ed40dd575a1b",
+      "commit_oid": "7c562b248b912e397c45fc4bd12fd1b5aa5e930e",
+      "changes": {
+        "added": 1000
+      }
+    },
+    "incremental": {
+      "worker_ms": 2179.42,
+      "end_to_end_ms": 2356.17,
+      "stages_ms": {
+        "scan": 183.15,
+        "persist": 1243.75,
+        "process": 579.83,
+        "resolve": 14.76
+      },
+      "entries": 1002,
+      "included": 1000,
+      "excluded": 2,
+      "processed": 50,
+      "reused": 950,
+      "processed_bytes": 101890,
+      "total_bytes": 2028440,
+      "manifest": "fcc7e56c642ed74994f54f650bfbace7cdb80652078731c81205640b352a5cbc",
+      "commit_oid": "98f63094e0329de54a54197d54bfbc3bf1cf4891",
+      "changes": {
+        "modified": 50,
+        "unchanged": 950
+      }
+    },
+    "full": {
+      "worker_ms": 19659.29,
+      "end_to_end_ms": 21636.78,
+      "stages_ms": {
+        "scan": 168.88,
+        "persist": 2122.33,
+        "process": 17236.29,
+        "resolve": 13.44
+      },
+      "entries": 1002,
+      "included": 1000,
+      "excluded": 2,
+      "processed": 1000,
+      "reused": 0,
+      "processed_bytes": 2028440,
+      "total_bytes": 2028440,
+      "manifest": "fcc7e56c642ed74994f54f650bfbace7cdb80652078731c81205640b352a5cbc",
+      "commit_oid": "98f63094e0329de54a54197d54bfbc3bf1cf4891",
+      "changes": {
+        "added": 1000
+      }
+    },
+    "worker_cgroup_bytes_after": 181735424
+  },
+  {
+    "dataset": "medium",
+    "trial": 2,
+    "base": {
+      "worker_ms": 15206.41,
+      "end_to_end_ms": 16379.12,
+      "stages_ms": {
+        "scan": 141.3,
+        "persist": 2701.44,
+        "process": 12253.59,
+        "resolve": 14.87
+      },
+      "entries": 1002,
+      "included": 1000,
+      "excluded": 2,
+      "processed": 1000,
+      "reused": 0,
+      "processed_bytes": 2027890,
+      "total_bytes": 2027890,
+      "manifest": "2efdf2d381a354c5db4c7589dac7e4a68f3cd7d96d9ff06ea110ed40dd575a1b",
+      "commit_oid": "7c562b248b912e397c45fc4bd12fd1b5aa5e930e",
+      "changes": {
+        "added": 1000
+      }
+    },
+    "incremental": {
+      "worker_ms": 3399.72,
+      "end_to_end_ms": 4453.47,
+      "stages_ms": {
+        "scan": 273.86,
+        "persist": 1738.81,
+        "process": 780.13,
+        "resolve": 58.47
+      },
+      "entries": 1002,
+      "included": 1000,
+      "excluded": 2,
+      "processed": 50,
+      "reused": 950,
+      "processed_bytes": 101890,
+      "total_bytes": 2028440,
+      "manifest": "fcc7e56c642ed74994f54f650bfbace7cdb80652078731c81205640b352a5cbc",
+      "commit_oid": "98f63094e0329de54a54197d54bfbc3bf1cf4891",
+      "changes": {
+        "modified": 50,
+        "unchanged": 950
+      }
+    },
+    "full": {
+      "worker_ms": 17622.24,
+      "end_to_end_ms": 18026.91,
+      "stages_ms": {
+        "scan": 381.98,
+        "persist": 1902.26,
+        "process": 15069.19,
+        "resolve": 37.42
+      },
+      "entries": 1002,
+      "included": 1000,
+      "excluded": 2,
+      "processed": 1000,
+      "reused": 0,
+      "processed_bytes": 2028440,
+      "total_bytes": 2028440,
+      "manifest": "fcc7e56c642ed74994f54f650bfbace7cdb80652078731c81205640b352a5cbc",
+      "commit_oid": "98f63094e0329de54a54197d54bfbc3bf1cf4891",
+      "changes": {
+        "added": 1000
+      }
+    },
+    "worker_cgroup_bytes_after": 182751232
+  }
+]
