@@ -238,6 +238,16 @@ class Job(Base):
             name="fk_analysis_target",
         ),
         UniqueConstraint("repo_id", "target_id", "id", name="uq_job_target"),
+        ForeignKeyConstraint(
+            ["repo_id", "target_id", "search_analysis_id"],
+            ["analyses.repo_id", "analyses.snapshot_id", "analyses.id"],
+            name="fk_search_analysis",
+            use_alter=True,
+        ),
+        CheckConstraint(
+            "(search_analysis_id IS NULL AND search_kind IS NULL) OR (search_analysis_id IS NOT NULL AND target_id IS NOT NULL AND search_kind IS NOT NULL AND search_kind IN ('lexical','source','enriched'))",
+            name="search_job_pair",
+        ),
         Index("ix_syntax_history", "repo_id", "target_id", "generation"),
         ForeignKeyConstraint(
             ["repo_id", "snapshot_id"], ["snapshots.repo_id", "snapshots.id"]
@@ -263,6 +273,8 @@ class Job(Base):
     actor_id: Mapped[UUID] = mapped_column(ForeignKey("users.id"))
     command: Mapped[UUID]
     target_id: Mapped[UUID | None]
+    search_analysis_id: Mapped[UUID | None]
+    search_kind: Mapped[str | None] = mapped_column(String(12))
     request_digest: Mapped[str] = mapped_column(String(64))
     generation: Mapped[int]
     requested_ref: Mapped[str | None] = mapped_column(String(120))
@@ -304,3 +316,4 @@ class Attempt(Base):
     ended_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     outcome: Mapped[str | None] = mapped_column(String(40))
     timings_ms: Mapped[dict[str, float]] = mapped_column(JSONB, default=dict)
+    embedding_stats: Mapped[dict[str, int] | None] = mapped_column(JSONB)

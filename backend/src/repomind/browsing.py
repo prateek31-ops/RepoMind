@@ -65,6 +65,8 @@ class Row(BaseModel):
 
 class JobInfo(Row):
     target_id: UUID | None
+    search_analysis_id: UUID | None
+    search_kind: str | None
     id: UUID
     requested_ref: str | None
     branch: str | None
@@ -86,6 +88,7 @@ class AttemptInfo(Row):
     ended_at: datetime | None
     outcome: str | None
     timings_ms: dict[str, float]
+    embedding_stats: dict[str, int] | None
 
 
 class History(JobInfo):
@@ -130,9 +133,14 @@ def submit(
     command: Command,
     retry: UUID | None = None,
     target: Snapshot | None = None,
+    analysis_id: UUID | None = None,
+    search_kind: str | None = None,
 ) -> JobInfo:
     fingerprint = digest(
-        (str(target.id) if target else "") + str(retry) + command.model_dump_json()
+        (str(target.id) if target else "")
+        + str(retry)
+        + command.model_dump_json()
+        + (str(analysis_id) + str(search_kind) if analysis_id else "")
     )
     job = db.scalar(
         select(Job).where(
@@ -145,8 +153,11 @@ def submit(
     else:
         if retry:
             old = find_job(db, repo, retry)
-            if old.state != "failed" or old.target_id != (
-                target.id if target else None
+            if (
+                old.state != "failed"
+                or old.search_analysis_id != analysis_id
+                or old.search_kind != search_kind
+                or old.target_id != (target.id if target else None)
             ):
                 raise HTTPException(409)
             ref = old.requested_ref
@@ -170,12 +181,17 @@ def submit(
                     Job.repo_id == repo.id,
                     Job.created_at > now() - timedelta(hours=1),
                     Job.target_id.is_not(None) if target else Job.target_id.is_(None),
+                    Job.search_analysis_id.is_not(None)
+                    if analysis_id
+                    else Job.search_analysis_id.is_(None),
                 )
             )
             or 0
         ) >= 5:
             raise HTTPException(429, headers={"Retry-After": "3600"})
         job = Job(
+            search_analysis_id=analysis_id,
+            search_kind=search_kind,
             target_id=target.id if target else None,
             commit_oid=target.commit_oid if target else None,
             repo_id=repo.id,
@@ -190,7 +206,9 @@ def submit(
         audit(
             db,
             request,
-            "syntax.submitted"
+            "search.submitted"
+            if analysis_id
+            else "syntax.submitted"
             if target
             else "ingestion.retry"
             if retry
@@ -238,7 +256,18 @@ def cancel(db: DB, request: Request, actor: Actor, repo: Repo, job_id: UUID) -> 
             raise HTTPException(409)
     else:
         finish(db, job, "cancelled")
-        audit(db, request, "ingestion.cancelled", actor.user.id, repo.id, job.id)
+        audit(
+            db,
+            request,
+            "search.cancelled"
+            if job.search_analysis_id
+            else "syntax.cancelled"
+            if job.target_id
+            else "ingestion.cancelled",
+            actor.user.id,
+            repo.id,
+            job.id,
+        )
         db.commit()
     return JobInfo.model_validate(job)
 

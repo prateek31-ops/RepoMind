@@ -67,7 +67,11 @@ def latest(db: DB, record: Snapshot, run_id: UUID | None = None) -> Analysis | N
 def status(db: DB, repo: Repo, record: Pinned) -> Record:
     job = db.scalar(
         select(Job.id)
-        .where(Job.repo_id == repo.id, Job.target_id == record.id)
+        .where(
+            Job.repo_id == repo.id,
+            Job.target_id == record.id,
+            Job.search_analysis_id.is_(None),
+        )
         .order_by(Job.generation.desc())
         .limit(1)
     )

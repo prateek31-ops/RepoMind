@@ -1,0 +1,81 @@
+{
+  "dataset": "atlas200",
+  "outcomes": [
+    "lease_expired",
+    "completed"
+  ],
+  "recovery_seconds": 65.59,
+  "offline_status": 409,
+  "fallback": "keyword",
+  "failed": "model_unavailable",
+  "stats": {
+    "failed": 8,
+    "reused": 0,
+    "generated": 0,
+    "invalidated": 1200,
+    "inference_calls": 0
+  },
+  "load_ms": 1293.532,
+  "queries": [
+    {
+      "query": "price7",
+      "wall_ms": 85.029,
+      "query_embedding": 7.272,
+      "retrieval": 41.502,
+      "fusion": 0.029,
+      "expansion": 0.001,
+      "evidence": 4.293,
+      "total": 70.296
+    },
+    {
+      "query": "quote for a customer",
+      "wall_ms": 70.48,
+      "query_embedding": 5.934,
+      "retrieval": 26.846,
+      "fusion": 0.061,
+      "expansion": 0.001,
+      "evidence": 3.36,
+      "total": 54.659
+    },
+    {
+      "query": "rate2",
+      "wall_ms": 70.386,
+      "query_embedding": 6.122,
+      "retrieval": 26.502,
+      "fusion": 0.059,
+      "expansion": 0.001,
+      "evidence": 3.131,
+      "total": 53.669
+    },
+    {
+      "query": "calculate value",
+      "wall_ms": 66.65,
+      "query_embedding": 5.206,
+      "retrieval": 27.619,
+      "fusion": 0.031,
+      "expansion": 0.0,
+      "evidence": 2.936,
+      "total": 53.029
+    },
+    {
+      "query": "Plan1",
+      "wall_ms": 70.637,
+      "query_embedding": 5.348,
+      "retrieval": 26.087,
+      "fusion": 0.03,
+      "expansion": 0.0,
+      "evidence": 2.705,
+      "total": 52.533
+    },
+    {
+      "query": "render3",
+      "wall_ms": 328.545,
+      "query_embedding": 6.467,
+      "retrieval": 286.825,
+      "fusion": 0.039,
+      "expansion": 0.001,
+      "evidence": 3.788,
+      "total": 313.969
+    }
+  ]
+}

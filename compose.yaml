@@ -13,6 +13,16 @@ x-runtime: &runtime
   stop_grace_period: 25s
 
 x-settings: &settings
+  RM_EMBED_BATCH: ${RM_EMBED_BATCH:-8}
+  RM_EMBED_TOKENS: ${RM_EMBED_TOKENS:-256}
+  RM_EMBED_TIMEOUT: ${RM_EMBED_TIMEOUT:-12}
+  RM_SEARCH_CHUNKS: ${RM_SEARCH_CHUNKS:-5000}
+  RM_SEARCH_QUERY: ${RM_SEARCH_QUERY:-2000}
+  RM_SEARCH_CONTEXT: ${RM_SEARCH_CONTEXT:-24576}
+  RM_SEARCH_CANDIDATES: ${RM_SEARCH_CANDIDATES:-50}
+  RM_SEARCH_NEIGHBORS: ${RM_SEARCH_NEIGHBORS:-20}
+  RM_SEARCH_RRF: ${RM_SEARCH_RRF:-60}
+  RM_SEARCH_SECONDS: ${RM_SEARCH_SECONDS:-165}
   RM_PARSE_BYTES: ${RM_PARSE_BYTES:-262144}
   RM_PARSE_MS: ${RM_PARSE_MS:-1500}
   RM_SYNTAX_NODES: ${RM_SYNTAX_NODES:-40000}
@@ -51,6 +61,28 @@ x-health: &health
   start_interval: 2s
 
 services:
+  inference:
+    <<: *runtime
+    profiles: [semantic]
+    build:
+      context: backend
+      target: inference
+    networks: [vectors]
+    environment:
+      RM_INFERENCE_CONCURRENCY: ${RM_INFERENCE_CONCURRENCY:-1}
+    volumes:
+      - type: bind
+        source: ./.local/minilm
+        target: /model
+        read_only: true
+        bind:
+          create_host_path: false
+    cpus: 1.0
+    mem_limit: 320m
+    pids_limit: 40
+    healthcheck:
+      <<: *health
+      test: [CMD, python, -c, "import urllib.request as u; u.urlopen('http://127.0.0.1:8090/status',timeout=4)"]
   db:
     image: pgvector/pgvector:1.0.0-pg17-bookworm@sha256:0a878d7e36210c23fc5a08d526a399a0c27726ac33e739e3dbfc78f5dea106ba
     environment:
@@ -111,7 +143,7 @@ services:
       RM_SESSION_SECONDS: "${RM_SESSION_SECONDS:-28800}"
       RM_REPOSITORY_LIMIT: "${RM_REPOSITORY_LIMIT:-50}"
     ports: ["127.0.0.1:${RM_API_PORT:-8000}:8000"]
-    networks: [default, private]
+    networks: [default, private, vectors]
     depends_on: *deps
     healthcheck:
       <<: *health
@@ -126,7 +158,7 @@ services:
       <<: *settings
       RM_WORKER_CONCURRENCY: ${RM_WORKER_CONCURRENCY:-1}
       RM_LOCAL_GRANTS: '${RM_LOCAL_GRANTS:-{}}'
-    networks: [private, acquisition]
+    networks: [private, acquisition, vectors]
     depends_on: *deps
     healthcheck:
       <<: *health
@@ -164,10 +196,12 @@ services:
       context: backend
       target: test
     environment: *settings
-    networks: [private]
+    networks: [private, vectors]
     mem_limit: 768m
 
 networks:
+  vectors:
+    internal: true
   acquisition: {}
   private:
     internal: true

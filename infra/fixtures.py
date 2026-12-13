@@ -1,6 +1,7 @@
 """Generate deterministic, self-authored bare SHA-1 fixtures. Never open imported Git worktrees."""
 
 import hashlib
+import json
 import os
 import subprocess
 import tempfile
@@ -94,12 +95,30 @@ def generate(folder: Path, count: int = 0, packed: bool = False) -> None:
         )
         return key
 
+    if folder.name == "portal":
+        source = Path(__file__).resolve().parents[1] / "evals" / "portal.json"
+        commit(
+            "main",
+            {
+                path: data.encode()
+                for path, data in json.loads(source.read_text("utf8")).items()
+            },
+        )
+        (folder / "HEAD").write_bytes(b"ref: refs/heads/main\n")
+        return
     if folder.name == "project" or folder.name.startswith("atlas"):
         files = project() if not count else atlas(count)
         base = commit("base", files)
         if count:
+            edited = files.copy()
             for path in list(files)[: count // 5]:
+                edited[path] = (
+                    files[path]
+                    .replace(b"value * ", b"value * 2 + ")
+                    .replace(b"String(v + ", b"String(2 * v + ")
+                )
                 files[path] += b"\n"
+            commit("edited", edited, base)
         else:
             files["billing/ledger.py"] = files.pop("billing/audit.py")
             del files["ui/format.js"]
@@ -182,8 +201,11 @@ if __name__ == "__main__":
         ("small", 100),
         ("medium", 1000),
         ("project", 0),
+        ("portal", 0),
         ("atlas20", 20),
         ("atlas200", 200),
+        ("atlas20edit", 20),
+        ("atlas200edit", 200),
     ):
         if (ROOT / name).exists():
             continue

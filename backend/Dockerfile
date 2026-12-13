@@ -18,6 +18,17 @@ ENV MYPY_CACHE_DIR=/tmp/mypy RUFF_CACHE_DIR=/tmp/ruff
 USER app
 CMD ["pytest", "-p", "no:cacheprovider"]
 
+FROM tooling AS inference-deps
+COPY inference/pyproject.toml inference/uv.lock ./
+RUN --mount=type=cache,target=/root/.cache/uv uv sync --locked --no-dev --no-build
+
+FROM base AS inference
+COPY --from=inference-deps /app/.venv ./.venv
+COPY inference/*.py ./
+ENV HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+USER app
+CMD ["python","server.py"]
+
 FROM base AS runtime
 COPY --from=deps /app/.venv ./.venv
 COPY alembic.ini ./

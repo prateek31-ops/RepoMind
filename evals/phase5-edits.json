@@ -1,0 +1,5858 @@
+[
+  {
+    "dataset": "atlas20edit",
+    "branch": "edited",
+    "trial": 1,
+    "model": {
+      "provider": "local",
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "dimensions": 384,
+      "weights": "quint8_avx2",
+      "tokenizer": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+      "runtime": "onnxruntime-1.32.0",
+      "pool": "masked-mean-l2-v1",
+      "limit": 256,
+      "preprocessing": "enriched",
+      "version": 1,
+      "metric": "cosine",
+      "available": true,
+      "load_ms": 1293.532
+    },
+    "base": {
+      "commit": "2987115038a8869463b582f05ca5003472410cd1",
+      "profile": "5fe3dea2d9ac904372ffdb825c6dd55a25025ab6844d31a5092538c60c13c0aa",
+      "fingerprint": "47144e98051879eb66fde7400084b2d26cec12637e5beba88f74a6db20974130",
+      "stats": {
+        "terms": 200,
+        "failed": 0,
+        "reused": 0,
+        "batches": 15,
+        "windows": 120,
+        "semantic": true,
+        "documents": 120,
+        "generated": 120,
+        "avg_length": 11.333333333333334,
+        "invalidated": 0,
+        "split_inputs": 0,
+        "inference_calls": 120
+      },
+      "stages_ms": {
+        "corpus": 122.176,
+        "publish": 218.858,
+        "embedding": 1756.435
+      },
+      "wall_ms": 3835.53,
+      "worker_ms": 2140.29,
+      "storage": {
+        "vector_bytes": 185280,
+        "vector_digest": "4e405d58253153b416dc9a2e2b6041fb",
+        "posting_bytes": 32641,
+        "document_bytes": 45208,
+        "plan": {
+          "operation": "Limit",
+          "rows": 50,
+          "index": null,
+          "children": [
+            {
+              "operation": "Result",
+              "rows": 1,
+              "index": null,
+              "children": []
+            },
+            {
+              "operation": "Sort",
+              "rows": 50,
+              "index": null,
+              "children": [
+                {
+                  "operation": "Result",
+                  "rows": 120,
+                  "index": null,
+                  "children": [
+                    {
+                      "operation": "Nested Loop",
+                      "rows": 120,
+                      "index": null,
+                      "children": [
+                        {
+                          "operation": "Index Scan",
+                          "rows": 120,
+                          "index": "search_documents_pkey",
+                          "children": []
+                        },
+                        {
+                          "operation": "Limit",
+                          "rows": 1,
+                          "index": null,
+                          "children": [
+                            {
+                              "operation": "Index Scan",
+                              "rows": 1,
+                              "index": "search_indexes_pkey",
+                              "children": [
+                                {
+                                  "operation": "Result",
+                                  "rows": 1,
+                                  "index": null,
+                                  "children": []
+                                }
+                              ]
+                            },
+                            {
+                              "operation": "Result",
+                              "rows": 1,
+                              "index": null,
+                              "children": []
+                            },
+                            {
+                              "operation": "Result",
+                              "rows": 1,
+                              "index": null,
+                              "children": [
+                                {
+                                  "operation": "Index Scan",
+                                  "rows": 1,
+                                  "index": "embeddings_pkey",
+                                  "children": []
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "execution_ms": 2.16
+      },
+      "queries": [
+        {
+          "query": "price7",
+          "mode": "vector",
+          "wall_ms": 98.978,
+          "query_embedding": 7.824,
+          "retrieval": 35.269,
+          "fusion": 0.099,
+          "expansion": 0.055,
+          "evidence": 14.896,
+          "total": 79.242
+        },
+        {
+          "query": "format6",
+          "mode": "vector",
+          "wall_ms": 75.366,
+          "query_embedding": 8.042,
+          "retrieval": 10.796,
+          "fusion": 0.03,
+          "expansion": 0.001,
+          "evidence": 5.737,
+          "total": 50.673
+        },
+        {
+          "query": "Plan1",
+          "mode": "vector",
+          "wall_ms": 80.21,
+          "query_embedding": 9.23,
+          "retrieval": 15.653,
+          "fusion": 0.032,
+          "expansion": 0.0,
+          "evidence": 7.735,
+          "total": 57.055
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "vector",
+          "wall_ms": 84.297,
+          "query_embedding": 9.744,
+          "retrieval": 15.022,
+          "fusion": 0.054,
+          "expansion": 0.0,
+          "evidence": 8.723,
+          "total": 60.406
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "vector",
+          "wall_ms": 97.287,
+          "query_embedding": 10.497,
+          "retrieval": 19.801,
+          "fusion": 0.045,
+          "expansion": 0.001,
+          "evidence": 17.803,
+          "total": 72.49
+        },
+        {
+          "query": "rate2",
+          "mode": "vector",
+          "wall_ms": 74.2,
+          "query_embedding": 7.916,
+          "retrieval": 8.904,
+          "fusion": 0.037,
+          "expansion": 0.001,
+          "evidence": 6.511,
+          "total": 49.27
+        },
+        {
+          "query": "render3",
+          "mode": "vector",
+          "wall_ms": 55.647,
+          "query_embedding": 6.154,
+          "retrieval": 6.954,
+          "fusion": 0.033,
+          "expansion": 0.0,
+          "evidence": 5.303,
+          "total": 35.772
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "vector",
+          "wall_ms": 53.819,
+          "query_embedding": 6.978,
+          "retrieval": 7.159,
+          "fusion": 0.037,
+          "expansion": 0.001,
+          "evidence": 5.586,
+          "total": 33.878
+        },
+        {
+          "query": "price7",
+          "mode": "keyword",
+          "wall_ms": 46.453,
+          "query_embedding": 0.0,
+          "retrieval": 8.953,
+          "fusion": 0.014,
+          "expansion": 0.001,
+          "evidence": 3.424,
+          "total": 27.813
+        },
+        {
+          "query": "format6",
+          "mode": "keyword",
+          "wall_ms": 50.088,
+          "query_embedding": 0.0,
+          "retrieval": 7.25,
+          "fusion": 0.013,
+          "expansion": 0.0,
+          "evidence": 3.202,
+          "total": 30.372
+        },
+        {
+          "query": "Plan1",
+          "mode": "keyword",
+          "wall_ms": 628.279,
+          "query_embedding": 0.0,
+          "retrieval": 591.746,
+          "fusion": 0.014,
+          "expansion": 0.001,
+          "evidence": 3.175,
+          "total": 609.753
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "keyword",
+          "wall_ms": 51.967,
+          "query_embedding": 0.0,
+          "retrieval": 7.125,
+          "fusion": 0.031,
+          "expansion": 0.001,
+          "evidence": 6.672,
+          "total": 32.254
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "keyword",
+          "wall_ms": 46.861,
+          "query_embedding": 0.0,
+          "retrieval": 7.015,
+          "fusion": 0.036,
+          "expansion": 0.001,
+          "evidence": 6.525,
+          "total": 29.977
+        },
+        {
+          "query": "rate2",
+          "mode": "keyword",
+          "wall_ms": 61.482,
+          "query_embedding": 0.0,
+          "retrieval": 11.458,
+          "fusion": 0.015,
+          "expansion": 0.0,
+          "evidence": 4.308,
+          "total": 40.053
+        },
+        {
+          "query": "render3",
+          "mode": "keyword",
+          "wall_ms": 55.7,
+          "query_embedding": 0.0,
+          "retrieval": 7.898,
+          "fusion": 0.011,
+          "expansion": 0.0,
+          "evidence": 3.857,
+          "total": 33.374
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "keyword",
+          "wall_ms": 53.856,
+          "query_embedding": 0.0,
+          "retrieval": 8.869,
+          "fusion": 0.026,
+          "expansion": 0.001,
+          "evidence": 6.939,
+          "total": 34.781
+        },
+        {
+          "query": "price7",
+          "mode": "hybrid",
+          "wall_ms": 52.95,
+          "query_embedding": 5.309,
+          "retrieval": 9.298,
+          "fusion": 0.111,
+          "expansion": 0.001,
+          "evidence": 4.263,
+          "total": 34.122
+        },
+        {
+          "query": "format6",
+          "mode": "hybrid",
+          "wall_ms": 67.248,
+          "query_embedding": 5.831,
+          "retrieval": 8.381,
+          "fusion": 0.055,
+          "expansion": 0.0,
+          "evidence": 4.591,
+          "total": 36.758
+        },
+        {
+          "query": "Plan1",
+          "mode": "hybrid",
+          "wall_ms": 47.614,
+          "query_embedding": 4.871,
+          "retrieval": 9.186,
+          "fusion": 0.053,
+          "expansion": 0.0,
+          "evidence": 5.835,
+          "total": 34.041
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "hybrid",
+          "wall_ms": 54.788,
+          "query_embedding": 6.387,
+          "retrieval": 11.252,
+          "fusion": 0.061,
+          "expansion": 0.0,
+          "evidence": 5.54,
+          "total": 38.914
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "hybrid",
+          "wall_ms": 51.191,
+          "query_embedding": 6.44,
+          "retrieval": 8.206,
+          "fusion": 0.072,
+          "expansion": 0.001,
+          "evidence": 5.734,
+          "total": 35.761
+        },
+        {
+          "query": "rate2",
+          "mode": "hybrid",
+          "wall_ms": 50.189,
+          "query_embedding": 6.25,
+          "retrieval": 8.834,
+          "fusion": 0.051,
+          "expansion": 0.001,
+          "evidence": 5.283,
+          "total": 33.936
+        },
+        {
+          "query": "render3",
+          "mode": "hybrid",
+          "wall_ms": 54.212,
+          "query_embedding": 5.954,
+          "retrieval": 10.929,
+          "fusion": 0.218,
+          "expansion": 0.001,
+          "evidence": 4.956,
+          "total": 38.276
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "hybrid",
+          "wall_ms": 52.132,
+          "query_embedding": 6.034,
+          "retrieval": 9.585,
+          "fusion": 0.061,
+          "expansion": 0.001,
+          "evidence": 6.32,
+          "total": 36.119
+        },
+        {
+          "query": "price7",
+          "mode": "dependency_hybrid",
+          "wall_ms": 73.505,
+          "query_embedding": 5.636,
+          "retrieval": 8.365,
+          "fusion": 0.095,
+          "expansion": 21.492,
+          "evidence": 4.222,
+          "total": 55.637
+        },
+        {
+          "query": "format6",
+          "mode": "dependency_hybrid",
+          "wall_ms": 107.789,
+          "query_embedding": 9.094,
+          "retrieval": 12.989,
+          "fusion": 0.125,
+          "expansion": 13.294,
+          "evidence": 4.402,
+          "total": 62.328
+        },
+        {
+          "query": "Plan1",
+          "mode": "dependency_hybrid",
+          "wall_ms": 72.049,
+          "query_embedding": 6.019,
+          "retrieval": 10.877,
+          "fusion": 0.09,
+          "expansion": 16.481,
+          "evidence": 5.49,
+          "total": 53.426
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "dependency_hybrid",
+          "wall_ms": 67.98,
+          "query_embedding": 7.51,
+          "retrieval": 9.02,
+          "fusion": 0.094,
+          "expansion": 12.156,
+          "evidence": 5.348,
+          "total": 50.079
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "dependency_hybrid",
+          "wall_ms": 80.551,
+          "query_embedding": 7.086,
+          "retrieval": 10.979,
+          "fusion": 0.118,
+          "expansion": 14.203,
+          "evidence": 4.651,
+          "total": 52.631
+        },
+        {
+          "query": "rate2",
+          "mode": "dependency_hybrid",
+          "wall_ms": 76.484,
+          "query_embedding": 5.963,
+          "retrieval": 9.432,
+          "fusion": 0.106,
+          "expansion": 19.706,
+          "evidence": 7.066,
+          "total": 55.9
+        },
+        {
+          "query": "render3",
+          "mode": "dependency_hybrid",
+          "wall_ms": 89.357,
+          "query_embedding": 5.895,
+          "retrieval": 9.183,
+          "fusion": 0.081,
+          "expansion": 13.988,
+          "evidence": 4.486,
+          "total": 49.444
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "dependency_hybrid",
+          "wall_ms": 61.892,
+          "query_embedding": 5.487,
+          "retrieval": 7.747,
+          "fusion": 0.092,
+          "expansion": 11.047,
+          "evidence": 5.248,
+          "total": 42.138
+        }
+      ],
+      "memory_bytes": {
+        "worker": {
+          "current": 183681024,
+          "lifetime_peak": 275136512
+        },
+        "inference": {
+          "current": 109092864,
+          "lifetime_peak": 180006912
+        },
+        "db": {
+          "current": 191901696,
+          "lifetime_peak": 234172416
+        }
+      },
+      "inputs_per_s": 68.32
+    },
+    "incremental": {
+      "commit": "a0f7715d2191da8bde49b0c0c10e041cf9a20d43",
+      "profile": "5fe3dea2d9ac904372ffdb825c6dd55a25025ab6844d31a5092538c60c13c0aa",
+      "fingerprint": "ccb7170cae4e0d9afc22ccd87c568d1061d92dc2cd34a92dbcc8d1c30a724eef",
+      "stats": {
+        "terms": 200,
+        "failed": 0,
+        "reused": 116,
+        "batches": 1,
+        "windows": 120,
+        "semantic": true,
+        "documents": 120,
+        "generated": 4,
+        "avg_length": 11.366666666666667,
+        "invalidated": 4,
+        "split_inputs": 0,
+        "inference_calls": 4
+      },
+      "stages_ms": {
+        "corpus": 71.718,
+        "publish": 122.497,
+        "embedding": 51.695
+      },
+      "wall_ms": 1714.69,
+      "worker_ms": 284.64,
+      "storage": {
+        "vector_bytes": 185280,
+        "vector_digest": "10b27a5ff8dec0358c5fa9418592f77d",
+        "posting_bytes": 32693,
+        "document_bytes": 45208,
+        "plan": {
+          "operation": "Limit",
+          "rows": 50,
+          "index": null,
+          "children": [
+            {
+              "operation": "Result",
+              "rows": 1,
+              "index": null,
+              "children": []
+            },
+            {
+              "operation": "Sort",
+              "rows": 50,
+              "index": null,
+              "children": [
+                {
+                  "operation": "Result",
+                  "rows": 120,
+                  "index": null,
+                  "children": [
+                    {
+                      "operation": "Nested Loop",
+                      "rows": 120,
+                      "index": null,
+                      "children": [
+                        {
+                          "operation": "Index Scan",
+                          "rows": 120,
+                          "index": "search_documents_pkey",
+                          "children": []
+                        },
+                        {
+                          "operation": "Limit",
+                          "rows": 1,
+                          "index": null,
+                          "children": [
+                            {
+                              "operation": "Index Scan",
+                              "rows": 1,
+                              "index": "search_indexes_pkey",
+                              "children": [
+                                {
+                                  "operation": "Result",
+                                  "rows": 1,
+                                  "index": null,
+                                  "children": []
+                                }
+                              ]
+                            },
+                            {
+                              "operation": "Result",
+                              "rows": 1,
+                              "index": null,
+                              "children": []
+                            },
+                            {
+                              "operation": "Result",
+                              "rows": 1,
+                              "index": null,
+                              "children": [
+                                {
+                                  "operation": "Index Scan",
+                                  "rows": 1,
+                                  "index": "embeddings_pkey",
+                                  "children": []
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "execution_ms": 1.454
+      },
+      "queries": [
+        {
+          "query": "price7",
+          "mode": "vector",
+          "wall_ms": 70.676,
+          "query_embedding": 8.564,
+          "retrieval": 12.253,
+          "fusion": 0.064,
+          "expansion": 0.001,
+          "evidence": 6.308,
+          "total": 51.247
+        },
+        {
+          "query": "format6",
+          "mode": "vector",
+          "wall_ms": 82.109,
+          "query_embedding": 9.399,
+          "retrieval": 11.307,
+          "fusion": 0.042,
+          "expansion": 0.001,
+          "evidence": 8.805,
+          "total": 57.255
+        },
+        {
+          "query": "Plan1",
+          "mode": "vector",
+          "wall_ms": 76.775,
+          "query_embedding": 7.598,
+          "retrieval": 9.901,
+          "fusion": 0.042,
+          "expansion": 0.001,
+          "evidence": 13.321,
+          "total": 54.069
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "vector",
+          "wall_ms": 59.302,
+          "query_embedding": 6.653,
+          "retrieval": 7.074,
+          "fusion": 0.028,
+          "expansion": 0.0,
+          "evidence": 5.237,
+          "total": 34.42
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "vector",
+          "wall_ms": 46.048,
+          "query_embedding": 6.234,
+          "retrieval": 6.654,
+          "fusion": 0.027,
+          "expansion": 0.0,
+          "evidence": 3.803,
+          "total": 31.169
+        },
+        {
+          "query": "rate2",
+          "mode": "vector",
+          "wall_ms": 52.971,
+          "query_embedding": 6.019,
+          "retrieval": 8.367,
+          "fusion": 0.031,
+          "expansion": 0.0,
+          "evidence": 6.266,
+          "total": 35.828
+        },
+        {
+          "query": "render3",
+          "mode": "vector",
+          "wall_ms": 57.66,
+          "query_embedding": 6.568,
+          "retrieval": 10.662,
+          "fusion": 0.033,
+          "expansion": 0.001,
+          "evidence": 6.746,
+          "total": 40.768
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "vector",
+          "wall_ms": 65.508,
+          "query_embedding": 6.487,
+          "retrieval": 13.225,
+          "fusion": 0.044,
+          "expansion": 0.001,
+          "evidence": 8.302,
+          "total": 48.465
+        },
+        {
+          "query": "price7",
+          "mode": "keyword",
+          "wall_ms": 58.406,
+          "query_embedding": 0.0,
+          "retrieval": 8.842,
+          "fusion": 0.011,
+          "expansion": 0.001,
+          "evidence": 3.581,
+          "total": 37.71
+        },
+        {
+          "query": "format6",
+          "mode": "keyword",
+          "wall_ms": 48.24,
+          "query_embedding": 0.0,
+          "retrieval": 6.188,
+          "fusion": 0.011,
+          "expansion": 0.001,
+          "evidence": 3.049,
+          "total": 27.507
+        },
+        {
+          "query": "Plan1",
+          "mode": "keyword",
+          "wall_ms": 42.19,
+          "query_embedding": 0.0,
+          "retrieval": 5.131,
+          "fusion": 0.008,
+          "expansion": 0.0,
+          "evidence": 2.482,
+          "total": 25.326
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "keyword",
+          "wall_ms": 37.834,
+          "query_embedding": 0.0,
+          "retrieval": 5.067,
+          "fusion": 0.017,
+          "expansion": 0.0,
+          "evidence": 5.51,
+          "total": 22.541
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "keyword",
+          "wall_ms": 39.391,
+          "query_embedding": 0.0,
+          "retrieval": 5.567,
+          "fusion": 0.067,
+          "expansion": 0.001,
+          "evidence": 5.755,
+          "total": 25.566
+        },
+        {
+          "query": "rate2",
+          "mode": "keyword",
+          "wall_ms": 34.733,
+          "query_embedding": 0.0,
+          "retrieval": 4.318,
+          "fusion": 0.011,
+          "expansion": 0.0,
+          "evidence": 3.824,
+          "total": 21.702
+        },
+        {
+          "query": "render3",
+          "mode": "keyword",
+          "wall_ms": 35.085,
+          "query_embedding": 0.0,
+          "retrieval": 4.922,
+          "fusion": 0.009,
+          "expansion": 0.0,
+          "evidence": 2.557,
+          "total": 21.564
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "keyword",
+          "wall_ms": 37.465,
+          "query_embedding": 0.0,
+          "retrieval": 5.105,
+          "fusion": 0.022,
+          "expansion": 0.0,
+          "evidence": 5.621,
+          "total": 22.724
+        },
+        {
+          "query": "price7",
+          "mode": "hybrid",
+          "wall_ms": 44.899,
+          "query_embedding": 5.819,
+          "retrieval": 8.575,
+          "fusion": 0.051,
+          "expansion": 0.0,
+          "evidence": 3.868,
+          "total": 30.759
+        },
+        {
+          "query": "format6",
+          "mode": "hybrid",
+          "wall_ms": 47.877,
+          "query_embedding": 5.946,
+          "retrieval": 7.847,
+          "fusion": 0.05,
+          "expansion": 0.0,
+          "evidence": 5.174,
+          "total": 31.728
+        },
+        {
+          "query": "Plan1",
+          "mode": "hybrid",
+          "wall_ms": 48.045,
+          "query_embedding": 5.609,
+          "retrieval": 8.41,
+          "fusion": 0.051,
+          "expansion": 0.0,
+          "evidence": 5.975,
+          "total": 33.313
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "hybrid",
+          "wall_ms": 48.875,
+          "query_embedding": 4.986,
+          "retrieval": 8.558,
+          "fusion": 0.059,
+          "expansion": 0.0,
+          "evidence": 5.442,
+          "total": 32.494
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "hybrid",
+          "wall_ms": 50.284,
+          "query_embedding": 6.692,
+          "retrieval": 10.692,
+          "fusion": 0.071,
+          "expansion": 0.0,
+          "evidence": 5.301,
+          "total": 36.181
+        },
+        {
+          "query": "rate2",
+          "mode": "hybrid",
+          "wall_ms": 52.006,
+          "query_embedding": 5.403,
+          "retrieval": 9.376,
+          "fusion": 0.051,
+          "expansion": 0.0,
+          "evidence": 6.076,
+          "total": 37.02
+        },
+        {
+          "query": "render3",
+          "mode": "hybrid",
+          "wall_ms": 72.569,
+          "query_embedding": 5.308,
+          "retrieval": 10.395,
+          "fusion": 0.1,
+          "expansion": 0.001,
+          "evidence": 6.262,
+          "total": 35.818
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "hybrid",
+          "wall_ms": 65.173,
+          "query_embedding": 6.959,
+          "retrieval": 8.14,
+          "fusion": 0.058,
+          "expansion": 0.0,
+          "evidence": 6.124,
+          "total": 38.393
+        },
+        {
+          "query": "price7",
+          "mode": "dependency_hybrid",
+          "wall_ms": 61.326,
+          "query_embedding": 5.838,
+          "retrieval": 12.071,
+          "fusion": 0.079,
+          "expansion": 10.948,
+          "evidence": 3.676,
+          "total": 46.59
+        },
+        {
+          "query": "format6",
+          "mode": "dependency_hybrid",
+          "wall_ms": 60.671,
+          "query_embedding": 6.517,
+          "retrieval": 8.792,
+          "fusion": 0.08,
+          "expansion": 10.556,
+          "evidence": 4.68,
+          "total": 44.592
+        },
+        {
+          "query": "Plan1",
+          "mode": "dependency_hybrid",
+          "wall_ms": 61.407,
+          "query_embedding": 5.648,
+          "retrieval": 8.918,
+          "fusion": 0.08399999999999999,
+          "expansion": 12.387,
+          "evidence": 4.997,
+          "total": 47.186
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "dependency_hybrid",
+          "wall_ms": 63.978,
+          "query_embedding": 5.844,
+          "retrieval": 9.711,
+          "fusion": 0.093,
+          "expansion": 12.079,
+          "evidence": 6.095,
+          "total": 49.451
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "dependency_hybrid",
+          "wall_ms": 59.865,
+          "query_embedding": 6.447,
+          "retrieval": 8.386,
+          "fusion": 0.10500000000000001,
+          "expansion": 11.189,
+          "evidence": 5.177,
+          "total": 45.095
+        },
+        {
+          "query": "rate2",
+          "mode": "dependency_hybrid",
+          "wall_ms": 61.745,
+          "query_embedding": 5.883,
+          "retrieval": 9.336,
+          "fusion": 0.08,
+          "expansion": 12.316,
+          "evidence": 5.104,
+          "total": 47.247
+        },
+        {
+          "query": "render3",
+          "mode": "dependency_hybrid",
+          "wall_ms": 63.258,
+          "query_embedding": 5.74,
+          "retrieval": 8.738,
+          "fusion": 0.08,
+          "expansion": 12.627,
+          "evidence": 3.878,
+          "total": 46.038
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "dependency_hybrid",
+          "wall_ms": 63.744,
+          "query_embedding": 6.24,
+          "retrieval": 8.615,
+          "fusion": 0.099,
+          "expansion": 13.575,
+          "evidence": 6.727,
+          "total": 49.948
+        }
+      ],
+      "memory_bytes": {
+        "worker": {
+          "current": 184164352,
+          "lifetime_peak": 275136512
+        },
+        "inference": {
+          "current": 108937216,
+          "lifetime_peak": 180006912
+        },
+        "db": {
+          "current": 192692224,
+          "lifetime_peak": 234172416
+        }
+      },
+      "inputs_per_s": 77.377
+    },
+    "full": {
+      "commit": "a0f7715d2191da8bde49b0c0c10e041cf9a20d43",
+      "profile": "5fe3dea2d9ac904372ffdb825c6dd55a25025ab6844d31a5092538c60c13c0aa",
+      "fingerprint": "ccb7170cae4e0d9afc22ccd87c568d1061d92dc2cd34a92dbcc8d1c30a724eef",
+      "stats": {
+        "terms": 200,
+        "failed": 0,
+        "reused": 0,
+        "batches": 15,
+        "windows": 120,
+        "semantic": true,
+        "documents": 120,
+        "generated": 120,
+        "avg_length": 11.366666666666667,
+        "invalidated": 0,
+        "split_inputs": 0,
+        "inference_calls": 120
+      },
+      "stages_ms": {
+        "corpus": 64.417,
+        "publish": 236.926,
+        "embedding": 1345.461
+      },
+      "wall_ms": 2877.73,
+      "worker_ms": 1689.83,
+      "storage": {
+        "vector_bytes": 185280,
+        "vector_digest": "10b27a5ff8dec0358c5fa9418592f77d",
+        "posting_bytes": 32693,
+        "document_bytes": 45208,
+        "plan": {
+          "operation": "Limit",
+          "rows": 50,
+          "index": null,
+          "children": [
+            {
+              "operation": "Result",
+              "rows": 1,
+              "index": null,
+              "children": []
+            },
+            {
+              "operation": "Sort",
+              "rows": 50,
+              "index": null,
+              "children": [
+                {
+                  "operation": "Result",
+                  "rows": 120,
+                  "index": null,
+                  "children": [
+                    {
+                      "operation": "Nested Loop",
+                      "rows": 120,
+                      "index": null,
+                      "children": [
+                        {
+                          "operation": "Index Scan",
+                          "rows": 120,
+                          "index": "search_documents_pkey",
+                          "children": []
+                        },
+                        {
+                          "operation": "Limit",
+                          "rows": 1,
+                          "index": null,
+                          "children": [
+                            {
+                              "operation": "Index Scan",
+                              "rows": 1,
+                              "index": "search_indexes_pkey",
+                              "children": [
+                                {
+                                  "operation": "Result",
+                                  "rows": 1,
+                                  "index": null,
+                                  "children": []
+                                }
+                              ]
+                            },
+                            {
+                              "operation": "Result",
+                              "rows": 1,
+                              "index": null,
+                              "children": []
+                            },
+                            {
+                              "operation": "Result",
+                              "rows": 1,
+                              "index": null,
+                              "children": [
+                                {
+                                  "operation": "Index Scan",
+                                  "rows": 1,
+                                  "index": "embeddings_pkey",
+                                  "children": []
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "execution_ms": 1.599
+      },
+      "queries": [
+        {
+          "query": "price7",
+          "mode": "vector",
+          "wall_ms": 76.815,
+          "query_embedding": 9.755,
+          "retrieval": 13.766,
+          "fusion": 0.032,
+          "expansion": 0.001,
+          "evidence": 6.007,
+          "total": 53.583
+        },
+        {
+          "query": "format6",
+          "mode": "vector",
+          "wall_ms": 70.023,
+          "query_embedding": 7.209,
+          "retrieval": 9.005,
+          "fusion": 0.05,
+          "expansion": 0.001,
+          "evidence": 7.037,
+          "total": 48.863
+        },
+        {
+          "query": "Plan1",
+          "mode": "vector",
+          "wall_ms": 71.917,
+          "query_embedding": 8.093,
+          "retrieval": 11.142,
+          "fusion": 0.028,
+          "expansion": 0.0,
+          "evidence": 5.947,
+          "total": 46.148
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "vector",
+          "wall_ms": 63.815,
+          "query_embedding": 6.616,
+          "retrieval": 7.617,
+          "fusion": 0.028,
+          "expansion": 0.001,
+          "evidence": 5.67,
+          "total": 41.007
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "vector",
+          "wall_ms": 50.821,
+          "query_embedding": 6.373,
+          "retrieval": 8.308,
+          "fusion": 0.028,
+          "expansion": 0.0,
+          "evidence": 4.139,
+          "total": 35.782
+        },
+        {
+          "query": "rate2",
+          "mode": "vector",
+          "wall_ms": 56.759,
+          "query_embedding": 8.112,
+          "retrieval": 7.874,
+          "fusion": 0.028,
+          "expansion": 0.0,
+          "evidence": 5.56,
+          "total": 39.693
+        },
+        {
+          "query": "render3",
+          "mode": "vector",
+          "wall_ms": 59.001,
+          "query_embedding": 7.101,
+          "retrieval": 10.837,
+          "fusion": 0.05,
+          "expansion": 0.0,
+          "evidence": 5.403,
+          "total": 40.626
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "vector",
+          "wall_ms": 53.945,
+          "query_embedding": 6.306,
+          "retrieval": 7.476,
+          "fusion": 0.054,
+          "expansion": 0.001,
+          "evidence": 5.565,
+          "total": 35.327
+        },
+        {
+          "query": "price7",
+          "mode": "keyword",
+          "wall_ms": 38.976,
+          "query_embedding": 0.0,
+          "retrieval": 6.23,
+          "fusion": 0.011,
+          "expansion": 0.001,
+          "evidence": 3.031,
+          "total": 24.199
+        },
+        {
+          "query": "format6",
+          "mode": "keyword",
+          "wall_ms": 53.856,
+          "query_embedding": 0.0,
+          "retrieval": 6.682,
+          "fusion": 0.012,
+          "expansion": 0.001,
+          "evidence": 4.381,
+          "total": 33.311
+        },
+        {
+          "query": "Plan1",
+          "mode": "keyword",
+          "wall_ms": 55.626,
+          "query_embedding": 0.0,
+          "retrieval": 9.627,
+          "fusion": 0.015,
+          "expansion": 0.001,
+          "evidence": 4.396,
+          "total": 35.91
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "keyword",
+          "wall_ms": 69.859,
+          "query_embedding": 0.0,
+          "retrieval": 10.291,
+          "fusion": 0.034,
+          "expansion": 0.001,
+          "evidence": 8.877,
+          "total": 44.389
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "keyword",
+          "wall_ms": 68.424,
+          "query_embedding": 0.0,
+          "retrieval": 10.412,
+          "fusion": 0.071,
+          "expansion": 0.001,
+          "evidence": 7.675,
+          "total": 43.406
+        },
+        {
+          "query": "rate2",
+          "mode": "keyword",
+          "wall_ms": 80.058,
+          "query_embedding": 0.0,
+          "retrieval": 7.732,
+          "fusion": 0.016,
+          "expansion": 0.001,
+          "evidence": 10.342,
+          "total": 42.175
+        },
+        {
+          "query": "render3",
+          "mode": "keyword",
+          "wall_ms": 55.166,
+          "query_embedding": 0.0,
+          "retrieval": 7.798,
+          "fusion": 0.01,
+          "expansion": 0.001,
+          "evidence": 3.095,
+          "total": 31.027
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "keyword",
+          "wall_ms": 66.177,
+          "query_embedding": 0.0,
+          "retrieval": 5.87,
+          "fusion": 0.024,
+          "expansion": 0.0,
+          "evidence": 5.436,
+          "total": 27.3
+        },
+        {
+          "query": "price7",
+          "mode": "hybrid",
+          "wall_ms": 72.312,
+          "query_embedding": 7.264,
+          "retrieval": 16.281,
+          "fusion": 0.091,
+          "expansion": 0.001,
+          "evidence": 6.286,
+          "total": 50.77
+        },
+        {
+          "query": "format6",
+          "mode": "hybrid",
+          "wall_ms": 80.556,
+          "query_embedding": 9.915,
+          "retrieval": 14.952,
+          "fusion": 0.084,
+          "expansion": 0.001,
+          "evidence": 7.337,
+          "total": 57.845
+        },
+        {
+          "query": "Plan1",
+          "mode": "hybrid",
+          "wall_ms": 71.406,
+          "query_embedding": 7.498,
+          "retrieval": 11.889,
+          "fusion": 0.059,
+          "expansion": 0.002,
+          "evidence": 5.812,
+          "total": 47.878
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "hybrid",
+          "wall_ms": 83.831,
+          "query_embedding": 8.248,
+          "retrieval": 14.044,
+          "fusion": 0.122,
+          "expansion": 0.001,
+          "evidence": 7.361,
+          "total": 60.056
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "hybrid",
+          "wall_ms": 71.38,
+          "query_embedding": 9.404,
+          "retrieval": 12.51,
+          "fusion": 0.1,
+          "expansion": 0.001,
+          "evidence": 5.477,
+          "total": 48.548
+        },
+        {
+          "query": "rate2",
+          "mode": "hybrid",
+          "wall_ms": 71.987,
+          "query_embedding": 7.013,
+          "retrieval": 13.892,
+          "fusion": 0.085,
+          "expansion": 0.001,
+          "evidence": 7.758,
+          "total": 50.758
+        },
+        {
+          "query": "render3",
+          "mode": "hybrid",
+          "wall_ms": 74.37,
+          "query_embedding": 9.545,
+          "retrieval": 14.068,
+          "fusion": 0.053,
+          "expansion": 0.001,
+          "evidence": 6.201,
+          "total": 53.334
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "hybrid",
+          "wall_ms": 63.583,
+          "query_embedding": 6.857,
+          "retrieval": 11.199,
+          "fusion": 0.063,
+          "expansion": 0.001,
+          "evidence": 7.761,
+          "total": 42.557
+        },
+        {
+          "query": "price7",
+          "mode": "dependency_hybrid",
+          "wall_ms": 71.819,
+          "query_embedding": 5.871,
+          "retrieval": 9.964,
+          "fusion": 0.086,
+          "expansion": 17.046,
+          "evidence": 4.52,
+          "total": 54.35
+        },
+        {
+          "query": "format6",
+          "mode": "dependency_hybrid",
+          "wall_ms": 78.839,
+          "query_embedding": 6.766,
+          "retrieval": 11.47,
+          "fusion": 0.15000000000000002,
+          "expansion": 18.628,
+          "evidence": 5.059,
+          "total": 59.718
+        },
+        {
+          "query": "Plan1",
+          "mode": "dependency_hybrid",
+          "wall_ms": 85.904,
+          "query_embedding": 7.199,
+          "retrieval": 13.485,
+          "fusion": 0.10300000000000001,
+          "expansion": 17.64,
+          "evidence": 6.082,
+          "total": 65.456
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "dependency_hybrid",
+          "wall_ms": 96.667,
+          "query_embedding": 7.713,
+          "retrieval": 18.66,
+          "fusion": 0.179,
+          "expansion": 22.848,
+          "evidence": 6.519,
+          "total": 76.445
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "dependency_hybrid",
+          "wall_ms": 101.678,
+          "query_embedding": 8.482,
+          "retrieval": 17.948,
+          "fusion": 0.34199999999999997,
+          "expansion": 22.638,
+          "evidence": 7.811,
+          "total": 78.64
+        },
+        {
+          "query": "rate2",
+          "mode": "dependency_hybrid",
+          "wall_ms": 111.227,
+          "query_embedding": 8.659,
+          "retrieval": 16.532,
+          "fusion": 0.154,
+          "expansion": 25.364,
+          "evidence": 8.366,
+          "total": 87.407
+        },
+        {
+          "query": "render3",
+          "mode": "dependency_hybrid",
+          "wall_ms": 87.089,
+          "query_embedding": 9.131,
+          "retrieval": 10.562,
+          "fusion": 0.083,
+          "expansion": 14.641,
+          "evidence": 4.89,
+          "total": 60.784
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "dependency_hybrid",
+          "wall_ms": 116.137,
+          "query_embedding": 7.968,
+          "retrieval": 22.257,
+          "fusion": 0.157,
+          "expansion": 20.638,
+          "evidence": 9.69,
+          "total": 92.042
+        }
+      ],
+      "memory_bytes": {
+        "worker": {
+          "current": 184696832,
+          "lifetime_peak": 275136512
+        },
+        "inference": {
+          "current": 108855296,
+          "lifetime_peak": 180006912
+        },
+        "db": {
+          "current": 195166208,
+          "lifetime_peak": 234172416
+        }
+      },
+      "inputs_per_s": 89.189
+    }
+  },
+  {
+    "dataset": "atlas20edit",
+    "branch": "edited",
+    "trial": 2,
+    "model": {
+      "provider": "local",
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "dimensions": 384,
+      "weights": "quint8_avx2",
+      "tokenizer": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+      "runtime": "onnxruntime-1.32.0",
+      "pool": "masked-mean-l2-v1",
+      "limit": 256,
+      "preprocessing": "enriched",
+      "version": 1,
+      "metric": "cosine",
+      "available": true,
+      "load_ms": 1293.532
+    },
+    "base": {
+      "commit": "2987115038a8869463b582f05ca5003472410cd1",
+      "profile": "5fe3dea2d9ac904372ffdb825c6dd55a25025ab6844d31a5092538c60c13c0aa",
+      "fingerprint": "47144e98051879eb66fde7400084b2d26cec12637e5beba88f74a6db20974130",
+      "stats": {
+        "terms": 200,
+        "failed": 0,
+        "reused": 0,
+        "batches": 15,
+        "windows": 120,
+        "semantic": true,
+        "documents": 120,
+        "generated": 120,
+        "avg_length": 11.333333333333334,
+        "invalidated": 0,
+        "split_inputs": 0,
+        "inference_calls": 120
+      },
+      "stages_ms": {
+        "corpus": 67.893,
+        "publish": 184.158,
+        "embedding": 1232.574
+      },
+      "wall_ms": 2594.46,
+      "worker_ms": 1521.2,
+      "storage": {
+        "vector_bytes": 185280,
+        "vector_digest": "4e405d58253153b416dc9a2e2b6041fb",
+        "posting_bytes": 32641,
+        "document_bytes": 45208,
+        "plan": {
+          "operation": "Limit",
+          "rows": 50,
+          "index": null,
+          "children": [
+            {
+              "operation": "Result",
+              "rows": 1,
+              "index": null,
+              "children": []
+            },
+            {
+              "operation": "Sort",
+              "rows": 50,
+              "index": null,
+              "children": [
+                {
+                  "operation": "Result",
+                  "rows": 120,
+                  "index": null,
+                  "children": [
+                    {
+                      "operation": "Nested Loop",
+                      "rows": 120,
+                      "index": null,
+                      "children": [
+                        {
+                          "operation": "Index Scan",
+                          "rows": 120,
+                          "index": "search_documents_pkey",
+                          "children": []
+                        },
+                        {
+                          "operation": "Limit",
+                          "rows": 1,
+                          "index": null,
+                          "children": [
+                            {
+                              "operation": "Index Scan",
+                              "rows": 1,
+                              "index": "search_indexes_pkey",
+                              "children": [
+                                {
+                                  "operation": "Result",
+                                  "rows": 1,
+                                  "index": null,
+                                  "children": []
+                                }
+                              ]
+                            },
+                            {
+                              "operation": "Result",
+                              "rows": 1,
+                              "index": null,
+                              "children": []
+                            },
+                            {
+                              "operation": "Result",
+                              "rows": 1,
+                              "index": null,
+                              "children": [
+                                {
+                                  "operation": "Index Scan",
+                                  "rows": 1,
+                                  "index": "embeddings_pkey",
+                                  "children": []
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "execution_ms": 2.37
+      },
+      "queries": [
+        {
+          "query": "price7",
+          "mode": "vector",
+          "wall_ms": 50.346,
+          "query_embedding": 5.554,
+          "retrieval": 8.477,
+          "fusion": 0.028,
+          "expansion": 0.0,
+          "evidence": 4.715,
+          "total": 34.337
+        },
+        {
+          "query": "format6",
+          "mode": "vector",
+          "wall_ms": 51.459,
+          "query_embedding": 7.262,
+          "retrieval": 8.25,
+          "fusion": 0.054,
+          "expansion": 0.001,
+          "evidence": 4.616,
+          "total": 35.209
+        },
+        {
+          "query": "Plan1",
+          "mode": "vector",
+          "wall_ms": 57.718,
+          "query_embedding": 5.881,
+          "retrieval": 8.916,
+          "fusion": 0.029,
+          "expansion": 0.0,
+          "evidence": 5.311,
+          "total": 37.486
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "vector",
+          "wall_ms": 46.409,
+          "query_embedding": 6.21,
+          "retrieval": 7.127,
+          "fusion": 0.026,
+          "expansion": 0.0,
+          "evidence": 6.011,
+          "total": 32.461
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "vector",
+          "wall_ms": 47.992,
+          "query_embedding": 7.129,
+          "retrieval": 6.946,
+          "fusion": 0.027,
+          "expansion": 0.0,
+          "evidence": 3.615,
+          "total": 31.652
+        },
+        {
+          "query": "rate2",
+          "mode": "vector",
+          "wall_ms": 48.418,
+          "query_embedding": 6.03,
+          "retrieval": 6.6,
+          "fusion": 0.026,
+          "expansion": 0.0,
+          "evidence": 4.464,
+          "total": 32.696
+        },
+        {
+          "query": "render3",
+          "mode": "vector",
+          "wall_ms": 51.732,
+          "query_embedding": 5.539,
+          "retrieval": 7.512,
+          "fusion": 0.027,
+          "expansion": 0.0,
+          "evidence": 5.166,
+          "total": 34.088
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "vector",
+          "wall_ms": 48.25,
+          "query_embedding": 6.003,
+          "retrieval": 6.619,
+          "fusion": 0.027,
+          "expansion": 0.0,
+          "evidence": 5.389,
+          "total": 33.43
+        },
+        {
+          "query": "price7",
+          "mode": "keyword",
+          "wall_ms": 53.634,
+          "query_embedding": 0.0,
+          "retrieval": 7.894,
+          "fusion": 0.017,
+          "expansion": 0.002,
+          "evidence": 4.573,
+          "total": 33.583
+        },
+        {
+          "query": "format6",
+          "mode": "keyword",
+          "wall_ms": 53.656,
+          "query_embedding": 0.0,
+          "retrieval": 8.315,
+          "fusion": 0.011,
+          "expansion": 0.001,
+          "evidence": 3.382,
+          "total": 33.592
+        },
+        {
+          "query": "Plan1",
+          "mode": "keyword",
+          "wall_ms": 37.201,
+          "query_embedding": 0.0,
+          "retrieval": 4.778,
+          "fusion": 0.008,
+          "expansion": 0.0,
+          "evidence": 2.007,
+          "total": 19.72
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "keyword",
+          "wall_ms": 37.561,
+          "query_embedding": 0.0,
+          "retrieval": 5.102,
+          "fusion": 0.017,
+          "expansion": 0.0,
+          "evidence": 5.774,
+          "total": 23.706
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "keyword",
+          "wall_ms": 37.804,
+          "query_embedding": 0.0,
+          "retrieval": 5.713,
+          "fusion": 0.068,
+          "expansion": 0.001,
+          "evidence": 5.058,
+          "total": 22.803
+        },
+        {
+          "query": "rate2",
+          "mode": "keyword",
+          "wall_ms": 37.543,
+          "query_embedding": 0.0,
+          "retrieval": 6.106,
+          "fusion": 0.012,
+          "expansion": 0.0,
+          "evidence": 2.842,
+          "total": 22.96
+        },
+        {
+          "query": "render3",
+          "mode": "keyword",
+          "wall_ms": 35.756,
+          "query_embedding": 0.0,
+          "retrieval": 4.071,
+          "fusion": 0.011,
+          "expansion": 0.0,
+          "evidence": 2.545,
+          "total": 18.852
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "keyword",
+          "wall_ms": 37.945,
+          "query_embedding": 0.0,
+          "retrieval": 4.504,
+          "fusion": 0.016,
+          "expansion": 0.0,
+          "evidence": 4.784,
+          "total": 21.542
+        },
+        {
+          "query": "price7",
+          "mode": "hybrid",
+          "wall_ms": 58.26,
+          "query_embedding": 6.348,
+          "retrieval": 11.448,
+          "fusion": 0.058,
+          "expansion": 0.001,
+          "evidence": 3.97,
+          "total": 38.438
+        },
+        {
+          "query": "format6",
+          "mode": "hybrid",
+          "wall_ms": 65.624,
+          "query_embedding": 7.394,
+          "retrieval": 13.015,
+          "fusion": 0.087,
+          "expansion": 0.001,
+          "evidence": 6.922,
+          "total": 48.555
+        },
+        {
+          "query": "Plan1",
+          "mode": "hybrid",
+          "wall_ms": 81.154,
+          "query_embedding": 10.287,
+          "retrieval": 14.803,
+          "fusion": 0.098,
+          "expansion": 0.001,
+          "evidence": 8.273,
+          "total": 57.858
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "hybrid",
+          "wall_ms": 97.477,
+          "query_embedding": 7.092,
+          "retrieval": 10.496,
+          "fusion": 0.06,
+          "expansion": 0.001,
+          "evidence": 5.244,
+          "total": 55.167
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "hybrid",
+          "wall_ms": 46.903,
+          "query_embedding": 5.844,
+          "retrieval": 8.552,
+          "fusion": 0.072,
+          "expansion": 0.0,
+          "evidence": 4.627,
+          "total": 31.89
+        },
+        {
+          "query": "rate2",
+          "mode": "hybrid",
+          "wall_ms": 48.169,
+          "query_embedding": 5.731,
+          "retrieval": 8.946,
+          "fusion": 0.101,
+          "expansion": 0.001,
+          "evidence": 5.549,
+          "total": 34.076
+        },
+        {
+          "query": "render3",
+          "mode": "hybrid",
+          "wall_ms": 46.283,
+          "query_embedding": 5.717,
+          "retrieval": 7.841,
+          "fusion": 0.047,
+          "expansion": 0.0,
+          "evidence": 4.289,
+          "total": 30.519
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "hybrid",
+          "wall_ms": 51.487,
+          "query_embedding": 5.629,
+          "retrieval": 12.128,
+          "fusion": 0.066,
+          "expansion": 0.001,
+          "evidence": 6.058,
+          "total": 37.156
+        },
+        {
+          "query": "price7",
+          "mode": "dependency_hybrid",
+          "wall_ms": 59.666,
+          "query_embedding": 5.896,
+          "retrieval": 7.892,
+          "fusion": 0.079,
+          "expansion": 13.257,
+          "evidence": 4.972,
+          "total": 46.019
+        },
+        {
+          "query": "format6",
+          "mode": "dependency_hybrid",
+          "wall_ms": 80.744,
+          "query_embedding": 13.108,
+          "retrieval": 10.174,
+          "fusion": 0.088,
+          "expansion": 17.775,
+          "evidence": 4.999,
+          "total": 63.153
+        },
+        {
+          "query": "Plan1",
+          "mode": "dependency_hybrid",
+          "wall_ms": 78.329,
+          "query_embedding": 7.32,
+          "retrieval": 13.577,
+          "fusion": 0.10800000000000001,
+          "expansion": 15.16,
+          "evidence": 5.917,
+          "total": 60.561
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "dependency_hybrid",
+          "wall_ms": 75.697,
+          "query_embedding": 7.009,
+          "retrieval": 11.99,
+          "fusion": 0.096,
+          "expansion": 13.014,
+          "evidence": 5.593,
+          "total": 54.856
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "dependency_hybrid",
+          "wall_ms": 70.053,
+          "query_embedding": 7.184,
+          "retrieval": 10.356,
+          "fusion": 0.10799999999999998,
+          "expansion": 13.85,
+          "evidence": 4.716,
+          "total": 53.616
+        },
+        {
+          "query": "rate2",
+          "mode": "dependency_hybrid",
+          "wall_ms": 70.775,
+          "query_embedding": 6.503,
+          "retrieval": 10.875,
+          "fusion": 0.08499999999999999,
+          "expansion": 13.789,
+          "evidence": 4.445,
+          "total": 54.411
+        },
+        {
+          "query": "render3",
+          "mode": "dependency_hybrid",
+          "wall_ms": 61.194,
+          "query_embedding": 6.706,
+          "retrieval": 7.53,
+          "fusion": 0.083,
+          "expansion": 11.094,
+          "evidence": 5.128,
+          "total": 45.307
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "dependency_hybrid",
+          "wall_ms": 96.742,
+          "query_embedding": 7.804,
+          "retrieval": 8.864,
+          "fusion": 0.098,
+          "expansion": 16.745,
+          "evidence": 6.28,
+          "total": 55.945
+        }
+      ],
+      "memory_bytes": {
+        "worker": {
+          "current": 186449920,
+          "lifetime_peak": 275136512
+        },
+        "inference": {
+          "current": 108535808,
+          "lifetime_peak": 180006912
+        },
+        "db": {
+          "current": 198045696,
+          "lifetime_peak": 234172416
+        }
+      },
+      "inputs_per_s": 97.357
+    },
+    "incremental": {
+      "commit": "a0f7715d2191da8bde49b0c0c10e041cf9a20d43",
+      "profile": "5fe3dea2d9ac904372ffdb825c6dd55a25025ab6844d31a5092538c60c13c0aa",
+      "fingerprint": "ccb7170cae4e0d9afc22ccd87c568d1061d92dc2cd34a92dbcc8d1c30a724eef",
+      "stats": {
+        "terms": 200,
+        "failed": 0,
+        "reused": 116,
+        "batches": 1,
+        "windows": 120,
+        "semantic": true,
+        "documents": 120,
+        "generated": 4,
+        "avg_length": 11.366666666666667,
+        "invalidated": 4,
+        "split_inputs": 0,
+        "inference_calls": 4
+      },
+      "stages_ms": {
+        "corpus": 65.759,
+        "publish": 123.756,
+        "embedding": 49.588
+      },
+      "wall_ms": 1727.47,
+      "worker_ms": 275.9,
+      "storage": {
+        "vector_bytes": 185280,
+        "vector_digest": "10b27a5ff8dec0358c5fa9418592f77d",
+        "posting_bytes": 32693,
+        "document_bytes": 45208,
+        "plan": {
+          "operation": "Limit",
+          "rows": 50,
+          "index": null,
+          "children": [
+            {
+              "operation": "Result",
+              "rows": 1,
+              "index": null,
+              "children": []
+            },
+            {
+              "operation": "Sort",
+              "rows": 50,
+              "index": null,
+              "children": [
+                {
+                  "operation": "Result",
+                  "rows": 120,
+                  "index": null,
+                  "children": [
+                    {
+                      "operation": "Nested Loop",
+                      "rows": 120,
+                      "index": null,
+                      "children": [
+                        {
+                          "operation": "Index Scan",
+                          "rows": 120,
+                          "index": "search_documents_pkey",
+                          "children": []
+                        },
+                        {
+                          "operation": "Limit",
+                          "rows": 1,
+                          "index": null,
+                          "children": [
+                            {
+                              "operation": "Index Scan",
+                              "rows": 1,
+                              "index": "search_indexes_pkey",
+                              "children": [
+                                {
+                                  "operation": "Result",
+                                  "rows": 1,
+                                  "index": null,
+                                  "children": []
+                                }
+                              ]
+                            },
+                            {
+                              "operation": "Result",
+                              "rows": 1,
+                              "index": null,
+                              "children": []
+                            },
+                            {
+                              "operation": "Result",
+                              "rows": 1,
+                              "index": null,
+                              "children": [
+                                {
+                                  "operation": "Index Scan",
+                                  "rows": 1,
+                                  "index": "embeddings_pkey",
+                                  "children": []
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "execution_ms": 2.864
+      },
+      "queries": [
+        {
+          "query": "price7",
+          "mode": "vector",
+          "wall_ms": 50.23,
+          "query_embedding": 5.634,
+          "retrieval": 8.099,
+          "fusion": 0.047,
+          "expansion": 0.001,
+          "evidence": 4.671,
+          "total": 33.884
+        },
+        {
+          "query": "format6",
+          "mode": "vector",
+          "wall_ms": 51.68,
+          "query_embedding": 5.664,
+          "retrieval": 7.546,
+          "fusion": 0.034,
+          "expansion": 0.0,
+          "evidence": 5.824,
+          "total": 34.402
+        },
+        {
+          "query": "Plan1",
+          "mode": "vector",
+          "wall_ms": 51.375,
+          "query_embedding": 5.693,
+          "retrieval": 8.615,
+          "fusion": 0.027,
+          "expansion": 0.0,
+          "evidence": 5.315,
+          "total": 35.532
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "vector",
+          "wall_ms": 47.59,
+          "query_embedding": 6.077,
+          "retrieval": 6.786,
+          "fusion": 0.028,
+          "expansion": 0.0,
+          "evidence": 5.684,
+          "total": 33.503
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "vector",
+          "wall_ms": 45.363,
+          "query_embedding": 6.294,
+          "retrieval": 5.999,
+          "fusion": 0.027,
+          "expansion": 0.0,
+          "evidence": 3.731,
+          "total": 30.226
+        },
+        {
+          "query": "rate2",
+          "mode": "vector",
+          "wall_ms": 48.945,
+          "query_embedding": 5.874,
+          "retrieval": 7.03,
+          "fusion": 0.027,
+          "expansion": 0.0,
+          "evidence": 5.035,
+          "total": 31.939
+        },
+        {
+          "query": "render3",
+          "mode": "vector",
+          "wall_ms": 47.503,
+          "query_embedding": 6.383,
+          "retrieval": 6.531,
+          "fusion": 0.027,
+          "expansion": 0.0,
+          "evidence": 5.04,
+          "total": 32.302
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "vector",
+          "wall_ms": 47.268,
+          "query_embedding": 5.968,
+          "retrieval": 7.19,
+          "fusion": 0.033,
+          "expansion": 0.0,
+          "evidence": 5.453,
+          "total": 32.242
+        },
+        {
+          "query": "price7",
+          "mode": "keyword",
+          "wall_ms": 38.427,
+          "query_embedding": 0.0,
+          "retrieval": 5.439,
+          "fusion": 0.011,
+          "expansion": 0.0,
+          "evidence": 2.509,
+          "total": 23.211
+        },
+        {
+          "query": "format6",
+          "mode": "keyword",
+          "wall_ms": 38.788,
+          "query_embedding": 0.0,
+          "retrieval": 5.458,
+          "fusion": 0.011,
+          "expansion": 0.0,
+          "evidence": 2.49,
+          "total": 24.553
+        },
+        {
+          "query": "Plan1",
+          "mode": "keyword",
+          "wall_ms": 36.901,
+          "query_embedding": 0.0,
+          "retrieval": 5.233,
+          "fusion": 0.008,
+          "expansion": 0.0,
+          "evidence": 2.201,
+          "total": 22.114
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "keyword",
+          "wall_ms": 57.665,
+          "query_embedding": 0.0,
+          "retrieval": 5.77,
+          "fusion": 0.037,
+          "expansion": 0.001,
+          "evidence": 5.317,
+          "total": 24.343
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "keyword",
+          "wall_ms": 42.926,
+          "query_embedding": 0.0,
+          "retrieval": 7.077,
+          "fusion": 0.036,
+          "expansion": 0.0,
+          "evidence": 5.063,
+          "total": 27.357
+        },
+        {
+          "query": "rate2",
+          "mode": "keyword",
+          "wall_ms": 36.511,
+          "query_embedding": 0.0,
+          "retrieval": 5.581,
+          "fusion": 0.011,
+          "expansion": 0.0,
+          "evidence": 3.549,
+          "total": 22.696
+        },
+        {
+          "query": "render3",
+          "mode": "keyword",
+          "wall_ms": 35.407,
+          "query_embedding": 0.0,
+          "retrieval": 4.681,
+          "fusion": 0.008,
+          "expansion": 0.0,
+          "evidence": 2.68,
+          "total": 21.59
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "keyword",
+          "wall_ms": 38.678,
+          "query_embedding": 0.0,
+          "retrieval": 4.757,
+          "fusion": 0.022,
+          "expansion": 0.0,
+          "evidence": 5.633,
+          "total": 24.665
+        },
+        {
+          "query": "price7",
+          "mode": "hybrid",
+          "wall_ms": 50.98,
+          "query_embedding": 6.153,
+          "retrieval": 10.377,
+          "fusion": 0.102,
+          "expansion": 0.001,
+          "evidence": 5.015,
+          "total": 36.004
+        },
+        {
+          "query": "format6",
+          "mode": "hybrid",
+          "wall_ms": 52.541,
+          "query_embedding": 5.228,
+          "retrieval": 11.237,
+          "fusion": 0.052,
+          "expansion": 0.0,
+          "evidence": 5.912,
+          "total": 36.882
+        },
+        {
+          "query": "Plan1",
+          "mode": "hybrid",
+          "wall_ms": 45.06,
+          "query_embedding": 5.157,
+          "retrieval": 8.616,
+          "fusion": 0.051,
+          "expansion": 0.001,
+          "evidence": 5.166,
+          "total": 31.899
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "hybrid",
+          "wall_ms": 49.364,
+          "query_embedding": 5.996,
+          "retrieval": 7.831,
+          "fusion": 0.056,
+          "expansion": 0.0,
+          "evidence": 5.59,
+          "total": 34.985
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "hybrid",
+          "wall_ms": 48.446,
+          "query_embedding": 5.812,
+          "retrieval": 8.375,
+          "fusion": 0.076,
+          "expansion": 0.0,
+          "evidence": 4.737,
+          "total": 33.279
+        },
+        {
+          "query": "rate2",
+          "mode": "hybrid",
+          "wall_ms": 45.171,
+          "query_embedding": 5.24,
+          "retrieval": 8.648,
+          "fusion": 0.051,
+          "expansion": 0.001,
+          "evidence": 5.215,
+          "total": 32.156
+        },
+        {
+          "query": "render3",
+          "mode": "hybrid",
+          "wall_ms": 49.561,
+          "query_embedding": 6.081,
+          "retrieval": 8.333,
+          "fusion": 0.051,
+          "expansion": 0.001,
+          "evidence": 5.697,
+          "total": 33.065
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "hybrid",
+          "wall_ms": 53.34,
+          "query_embedding": 7.045,
+          "retrieval": 10.613,
+          "fusion": 0.063,
+          "expansion": 0.0,
+          "evidence": 6.413,
+          "total": 38.365
+        },
+        {
+          "query": "price7",
+          "mode": "dependency_hybrid",
+          "wall_ms": 185.046,
+          "query_embedding": 5.589,
+          "retrieval": 134.961,
+          "fusion": 0.08,
+          "expansion": 11.973,
+          "evidence": 3.031,
+          "total": 169.708
+        },
+        {
+          "query": "format6",
+          "mode": "dependency_hybrid",
+          "wall_ms": 66.953,
+          "query_embedding": 5.915,
+          "retrieval": 8.075,
+          "fusion": 0.08099999999999999,
+          "expansion": 14.719,
+          "evidence": 4.861,
+          "total": 49.376
+        },
+        {
+          "query": "Plan1",
+          "mode": "dependency_hybrid",
+          "wall_ms": 64.752,
+          "query_embedding": 5.326,
+          "retrieval": 9.811,
+          "fusion": 0.131,
+          "expansion": 12.89,
+          "evidence": 4.893,
+          "total": 48.617
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "dependency_hybrid",
+          "wall_ms": 66.797,
+          "query_embedding": 7.118,
+          "retrieval": 9.538,
+          "fusion": 0.10300000000000001,
+          "expansion": 13.669,
+          "evidence": 7.06,
+          "total": 51.254
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "dependency_hybrid",
+          "wall_ms": 71.504,
+          "query_embedding": 6.723,
+          "retrieval": 9.926,
+          "fusion": 0.196,
+          "expansion": 16.239,
+          "evidence": 6.184,
+          "total": 54.996
+        },
+        {
+          "query": "rate2",
+          "mode": "dependency_hybrid",
+          "wall_ms": 112.832,
+          "query_embedding": 10.261,
+          "retrieval": 19.059,
+          "fusion": 0.16299999999999998,
+          "expansion": 23.145,
+          "evidence": 7.515,
+          "total": 89.222
+        },
+        {
+          "query": "render3",
+          "mode": "dependency_hybrid",
+          "wall_ms": 71.6,
+          "query_embedding": 8.017,
+          "retrieval": 11.673,
+          "fusion": 0.086,
+          "expansion": 13.176,
+          "evidence": 5.871,
+          "total": 53.543
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "dependency_hybrid",
+          "wall_ms": 65.303,
+          "query_embedding": 8.273,
+          "retrieval": 8.323,
+          "fusion": 0.095,
+          "expansion": 10.822,
+          "evidence": 5.438,
+          "total": 47.812
+        }
+      ],
+      "memory_bytes": {
+        "worker": {
+          "current": 187637760,
+          "lifetime_peak": 275136512
+        },
+        "inference": {
+          "current": 108662784,
+          "lifetime_peak": 180006912
+        },
+        "db": {
+          "current": 199110656,
+          "lifetime_peak": 234172416
+        }
+      },
+      "inputs_per_s": 80.665
+    },
+    "full": {
+      "commit": "a0f7715d2191da8bde49b0c0c10e041cf9a20d43",
+      "profile": "5fe3dea2d9ac904372ffdb825c6dd55a25025ab6844d31a5092538c60c13c0aa",
+      "fingerprint": "ccb7170cae4e0d9afc22ccd87c568d1061d92dc2cd34a92dbcc8d1c30a724eef",
+      "stats": {
+        "terms": 200,
+        "failed": 0,
+        "reused": 0,
+        "batches": 15,
+        "windows": 120,
+        "semantic": true,
+        "documents": 120,
+        "generated": 120,
+        "avg_length": 11.366666666666667,
+        "invalidated": 0,
+        "split_inputs": 0,
+        "inference_calls": 120
+      },
+      "stages_ms": {
+        "corpus": 72.002,
+        "publish": 167.038,
+        "embedding": 1383.95
+      },
+      "wall_ms": 2376.02,
+      "worker_ms": 1669.33,
+      "storage": {
+        "vector_bytes": 185280,
+        "vector_digest": "10b27a5ff8dec0358c5fa9418592f77d",
+        "posting_bytes": 32693,
+        "document_bytes": 45208,
+        "plan": {
+          "operation": "Limit",
+          "rows": 50,
+          "index": null,
+          "children": [
+            {
+              "operation": "Result",
+              "rows": 1,
+              "index": null,
+              "children": []
+            },
+            {
+              "operation": "Sort",
+              "rows": 50,
+              "index": null,
+              "children": [
+                {
+                  "operation": "Result",
+                  "rows": 120,
+                  "index": null,
+                  "children": [
+                    {
+                      "operation": "Nested Loop",
+                      "rows": 120,
+                      "index": null,
+                      "children": [
+                        {
+                          "operation": "Index Scan",
+                          "rows": 120,
+                          "index": "search_documents_pkey",
+                          "children": []
+                        },
+                        {
+                          "operation": "Limit",
+                          "rows": 1,
+                          "index": null,
+                          "children": [
+                            {
+                              "operation": "Index Scan",
+                              "rows": 1,
+                              "index": "search_indexes_pkey",
+                              "children": [
+                                {
+                                  "operation": "Result",
+                                  "rows": 1,
+                                  "index": null,
+                                  "children": []
+                                }
+                              ]
+                            },
+                            {
+                              "operation": "Result",
+                              "rows": 1,
+                              "index": null,
+                              "children": []
+                            },
+                            {
+                              "operation": "Result",
+                              "rows": 1,
+                              "index": null,
+                              "children": [
+                                {
+                                  "operation": "Index Scan",
+                                  "rows": 1,
+                                  "index": "embeddings_pkey",
+                                  "children": []
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "execution_ms": 2.075
+      },
+      "queries": [
+        {
+          "query": "price7",
+          "mode": "vector",
+          "wall_ms": 50.592,
+          "query_embedding": 6.01,
+          "retrieval": 9.017,
+          "fusion": 0.026,
+          "expansion": 0.0,
+          "evidence": 4.578,
+          "total": 34.106
+        },
+        {
+          "query": "format6",
+          "mode": "vector",
+          "wall_ms": 49.994,
+          "query_embedding": 6.782,
+          "retrieval": 7.115,
+          "fusion": 0.056,
+          "expansion": 0.001,
+          "evidence": 6.105,
+          "total": 34.976
+        },
+        {
+          "query": "Plan1",
+          "mode": "vector",
+          "wall_ms": 48.654,
+          "query_embedding": 5.702,
+          "retrieval": 7.34,
+          "fusion": 0.034,
+          "expansion": 0.0,
+          "evidence": 5.124,
+          "total": 33.097
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "vector",
+          "wall_ms": 46.821,
+          "query_embedding": 6.06,
+          "retrieval": 7.52,
+          "fusion": 0.055,
+          "expansion": 0.001,
+          "evidence": 4.764,
+          "total": 32.232
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "vector",
+          "wall_ms": 45.699,
+          "query_embedding": 6.174,
+          "retrieval": 7.876,
+          "fusion": 0.027,
+          "expansion": 0.0,
+          "evidence": 3.702,
+          "total": 31.812
+        },
+        {
+          "query": "rate2",
+          "mode": "vector",
+          "wall_ms": 49.744,
+          "query_embedding": 6.449,
+          "retrieval": 7.307,
+          "fusion": 0.067,
+          "expansion": 0.001,
+          "evidence": 5.541,
+          "total": 35.186
+        },
+        {
+          "query": "render3",
+          "mode": "vector",
+          "wall_ms": 48.791,
+          "query_embedding": 5.632,
+          "retrieval": 7.389,
+          "fusion": 0.025,
+          "expansion": 0.0,
+          "evidence": 4.526,
+          "total": 32.38
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "vector",
+          "wall_ms": 47.427,
+          "query_embedding": 6.243,
+          "retrieval": 6.858,
+          "fusion": 0.027,
+          "expansion": 0.0,
+          "evidence": 6.12,
+          "total": 32.373
+        },
+        {
+          "query": "price7",
+          "mode": "keyword",
+          "wall_ms": 35.987,
+          "query_embedding": 0.0,
+          "retrieval": 4.77,
+          "fusion": 0.01,
+          "expansion": 0.001,
+          "evidence": 2.77,
+          "total": 20.932
+        },
+        {
+          "query": "format6",
+          "mode": "keyword",
+          "wall_ms": 36.103,
+          "query_embedding": 0.0,
+          "retrieval": 4.356,
+          "fusion": 0.009,
+          "expansion": 0.0,
+          "evidence": 2.196,
+          "total": 21.506
+        },
+        {
+          "query": "Plan1",
+          "mode": "keyword",
+          "wall_ms": 35.19,
+          "query_embedding": 0.0,
+          "retrieval": 5.473,
+          "fusion": 0.008,
+          "expansion": 0.001,
+          "evidence": 2.481,
+          "total": 20.339
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "keyword",
+          "wall_ms": 43.304,
+          "query_embedding": 0.0,
+          "retrieval": 6.288,
+          "fusion": 0.019,
+          "expansion": 0.0,
+          "evidence": 5.377,
+          "total": 27.198
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "keyword",
+          "wall_ms": 44.347,
+          "query_embedding": 0.0,
+          "retrieval": 5.723,
+          "fusion": 0.035,
+          "expansion": 0.0,
+          "evidence": 5.974,
+          "total": 25.232
+        },
+        {
+          "query": "rate2",
+          "mode": "keyword",
+          "wall_ms": 37.842,
+          "query_embedding": 0.0,
+          "retrieval": 5.234,
+          "fusion": 0.01,
+          "expansion": 0.0,
+          "evidence": 3.61,
+          "total": 23.21
+        },
+        {
+          "query": "render3",
+          "mode": "keyword",
+          "wall_ms": 37.051,
+          "query_embedding": 0.0,
+          "retrieval": 5.311,
+          "fusion": 0.01,
+          "expansion": 0.001,
+          "evidence": 2.484,
+          "total": 22.317
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "keyword",
+          "wall_ms": 39.114,
+          "query_embedding": 0.0,
+          "retrieval": 4.938,
+          "fusion": 0.023,
+          "expansion": 0.001,
+          "evidence": 5.541,
+          "total": 24.702
+        },
+        {
+          "query": "price7",
+          "mode": "hybrid",
+          "wall_ms": 73.504,
+          "query_embedding": 5.962,
+          "retrieval": 10.907,
+          "fusion": 0.056,
+          "expansion": 0.001,
+          "evidence": 3.895,
+          "total": 36.503
+        },
+        {
+          "query": "format6",
+          "mode": "hybrid",
+          "wall_ms": 48.911,
+          "query_embedding": 5.268,
+          "retrieval": 8.624,
+          "fusion": 0.05,
+          "expansion": 0.0,
+          "evidence": 5.174,
+          "total": 33.732
+        },
+        {
+          "query": "Plan1",
+          "mode": "hybrid",
+          "wall_ms": 50.174,
+          "query_embedding": 5.89,
+          "retrieval": 8.958,
+          "fusion": 0.056,
+          "expansion": 0.001,
+          "evidence": 5.593,
+          "total": 33.908
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "hybrid",
+          "wall_ms": 50.481,
+          "query_embedding": 5.316,
+          "retrieval": 10.255,
+          "fusion": 0.066,
+          "expansion": 0.0,
+          "evidence": 5.583,
+          "total": 36.025
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "hybrid",
+          "wall_ms": 52.683,
+          "query_embedding": 6.436,
+          "retrieval": 9.139,
+          "fusion": 0.181,
+          "expansion": 0.001,
+          "evidence": 6.2,
+          "total": 38.36
+        },
+        {
+          "query": "rate2",
+          "mode": "hybrid",
+          "wall_ms": 53.07,
+          "query_embedding": 6.212,
+          "retrieval": 10.089,
+          "fusion": 0.108,
+          "expansion": 0.001,
+          "evidence": 6.051,
+          "total": 38.367
+        },
+        {
+          "query": "render3",
+          "mode": "hybrid",
+          "wall_ms": 47.989,
+          "query_embedding": 5.163,
+          "retrieval": 8.785,
+          "fusion": 0.049,
+          "expansion": 0.0,
+          "evidence": 4.974,
+          "total": 32.937
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "hybrid",
+          "wall_ms": 51.261,
+          "query_embedding": 6.224,
+          "retrieval": 9.195,
+          "fusion": 0.063,
+          "expansion": 0.001,
+          "evidence": 5.77,
+          "total": 35.924
+        },
+        {
+          "query": "price7",
+          "mode": "dependency_hybrid",
+          "wall_ms": 62.419,
+          "query_embedding": 5.707,
+          "retrieval": 8.759,
+          "fusion": 0.132,
+          "expansion": 13.628,
+          "evidence": 3.652,
+          "total": 47.088
+        },
+        {
+          "query": "format6",
+          "mode": "dependency_hybrid",
+          "wall_ms": 63.003,
+          "query_embedding": 5.466,
+          "retrieval": 9.057,
+          "fusion": 0.08499999999999999,
+          "expansion": 15.588,
+          "evidence": 4.871,
+          "total": 48.325
+        },
+        {
+          "query": "Plan1",
+          "mode": "dependency_hybrid",
+          "wall_ms": 66.272,
+          "query_embedding": 5.905,
+          "retrieval": 10.872,
+          "fusion": 0.091,
+          "expansion": 13.205,
+          "evidence": 4.712,
+          "total": 48.948
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "dependency_hybrid",
+          "wall_ms": 64.221,
+          "query_embedding": 6.062,
+          "retrieval": 8.837,
+          "fusion": 0.10500000000000001,
+          "expansion": 13.337,
+          "evidence": 5.384,
+          "total": 47.465
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "dependency_hybrid",
+          "wall_ms": 64.609,
+          "query_embedding": 7.848,
+          "retrieval": 8.865,
+          "fusion": 0.147,
+          "expansion": 11.741,
+          "evidence": 3.997,
+          "total": 47.897
+        },
+        {
+          "query": "rate2",
+          "mode": "dependency_hybrid",
+          "wall_ms": 66.82,
+          "query_embedding": 5.574,
+          "retrieval": 10.981,
+          "fusion": 0.08199999999999999,
+          "expansion": 15.819,
+          "evidence": 6.192,
+          "total": 52.484
+        },
+        {
+          "query": "render3",
+          "mode": "dependency_hybrid",
+          "wall_ms": 75.258,
+          "query_embedding": 9.133,
+          "retrieval": 11.959,
+          "fusion": 0.083,
+          "expansion": 15.119,
+          "evidence": 4.106,
+          "total": 59.482
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "dependency_hybrid",
+          "wall_ms": 78.711,
+          "query_embedding": 7.663,
+          "retrieval": 12.282,
+          "fusion": 0.33399999999999996,
+          "expansion": 17.53,
+          "evidence": 7.444,
+          "total": 61.707
+        }
+      ],
+      "memory_bytes": {
+        "worker": {
+          "current": 204017664,
+          "lifetime_peak": 275136512
+        },
+        "inference": {
+          "current": 108605440,
+          "lifetime_peak": 180006912
+        },
+        "db": {
+          "current": 200806400,
+          "lifetime_peak": 234172416
+        }
+      },
+      "inputs_per_s": 86.708
+    }
+  },
+  {
+    "dataset": "atlas200edit",
+    "branch": "edited",
+    "trial": 1,
+    "model": {
+      "provider": "local",
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "dimensions": 384,
+      "weights": "quint8_avx2",
+      "tokenizer": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+      "runtime": "onnxruntime-1.32.0",
+      "pool": "masked-mean-l2-v1",
+      "limit": 256,
+      "preprocessing": "enriched",
+      "version": 1,
+      "metric": "cosine",
+      "available": true,
+      "load_ms": 1293.532
+    },
+    "base": {
+      "commit": "bcfd418757a34aed3526cd4cbb388639e032ea93",
+      "profile": "5fe3dea2d9ac904372ffdb825c6dd55a25025ab6844d31a5092538c60c13c0aa",
+      "fingerprint": "30844db56881ac087bce5db38dcbc9370f5d9589ccc730f5e5a990355f6a59f0",
+      "stats": {
+        "terms": 1820,
+        "failed": 0,
+        "reused": 0,
+        "batches": 150,
+        "windows": 1200,
+        "semantic": true,
+        "documents": 1200,
+        "generated": 1200,
+        "avg_length": 11.333333333333334,
+        "invalidated": 0,
+        "split_inputs": 0,
+        "inference_calls": 1200
+      },
+      "stages_ms": {
+        "corpus": 367.844,
+        "publish": 1655.835,
+        "embedding": 14686.504
+      },
+      "wall_ms": 18609.17,
+      "worker_ms": 16771.88,
+      "storage": {
+        "vector_bytes": 1852800,
+        "vector_digest": "6c83ef10e901bcf4b8815b26e1273329",
+        "posting_bytes": 241013,
+        "document_bytes": 453768,
+        "plan": {
+          "operation": "Limit",
+          "rows": 50,
+          "index": null,
+          "children": [
+            {
+              "operation": "Result",
+              "rows": 1,
+              "index": null,
+              "children": []
+            },
+            {
+              "operation": "Sort",
+              "rows": 50,
+              "index": null,
+              "children": [
+                {
+                  "operation": "Result",
+                  "rows": 1200,
+                  "index": null,
+                  "children": [
+                    {
+                      "operation": "Nested Loop",
+                      "rows": 1200,
+                      "index": null,
+                      "children": [
+                        {
+                          "operation": "Index Scan",
+                          "rows": 1200,
+                          "index": "search_documents_pkey",
+                          "children": []
+                        },
+                        {
+                          "operation": "Limit",
+                          "rows": 1,
+                          "index": null,
+                          "children": [
+                            {
+                              "operation": "Index Scan",
+                              "rows": 1,
+                              "index": "search_indexes_pkey",
+                              "children": [
+                                {
+                                  "operation": "Result",
+                                  "rows": 1,
+                                  "index": null,
+                                  "children": []
+                                }
+                              ]
+                            },
+                            {
+                              "operation": "Result",
+                              "rows": 1,
+                              "index": null,
+                              "children": []
+                            },
+                            {
+                              "operation": "Result",
+                              "rows": 1,
+                              "index": null,
+                              "children": [
+                                {
+                                  "operation": "Index Scan",
+                                  "rows": 1,
+                                  "index": "embeddings_pkey",
+                                  "children": []
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "execution_ms": 5.777
+      },
+      "queries": [
+        {
+          "query": "price7",
+          "mode": "vector",
+          "wall_ms": 115.104,
+          "query_embedding": 7.793,
+          "retrieval": 41.378,
+          "fusion": 0.031,
+          "expansion": 0.001,
+          "evidence": 22.888,
+          "total": 97.077
+        },
+        {
+          "query": "format6",
+          "mode": "vector",
+          "wall_ms": 84.737,
+          "query_embedding": 5.339,
+          "retrieval": 23.603,
+          "fusion": 0.028,
+          "expansion": 0.0,
+          "evidence": 23.603,
+          "total": 71.428
+        },
+        {
+          "query": "Plan1",
+          "mode": "vector",
+          "wall_ms": 93.66,
+          "query_embedding": 5.21,
+          "retrieval": 25.441,
+          "fusion": 0.062,
+          "expansion": 0.0,
+          "evidence": 31.878,
+          "total": 78.932
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "vector",
+          "wall_ms": 230.442,
+          "query_embedding": 5.839,
+          "retrieval": 168.652,
+          "fusion": 0.033,
+          "expansion": 0.0,
+          "evidence": 23.493,
+          "total": 217.229
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "vector",
+          "wall_ms": 97.402,
+          "query_embedding": 7.175,
+          "retrieval": 26.379,
+          "fusion": 0.061,
+          "expansion": 0.001,
+          "evidence": 31.327,
+          "total": 83.722
+        },
+        {
+          "query": "rate2",
+          "mode": "vector",
+          "wall_ms": 92.831,
+          "query_embedding": 5.526,
+          "retrieval": 32.292,
+          "fusion": 0.031,
+          "expansion": 0.0,
+          "evidence": 21.964,
+          "total": 77.685
+        },
+        {
+          "query": "render3",
+          "mode": "vector",
+          "wall_ms": 109.136,
+          "query_embedding": 7.905,
+          "retrieval": 35.135,
+          "fusion": 0.048,
+          "expansion": 0.001,
+          "evidence": 29.367,
+          "total": 93.453
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "vector",
+          "wall_ms": 124.518,
+          "query_embedding": 12.621,
+          "retrieval": 37.77,
+          "fusion": 0.032,
+          "expansion": 0.0,
+          "evidence": 27.503,
+          "total": 104.456
+        },
+        {
+          "query": "price7",
+          "mode": "keyword",
+          "wall_ms": 63.878,
+          "query_embedding": 0.0,
+          "retrieval": 21.659,
+          "fusion": 0.011,
+          "expansion": 0.0,
+          "evidence": 8.809,
+          "total": 47.224
+        },
+        {
+          "query": "format6",
+          "mode": "keyword",
+          "wall_ms": 63.154,
+          "query_embedding": 0.0,
+          "retrieval": 25.483,
+          "fusion": 0.01,
+          "expansion": 0.0,
+          "evidence": 7.17,
+          "total": 46.989
+        },
+        {
+          "query": "Plan1",
+          "mode": "keyword",
+          "wall_ms": 52.811,
+          "query_embedding": 0.0,
+          "retrieval": 18.908,
+          "fusion": 0.009,
+          "expansion": 0.001,
+          "evidence": 2.14,
+          "total": 36.901
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "keyword",
+          "wall_ms": 76.972,
+          "query_embedding": 0.0,
+          "retrieval": 17.825,
+          "fusion": 0.081,
+          "expansion": 0.0,
+          "evidence": 24.627,
+          "total": 61.845
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "keyword",
+          "wall_ms": 84.417,
+          "query_embedding": 0.0,
+          "retrieval": 23.109,
+          "fusion": 0.283,
+          "expansion": 0.0,
+          "evidence": 24.046,
+          "total": 66.153
+        },
+        {
+          "query": "rate2",
+          "mode": "keyword",
+          "wall_ms": 181.114,
+          "query_embedding": 0.0,
+          "retrieval": 135.884,
+          "fusion": 0.014,
+          "expansion": 0.0,
+          "evidence": 5.788,
+          "total": 161.825
+        },
+        {
+          "query": "render3",
+          "mode": "keyword",
+          "wall_ms": 88.448,
+          "query_embedding": 0.0,
+          "retrieval": 41.001,
+          "fusion": 0.009,
+          "expansion": 0.0,
+          "evidence": 6.099,
+          "total": 70.661
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "keyword",
+          "wall_ms": 73.238,
+          "query_embedding": 0.0,
+          "retrieval": 20.716,
+          "fusion": 0.085,
+          "expansion": 0.0,
+          "evidence": 22.189,
+          "total": 58.764
+        },
+        {
+          "query": "price7",
+          "mode": "hybrid",
+          "wall_ms": 106.625,
+          "query_embedding": 6.496,
+          "retrieval": 33.824,
+          "fusion": 0.067,
+          "expansion": 0.0,
+          "evidence": 26.613,
+          "total": 88.594
+        },
+        {
+          "query": "format6",
+          "mode": "hybrid",
+          "wall_ms": 95.863,
+          "query_embedding": 5.64,
+          "retrieval": 34.629,
+          "fusion": 0.058,
+          "expansion": 0.001,
+          "evidence": 22.788,
+          "total": 81.25
+        },
+        {
+          "query": "Plan1",
+          "mode": "hybrid",
+          "wall_ms": 98.792,
+          "query_embedding": 7.146,
+          "retrieval": 30.296,
+          "fusion": 0.113,
+          "expansion": 0.001,
+          "evidence": 25.995,
+          "total": 79.424
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "hybrid",
+          "wall_ms": 117.283,
+          "query_embedding": 5.925,
+          "retrieval": 30.149,
+          "fusion": 0.168,
+          "expansion": 0.001,
+          "evidence": 36.187,
+          "total": 97.1
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "hybrid",
+          "wall_ms": 186.235,
+          "query_embedding": 21.428,
+          "retrieval": 63.053,
+          "fusion": 0.348,
+          "expansion": 0.001,
+          "evidence": 30.925,
+          "total": 160.007
+        },
+        {
+          "query": "rate2",
+          "mode": "hybrid",
+          "wall_ms": 136.43,
+          "query_embedding": 6.087,
+          "retrieval": 63.41,
+          "fusion": 0.096,
+          "expansion": 0.001,
+          "evidence": 20.523,
+          "total": 116.377
+        },
+        {
+          "query": "render3",
+          "mode": "hybrid",
+          "wall_ms": 93.804,
+          "query_embedding": 5.193,
+          "retrieval": 29.148,
+          "fusion": 0.053,
+          "expansion": 0.0,
+          "evidence": 24.198,
+          "total": 73.348
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "hybrid",
+          "wall_ms": 164.889,
+          "query_embedding": 6.986,
+          "retrieval": 103.305,
+          "fusion": 0.125,
+          "expansion": 0.001,
+          "evidence": 23.734,
+          "total": 152.218
+        },
+        {
+          "query": "price7",
+          "mode": "dependency_hybrid",
+          "wall_ms": 106.976,
+          "query_embedding": 6.998,
+          "retrieval": 28.288,
+          "fusion": 0.18,
+          "expansion": 19.792,
+          "evidence": 19.094,
+          "total": 92.162
+        },
+        {
+          "query": "format6",
+          "mode": "dependency_hybrid",
+          "wall_ms": 105.47,
+          "query_embedding": 5.934,
+          "retrieval": 30.159,
+          "fusion": 0.087,
+          "expansion": 19.246,
+          "evidence": 18.585,
+          "total": 91.796
+        },
+        {
+          "query": "Plan1",
+          "mode": "dependency_hybrid",
+          "wall_ms": 111.152,
+          "query_embedding": 5.602,
+          "retrieval": 27.896,
+          "fusion": 0.094,
+          "expansion": 23.098,
+          "evidence": 23.917,
+          "total": 97.02
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "dependency_hybrid",
+          "wall_ms": 116.667,
+          "query_embedding": 5.844,
+          "retrieval": 27.911,
+          "fusion": 0.20600000000000002,
+          "expansion": 21.943,
+          "evidence": 32.486,
+          "total": 104.356
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "dependency_hybrid",
+          "wall_ms": 135.857,
+          "query_embedding": 5.78,
+          "retrieval": 32.653,
+          "fusion": 0.256,
+          "expansion": 20.545,
+          "evidence": 25.432,
+          "total": 99.034
+        },
+        {
+          "query": "rate2",
+          "mode": "dependency_hybrid",
+          "wall_ms": 105.887,
+          "query_embedding": 5.359,
+          "retrieval": 29.973,
+          "fusion": 0.187,
+          "expansion": 19.85,
+          "evidence": 17.504,
+          "total": 89.051
+        },
+        {
+          "query": "render3",
+          "mode": "dependency_hybrid",
+          "wall_ms": 115.615,
+          "query_embedding": 6.329,
+          "retrieval": 28.287,
+          "fusion": 0.14100000000000001,
+          "expansion": 22.381,
+          "evidence": 25.371,
+          "total": 100.337
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "dependency_hybrid",
+          "wall_ms": 203.297,
+          "query_embedding": 7.118,
+          "retrieval": 116.538,
+          "fusion": 0.19899999999999998,
+          "expansion": 19.877,
+          "evidence": 23.097,
+          "total": 187.802
+        }
+      ],
+      "memory_bytes": {
+        "worker": {
+          "current": 199684096,
+          "lifetime_peak": 279474176
+        },
+        "inference": {
+          "current": 108986368,
+          "lifetime_peak": 180006912
+        },
+        "db": {
+          "current": 218427392,
+          "lifetime_peak": 234172416
+        }
+      },
+      "inputs_per_s": 81.708
+    },
+    "incremental": {
+      "commit": "578b1384387247d60fd1dd64d2e6c3b85e26c8a3",
+      "profile": "5fe3dea2d9ac904372ffdb825c6dd55a25025ab6844d31a5092538c60c13c0aa",
+      "fingerprint": "b831f46954f78a7c7dd0d353b3c5b063a8cc30b98f9bdcc79555e4194f0f6502",
+      "stats": {
+        "terms": 1820,
+        "failed": 0,
+        "reused": 1160,
+        "batches": 5,
+        "windows": 1200,
+        "semantic": true,
+        "documents": 1200,
+        "generated": 40,
+        "avg_length": 11.366666666666667,
+        "invalidated": 40,
+        "split_inputs": 0,
+        "inference_calls": 40
+      },
+      "stages_ms": {
+        "corpus": 432.307,
+        "publish": 998.992,
+        "embedding": 480.607
+      },
+      "wall_ms": 2817.56,
+      "worker_ms": 1959.53,
+      "storage": {
+        "vector_bytes": 1852800,
+        "vector_digest": "6978657a213532ed98f4b4acba2c1e6c",
+        "posting_bytes": 241742,
+        "document_bytes": 453768,
+        "plan": {
+          "operation": "Limit",
+          "rows": 50,
+          "index": null,
+          "children": [
+            {
+              "operation": "Result",
+              "rows": 1,
+              "index": null,
+              "children": []
+            },
+            {
+              "operation": "Sort",
+              "rows": 50,
+              "index": null,
+              "children": [
+                {
+                  "operation": "Result",
+                  "rows": 1200,
+                  "index": null,
+                  "children": [
+                    {
+                      "operation": "Nested Loop",
+                      "rows": 1200,
+                      "index": null,
+                      "children": [
+                        {
+                          "operation": "Index Scan",
+                          "rows": 1200,
+                          "index": "search_documents_repo_id_index_id_file_id_ordinal_key",
+                          "children": []
+                        },
+                        {
+                          "operation": "Limit",
+                          "rows": 1,
+                          "index": null,
+                          "children": [
+                            {
+                              "operation": "Index Scan",
+                              "rows": 1,
+                              "index": "search_indexes_pkey",
+                              "children": [
+                                {
+                                  "operation": "Result",
+                                  "rows": 1,
+                                  "index": null,
+                                  "children": []
+                                }
+                              ]
+                            },
+                            {
+                              "operation": "Result",
+                              "rows": 1,
+                              "index": null,
+                              "children": []
+                            },
+                            {
+                              "operation": "Result",
+                              "rows": 1,
+                              "index": null,
+                              "children": [
+                                {
+                                  "operation": "Index Scan",
+                                  "rows": 1,
+                                  "index": "embeddings_pkey",
+                                  "children": []
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "execution_ms": 7.658
+      },
+      "queries": [
+        {
+          "query": "price7",
+          "mode": "vector",
+          "wall_ms": 88.941,
+          "query_embedding": 4.965,
+          "retrieval": 29.024,
+          "fusion": 0.062,
+          "expansion": 0.001,
+          "evidence": 23.639,
+          "total": 74.327
+        },
+        {
+          "query": "format6",
+          "mode": "vector",
+          "wall_ms": 93.836,
+          "query_embedding": 5.972,
+          "retrieval": 24.993,
+          "fusion": 0.041,
+          "expansion": 0.001,
+          "evidence": 29.289,
+          "total": 78.806
+        },
+        {
+          "query": "Plan1",
+          "mode": "vector",
+          "wall_ms": 89.993,
+          "query_embedding": 4.997,
+          "retrieval": 26.004,
+          "fusion": 0.03,
+          "expansion": 0.0,
+          "evidence": 28.217,
+          "total": 75.171
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "vector",
+          "wall_ms": 91.401,
+          "query_embedding": 5.543,
+          "retrieval": 26.962,
+          "fusion": 0.076,
+          "expansion": 0.001,
+          "evidence": 25.09,
+          "total": 75.666
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "vector",
+          "wall_ms": 103.178,
+          "query_embedding": 6.889,
+          "retrieval": 27.732,
+          "fusion": 0.06,
+          "expansion": 0.001,
+          "evidence": 35.277,
+          "total": 87.73
+        },
+        {
+          "query": "rate2",
+          "mode": "vector",
+          "wall_ms": 98.064,
+          "query_embedding": 5.192,
+          "retrieval": 34.57,
+          "fusion": 0.052,
+          "expansion": 0.0,
+          "evidence": 26.235,
+          "total": 83.672
+        },
+        {
+          "query": "render3",
+          "mode": "vector",
+          "wall_ms": 88.643,
+          "query_embedding": 5.345,
+          "retrieval": 26.676,
+          "fusion": 0.028,
+          "expansion": 0.0,
+          "evidence": 27.903,
+          "total": 74.221
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "vector",
+          "wall_ms": 90.337,
+          "query_embedding": 5.93,
+          "retrieval": 26.493,
+          "fusion": 0.029,
+          "expansion": 0.0,
+          "evidence": 26.788,
+          "total": 75.442
+        },
+        {
+          "query": "price7",
+          "mode": "keyword",
+          "wall_ms": 75.82,
+          "query_embedding": 0.0,
+          "retrieval": 21.81,
+          "fusion": 0.01,
+          "expansion": 0.0,
+          "evidence": 8.533,
+          "total": 45.837
+        },
+        {
+          "query": "format6",
+          "mode": "keyword",
+          "wall_ms": 145.446,
+          "query_embedding": 0.0,
+          "retrieval": 109.335,
+          "fusion": 0.018,
+          "expansion": 0.001,
+          "evidence": 7.534,
+          "total": 132.403
+        },
+        {
+          "query": "Plan1",
+          "mode": "keyword",
+          "wall_ms": 56.578,
+          "query_embedding": 0.0,
+          "retrieval": 23.71,
+          "fusion": 0.016,
+          "expansion": 0.001,
+          "evidence": 5.993,
+          "total": 44.229
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "keyword",
+          "wall_ms": 78.035,
+          "query_embedding": 0.0,
+          "retrieval": 20.679,
+          "fusion": 0.132,
+          "expansion": 0.001,
+          "evidence": 24.914,
+          "total": 63.229
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "keyword",
+          "wall_ms": 75.162,
+          "query_embedding": 0.0,
+          "retrieval": 19.666,
+          "fusion": 0.275,
+          "expansion": 0.0,
+          "evidence": 27.368,
+          "total": 61.222
+        },
+        {
+          "query": "rate2",
+          "mode": "keyword",
+          "wall_ms": 85.444,
+          "query_embedding": 0.0,
+          "retrieval": 21.041,
+          "fusion": 0.01,
+          "expansion": 0.0,
+          "evidence": 8.035,
+          "total": 48.256
+        },
+        {
+          "query": "render3",
+          "mode": "keyword",
+          "wall_ms": 53.715,
+          "query_embedding": 0.0,
+          "retrieval": 18.954,
+          "fusion": 0.008,
+          "expansion": 0.0,
+          "evidence": 4.337,
+          "total": 40.577
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "keyword",
+          "wall_ms": 78.101,
+          "query_embedding": 0.0,
+          "retrieval": 20.554,
+          "fusion": 0.139,
+          "expansion": 0.001,
+          "evidence": 23.729,
+          "total": 61.98
+        },
+        {
+          "query": "price7",
+          "mode": "hybrid",
+          "wall_ms": 88.453,
+          "query_embedding": 6.333,
+          "retrieval": 27.074,
+          "fusion": 0.084,
+          "expansion": 0.001,
+          "evidence": 23.803,
+          "total": 73.808
+        },
+        {
+          "query": "format6",
+          "mode": "hybrid",
+          "wall_ms": 95.891,
+          "query_embedding": 5.688,
+          "retrieval": 35.205,
+          "fusion": 0.067,
+          "expansion": 0.001,
+          "evidence": 23.53,
+          "total": 81.075
+        },
+        {
+          "query": "Plan1",
+          "mode": "hybrid",
+          "wall_ms": 127.483,
+          "query_embedding": 5.991,
+          "retrieval": 33.948,
+          "fusion": 0.059,
+          "expansion": 0.0,
+          "evidence": 34.745,
+          "total": 93.682
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "hybrid",
+          "wall_ms": 189.164,
+          "query_embedding": 5.817,
+          "retrieval": 119.254,
+          "fusion": 0.248,
+          "expansion": 0.001,
+          "evidence": 33.724,
+          "total": 175.381
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "hybrid",
+          "wall_ms": 97.527,
+          "query_embedding": 5.858,
+          "retrieval": 29.446,
+          "fusion": 0.425,
+          "expansion": 0.001,
+          "evidence": 27.01,
+          "total": 80.626
+        },
+        {
+          "query": "rate2",
+          "mode": "hybrid",
+          "wall_ms": 115.017,
+          "query_embedding": 6.309,
+          "retrieval": 30.325,
+          "fusion": 0.058,
+          "expansion": 0.0,
+          "evidence": 20.518,
+          "total": 76.493
+        },
+        {
+          "query": "render3",
+          "mode": "hybrid",
+          "wall_ms": 100.466,
+          "query_embedding": 5.996,
+          "retrieval": 30.774,
+          "fusion": 0.052,
+          "expansion": 0.0,
+          "evidence": 30.821,
+          "total": 84.855
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "hybrid",
+          "wall_ms": 90.524,
+          "query_embedding": 5.152,
+          "retrieval": 32.22,
+          "fusion": 0.312,
+          "expansion": 0.001,
+          "evidence": 24.411,
+          "total": 75.857
+        },
+        {
+          "query": "price7",
+          "mode": "dependency_hybrid",
+          "wall_ms": 120.8,
+          "query_embedding": 5.968,
+          "retrieval": 30.587,
+          "fusion": 0.14700000000000002,
+          "expansion": 21.68,
+          "evidence": 23.623,
+          "total": 100.183
+        },
+        {
+          "query": "format6",
+          "mode": "dependency_hybrid",
+          "wall_ms": 110.615,
+          "query_embedding": 5.863,
+          "retrieval": 31.081,
+          "fusion": 0.101,
+          "expansion": 21.019,
+          "evidence": 20.313,
+          "total": 95.28
+        },
+        {
+          "query": "Plan1",
+          "mode": "dependency_hybrid",
+          "wall_ms": 138.13,
+          "query_embedding": 6.438,
+          "retrieval": 34.0,
+          "fusion": 0.108,
+          "expansion": 25.957,
+          "evidence": 29.456,
+          "total": 117.59
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "dependency_hybrid",
+          "wall_ms": 138.271,
+          "query_embedding": 6.942,
+          "retrieval": 33.656,
+          "fusion": 0.178,
+          "expansion": 23.41,
+          "evidence": 41.386,
+          "total": 122.678
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "dependency_hybrid",
+          "wall_ms": 155.759,
+          "query_embedding": 7.342,
+          "retrieval": 40.671,
+          "fusion": 0.276,
+          "expansion": 25.983,
+          "evidence": 45.374,
+          "total": 139.629
+        },
+        {
+          "query": "rate2",
+          "mode": "dependency_hybrid",
+          "wall_ms": 188.233,
+          "query_embedding": 5.39,
+          "retrieval": 115.825,
+          "fusion": 0.199,
+          "expansion": 19.167,
+          "evidence": 18.37,
+          "total": 173.443
+        },
+        {
+          "query": "render3",
+          "mode": "dependency_hybrid",
+          "wall_ms": 120.999,
+          "query_embedding": 7.582,
+          "retrieval": 32.467,
+          "fusion": 0.08299999999999999,
+          "expansion": 20.919,
+          "evidence": 27.517,
+          "total": 106.604
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "dependency_hybrid",
+          "wall_ms": 120.645,
+          "query_embedding": 5.305,
+          "retrieval": 35.444,
+          "fusion": 0.204,
+          "expansion": 19.82,
+          "evidence": 26.084,
+          "total": 104.441
+        }
+      ],
+      "memory_bytes": {
+        "worker": {
+          "current": 198643712,
+          "lifetime_peak": 279474176
+        },
+        "inference": {
+          "current": 108789760,
+          "lifetime_peak": 180006912
+        },
+        "db": {
+          "current": 226910208,
+          "lifetime_peak": 237760512
+        }
+      },
+      "inputs_per_s": 83.228
+    },
+    "full": {
+      "commit": "578b1384387247d60fd1dd64d2e6c3b85e26c8a3",
+      "profile": "5fe3dea2d9ac904372ffdb825c6dd55a25025ab6844d31a5092538c60c13c0aa",
+      "fingerprint": "b831f46954f78a7c7dd0d353b3c5b063a8cc30b98f9bdcc79555e4194f0f6502",
+      "stats": {
+        "terms": 1820,
+        "failed": 0,
+        "reused": 0,
+        "batches": 150,
+        "windows": 1200,
+        "semantic": true,
+        "documents": 1200,
+        "generated": 1200,
+        "avg_length": 11.366666666666667,
+        "invalidated": 0,
+        "split_inputs": 0,
+        "inference_calls": 1200
+      },
+      "stages_ms": {
+        "corpus": 270.456,
+        "publish": 1911.066,
+        "embedding": 14697.014
+      },
+      "wall_ms": 18820.11,
+      "worker_ms": 16929.43,
+      "storage": {
+        "vector_bytes": 1852800,
+        "vector_digest": "6978657a213532ed98f4b4acba2c1e6c",
+        "posting_bytes": 241742,
+        "document_bytes": 453768,
+        "plan": {
+          "operation": "Limit",
+          "rows": 50,
+          "index": null,
+          "children": [
+            {
+              "operation": "Result",
+              "rows": 1,
+              "index": null,
+              "children": []
+            },
+            {
+              "operation": "Sort",
+              "rows": 50,
+              "index": null,
+              "children": [
+                {
+                  "operation": "Result",
+                  "rows": 1200,
+                  "index": null,
+                  "children": [
+                    {
+                      "operation": "Nested Loop",
+                      "rows": 1200,
+                      "index": null,
+                      "children": [
+                        {
+                          "operation": "Index Scan",
+                          "rows": 1200,
+                          "index": "search_documents_repo_id_index_id_file_id_ordinal_key",
+                          "children": []
+                        },
+                        {
+                          "operation": "Limit",
+                          "rows": 1,
+                          "index": null,
+                          "children": [
+                            {
+                              "operation": "Index Scan",
+                              "rows": 1,
+                              "index": "search_indexes_pkey",
+                              "children": [
+                                {
+                                  "operation": "Result",
+                                  "rows": 1,
+                                  "index": null,
+                                  "children": []
+                                }
+                              ]
+                            },
+                            {
+                              "operation": "Result",
+                              "rows": 1,
+                              "index": null,
+                              "children": []
+                            },
+                            {
+                              "operation": "Result",
+                              "rows": 1,
+                              "index": null,
+                              "children": [
+                                {
+                                  "operation": "Index Scan",
+                                  "rows": 1,
+                                  "index": "embeddings_pkey",
+                                  "children": []
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "execution_ms": 9.498
+      },
+      "queries": [
+        {
+          "query": "price7",
+          "mode": "vector",
+          "wall_ms": 89.946,
+          "query_embedding": 5.875,
+          "retrieval": 29.63,
+          "fusion": 0.029,
+          "expansion": 0.0,
+          "evidence": 22.913,
+          "total": 76.092
+        },
+        {
+          "query": "format6",
+          "mode": "vector",
+          "wall_ms": 82.76,
+          "query_embedding": 5.124,
+          "retrieval": 25.756,
+          "fusion": 0.056,
+          "expansion": 0.001,
+          "evidence": 22.923,
+          "total": 68.245
+        },
+        {
+          "query": "Plan1",
+          "mode": "vector",
+          "wall_ms": 108.706,
+          "query_embedding": 5.484,
+          "retrieval": 25.819,
+          "fusion": 0.028,
+          "expansion": 0.0,
+          "evidence": 30.268,
+          "total": 77.405
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "vector",
+          "wall_ms": 101.725,
+          "query_embedding": 8.088,
+          "retrieval": 28.879,
+          "fusion": 0.03,
+          "expansion": 0.0,
+          "evidence": 22.798,
+          "total": 84.235
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "vector",
+          "wall_ms": 97.758,
+          "query_embedding": 6.364,
+          "retrieval": 28.766,
+          "fusion": 0.06,
+          "expansion": 0.001,
+          "evidence": 32.691,
+          "total": 83.023
+        },
+        {
+          "query": "rate2",
+          "mode": "vector",
+          "wall_ms": 196.347,
+          "query_embedding": 5.515,
+          "retrieval": 129.653,
+          "fusion": 0.029,
+          "expansion": 0.0,
+          "evidence": 25.168,
+          "total": 179.651
+        },
+        {
+          "query": "render3",
+          "mode": "vector",
+          "wall_ms": 121.767,
+          "query_embedding": 5.687,
+          "retrieval": 34.249,
+          "fusion": 0.058,
+          "expansion": 0.001,
+          "evidence": 24.537,
+          "total": 81.917
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "vector",
+          "wall_ms": 93.351,
+          "query_embedding": 5.827,
+          "retrieval": 31.245,
+          "fusion": 0.029,
+          "expansion": 0.0,
+          "evidence": 25.326,
+          "total": 79.525
+        },
+        {
+          "query": "price7",
+          "mode": "keyword",
+          "wall_ms": 61.289,
+          "query_embedding": 0.0,
+          "retrieval": 19.595,
+          "fusion": 0.01,
+          "expansion": 0.0,
+          "evidence": 7.811,
+          "total": 45.099
+        },
+        {
+          "query": "format6",
+          "mode": "keyword",
+          "wall_ms": 57.449,
+          "query_embedding": 0.0,
+          "retrieval": 20.346,
+          "fusion": 0.01,
+          "expansion": 0.0,
+          "evidence": 6.792,
+          "total": 42.673
+        },
+        {
+          "query": "Plan1",
+          "mode": "keyword",
+          "wall_ms": 64.332,
+          "query_embedding": 0.0,
+          "retrieval": 22.503,
+          "fusion": 0.009,
+          "expansion": 0.0,
+          "evidence": 6.11,
+          "total": 47.36
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "keyword",
+          "wall_ms": 99.678,
+          "query_embedding": 0.0,
+          "retrieval": 28.362,
+          "fusion": 0.099,
+          "expansion": 0.001,
+          "evidence": 31.172,
+          "total": 80.737
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "keyword",
+          "wall_ms": 130.451,
+          "query_embedding": 0.0,
+          "retrieval": 43.246,
+          "fusion": 0.372,
+          "expansion": 0.001,
+          "evidence": 35.343,
+          "total": 106.554
+        },
+        {
+          "query": "rate2",
+          "mode": "keyword",
+          "wall_ms": 112.026,
+          "query_embedding": 0.0,
+          "retrieval": 34.965,
+          "fusion": 0.014,
+          "expansion": 0.0,
+          "evidence": 9.841,
+          "total": 90.271
+        },
+        {
+          "query": "render3",
+          "mode": "keyword",
+          "wall_ms": 71.442,
+          "query_embedding": 0.0,
+          "retrieval": 26.332,
+          "fusion": 0.008,
+          "expansion": 0.0,
+          "evidence": 4.861,
+          "total": 52.171
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "keyword",
+          "wall_ms": 172.188,
+          "query_embedding": 0.0,
+          "retrieval": 108.066,
+          "fusion": 0.131,
+          "expansion": 0.0,
+          "evidence": 22.156,
+          "total": 156.305
+        },
+        {
+          "query": "price7",
+          "mode": "hybrid",
+          "wall_ms": 91.99,
+          "query_embedding": 5.208,
+          "retrieval": 33.635,
+          "fusion": 0.061,
+          "expansion": 0.001,
+          "evidence": 21.545,
+          "total": 76.398
+        },
+        {
+          "query": "format6",
+          "mode": "hybrid",
+          "wall_ms": 89.257,
+          "query_embedding": 5.651,
+          "retrieval": 30.424,
+          "fusion": 0.109,
+          "expansion": 0.001,
+          "evidence": 22.031,
+          "total": 74.301
+        },
+        {
+          "query": "Plan1",
+          "mode": "hybrid",
+          "wall_ms": 94.672,
+          "query_embedding": 5.456,
+          "retrieval": 28.321,
+          "fusion": 0.077,
+          "expansion": 0.0,
+          "evidence": 27.248,
+          "total": 77.717
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "hybrid",
+          "wall_ms": 97.901,
+          "query_embedding": 6.558,
+          "retrieval": 29.139,
+          "fusion": 0.118,
+          "expansion": 0.0,
+          "evidence": 31.278,
+          "total": 83.879
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "hybrid",
+          "wall_ms": 88.02,
+          "query_embedding": 5.722,
+          "retrieval": 30.058,
+          "fusion": 0.207,
+          "expansion": 0.0,
+          "evidence": 24.92,
+          "total": 74.433
+        },
+        {
+          "query": "rate2",
+          "mode": "hybrid",
+          "wall_ms": 84.827,
+          "query_embedding": 6.074,
+          "retrieval": 27.976,
+          "fusion": 0.058,
+          "expansion": 0.0,
+          "evidence": 18.61,
+          "total": 68.961
+        },
+        {
+          "query": "render3",
+          "mode": "hybrid",
+          "wall_ms": 93.944,
+          "query_embedding": 5.003,
+          "retrieval": 35.892,
+          "fusion": 0.108,
+          "expansion": 0.001,
+          "evidence": 24.541,
+          "total": 80.461
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "hybrid",
+          "wall_ms": 97.206,
+          "query_embedding": 5.791,
+          "retrieval": 32.661,
+          "fusion": 0.306,
+          "expansion": 0.001,
+          "evidence": 27.385,
+          "total": 82.543
+        },
+        {
+          "query": "price7",
+          "mode": "dependency_hybrid",
+          "wall_ms": 109.565,
+          "query_embedding": 5.776,
+          "retrieval": 27.012,
+          "fusion": 0.091,
+          "expansion": 21.474,
+          "evidence": 21.625,
+          "total": 92.493
+        },
+        {
+          "query": "format6",
+          "mode": "dependency_hybrid",
+          "wall_ms": 189.366,
+          "query_embedding": 5.884,
+          "retrieval": 106.697,
+          "fusion": 0.194,
+          "expansion": 22.549,
+          "evidence": 17.93,
+          "total": 174.947
+        },
+        {
+          "query": "Plan1",
+          "mode": "dependency_hybrid",
+          "wall_ms": 117.985,
+          "query_embedding": 5.903,
+          "retrieval": 29.196,
+          "fusion": 0.097,
+          "expansion": 22.651,
+          "evidence": 29.884,
+          "total": 103.315
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "dependency_hybrid",
+          "wall_ms": 141.272,
+          "query_embedding": 6.32,
+          "retrieval": 37.229,
+          "fusion": 0.194,
+          "expansion": 21.107,
+          "evidence": 36.018,
+          "total": 122.589
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "dependency_hybrid",
+          "wall_ms": 139.215,
+          "query_embedding": 6.994,
+          "retrieval": 37.517,
+          "fusion": 0.251,
+          "expansion": 19.69,
+          "evidence": 28.904,
+          "total": 119.569
+        },
+        {
+          "query": "rate2",
+          "mode": "dependency_hybrid",
+          "wall_ms": 121.392,
+          "query_embedding": 7.054,
+          "retrieval": 37.042,
+          "fusion": 0.13,
+          "expansion": 20.302,
+          "evidence": 16.704,
+          "total": 104.632
+        },
+        {
+          "query": "render3",
+          "mode": "dependency_hybrid",
+          "wall_ms": 112.675,
+          "query_embedding": 5.777,
+          "retrieval": 30.602,
+          "fusion": 0.088,
+          "expansion": 21.397,
+          "evidence": 23.762,
+          "total": 97.775
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "dependency_hybrid",
+          "wall_ms": 118.82,
+          "query_embedding": 6.184,
+          "retrieval": 27.996,
+          "fusion": 0.28600000000000003,
+          "expansion": 22.681,
+          "evidence": 30.106,
+          "total": 104.93
+        }
+      ],
+      "memory_bytes": {
+        "worker": {
+          "current": 203767808,
+          "lifetime_peak": 291307520
+        },
+        "inference": {
+          "current": 108355584,
+          "lifetime_peak": 180006912
+        },
+        "db": {
+          "current": 256688128,
+          "lifetime_peak": 262488064
+        }
+      },
+      "inputs_per_s": 81.649
+    }
+  },
+  {
+    "dataset": "atlas200edit",
+    "branch": "edited",
+    "trial": 2,
+    "model": {
+      "provider": "local",
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "dimensions": 384,
+      "weights": "quint8_avx2",
+      "tokenizer": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+      "runtime": "onnxruntime-1.32.0",
+      "pool": "masked-mean-l2-v1",
+      "limit": 256,
+      "preprocessing": "enriched",
+      "version": 1,
+      "metric": "cosine",
+      "available": true,
+      "load_ms": 1293.532
+    },
+    "base": {
+      "commit": "bcfd418757a34aed3526cd4cbb388639e032ea93",
+      "profile": "5fe3dea2d9ac904372ffdb825c6dd55a25025ab6844d31a5092538c60c13c0aa",
+      "fingerprint": "30844db56881ac087bce5db38dcbc9370f5d9589ccc730f5e5a990355f6a59f0",
+      "stats": {
+        "terms": 1820,
+        "failed": 0,
+        "reused": 0,
+        "batches": 150,
+        "windows": 1200,
+        "semantic": true,
+        "documents": 1200,
+        "generated": 1200,
+        "avg_length": 11.333333333333334,
+        "invalidated": 0,
+        "split_inputs": 0,
+        "inference_calls": 1200
+      },
+      "stages_ms": {
+        "corpus": 433.713,
+        "publish": 2763.011,
+        "embedding": 18050.967
+      },
+      "wall_ms": 23104.3,
+      "worker_ms": 21364.78,
+      "storage": {
+        "vector_bytes": 1852800,
+        "vector_digest": "6c83ef10e901bcf4b8815b26e1273329",
+        "posting_bytes": 241013,
+        "document_bytes": 453768,
+        "plan": {
+          "operation": "Limit",
+          "rows": 50,
+          "index": null,
+          "children": [
+            {
+              "operation": "Result",
+              "rows": 1,
+              "index": null,
+              "children": []
+            },
+            {
+              "operation": "Sort",
+              "rows": 50,
+              "index": null,
+              "children": [
+                {
+                  "operation": "Result",
+                  "rows": 1200,
+                  "index": null,
+                  "children": [
+                    {
+                      "operation": "Nested Loop",
+                      "rows": 1200,
+                      "index": null,
+                      "children": [
+                        {
+                          "operation": "Index Scan",
+                          "rows": 1200,
+                          "index": "search_documents_repo_id_index_id_file_id_ordinal_key",
+                          "children": []
+                        },
+                        {
+                          "operation": "Limit",
+                          "rows": 1,
+                          "index": null,
+                          "children": [
+                            {
+                              "operation": "Index Scan",
+                              "rows": 1,
+                              "index": "search_indexes_pkey",
+                              "children": [
+                                {
+                                  "operation": "Result",
+                                  "rows": 1,
+                                  "index": null,
+                                  "children": []
+                                }
+                              ]
+                            },
+                            {
+                              "operation": "Result",
+                              "rows": 1,
+                              "index": null,
+                              "children": []
+                            },
+                            {
+                              "operation": "Result",
+                              "rows": 1,
+                              "index": null,
+                              "children": [
+                                {
+                                  "operation": "Index Scan",
+                                  "rows": 1,
+                                  "index": "embeddings_pkey",
+                                  "children": []
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "execution_ms": 12.845
+      },
+      "queries": [
+        {
+          "query": "price7",
+          "mode": "vector",
+          "wall_ms": 143.808,
+          "query_embedding": 12.281,
+          "retrieval": 76.771,
+          "fusion": 0.091,
+          "expansion": 0.021,
+          "evidence": 11.334,
+          "total": 122.413
+        },
+        {
+          "query": "format6",
+          "mode": "vector",
+          "wall_ms": 717.298,
+          "query_embedding": 5.619,
+          "retrieval": 646.414,
+          "fusion": 0.031,
+          "expansion": 0.0,
+          "evidence": 6.14,
+          "total": 679.093
+        },
+        {
+          "query": "Plan1",
+          "mode": "vector",
+          "wall_ms": 206.445,
+          "query_embedding": 15.138,
+          "retrieval": 80.429,
+          "fusion": 0.051,
+          "expansion": 0.001,
+          "evidence": 6.294,
+          "total": 175.406
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "vector",
+          "wall_ms": 172.591,
+          "query_embedding": 9.948,
+          "retrieval": 89.685,
+          "fusion": 0.051,
+          "expansion": 0.001,
+          "evidence": 5.79,
+          "total": 136.982
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "vector",
+          "wall_ms": 159.305,
+          "query_embedding": 11.468,
+          "retrieval": 65.249,
+          "fusion": 0.03,
+          "expansion": 0.0,
+          "evidence": 5.421,
+          "total": 124.434
+        },
+        {
+          "query": "rate2",
+          "mode": "vector",
+          "wall_ms": 138.056,
+          "query_embedding": 8.814,
+          "retrieval": 64.057,
+          "fusion": 0.095,
+          "expansion": 0.001,
+          "evidence": 5.838,
+          "total": 109.537
+        },
+        {
+          "query": "render3",
+          "mode": "vector",
+          "wall_ms": 126.312,
+          "query_embedding": 9.006,
+          "retrieval": 53.161,
+          "fusion": 0.081,
+          "expansion": 0.001,
+          "evidence": 5.142,
+          "total": 102.356
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "vector",
+          "wall_ms": 108.437,
+          "query_embedding": 8.506,
+          "retrieval": 42.864,
+          "fusion": 0.05,
+          "expansion": 0.001,
+          "evidence": 3.787,
+          "total": 84.879
+        },
+        {
+          "query": "price7",
+          "mode": "keyword",
+          "wall_ms": 64.339,
+          "query_embedding": 0.0,
+          "retrieval": 24.286,
+          "fusion": 0.01,
+          "expansion": 0.0,
+          "evidence": 3.135,
+          "total": 47.528
+        },
+        {
+          "query": "format6",
+          "mode": "keyword",
+          "wall_ms": 83.177,
+          "query_embedding": 0.0,
+          "retrieval": 33.219,
+          "fusion": 0.011,
+          "expansion": 0.001,
+          "evidence": 2.539,
+          "total": 62.888
+        },
+        {
+          "query": "Plan1",
+          "mode": "keyword",
+          "wall_ms": 65.601,
+          "query_embedding": 0.0,
+          "retrieval": 25.972,
+          "fusion": 0.009,
+          "expansion": 0.001,
+          "evidence": 1.937,
+          "total": 47.154
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "keyword",
+          "wall_ms": 172.698,
+          "query_embedding": 0.0,
+          "retrieval": 132.308,
+          "fusion": 0.096,
+          "expansion": 0.0,
+          "evidence": 2.7,
+          "total": 155.591
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "keyword",
+          "wall_ms": 71.502,
+          "query_embedding": 0.0,
+          "retrieval": 24.434,
+          "fusion": 0.823,
+          "expansion": 0.001,
+          "evidence": 3.397,
+          "total": 52.54
+        },
+        {
+          "query": "rate2",
+          "mode": "keyword",
+          "wall_ms": 60.492,
+          "query_embedding": 0.0,
+          "retrieval": 26.56,
+          "fusion": 0.018,
+          "expansion": 0.0,
+          "evidence": 3.026,
+          "total": 45.679
+        },
+        {
+          "query": "render3",
+          "mode": "keyword",
+          "wall_ms": 61.23,
+          "query_embedding": 0.0,
+          "retrieval": 26.761,
+          "fusion": 0.009,
+          "expansion": 0.0,
+          "evidence": 2.598,
+          "total": 46.565
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "keyword",
+          "wall_ms": 63.237,
+          "query_embedding": 0.0,
+          "retrieval": 23.093,
+          "fusion": 0.092,
+          "expansion": 0.0,
+          "evidence": 3.335,
+          "total": 46.171
+        },
+        {
+          "query": "price7",
+          "mode": "hybrid",
+          "wall_ms": 98.153,
+          "query_embedding": 6.921,
+          "retrieval": 40.067,
+          "fusion": 0.059,
+          "expansion": 0.0,
+          "evidence": 3.189,
+          "total": 69.724
+        },
+        {
+          "query": "format6",
+          "mode": "hybrid",
+          "wall_ms": 72.266,
+          "query_embedding": 5.375,
+          "retrieval": 30.636,
+          "fusion": 0.057,
+          "expansion": 0.0,
+          "evidence": 2.981,
+          "total": 55.714
+        },
+        {
+          "query": "Plan1",
+          "mode": "hybrid",
+          "wall_ms": 78.389,
+          "query_embedding": 6.861,
+          "retrieval": 35.057,
+          "fusion": 0.057,
+          "expansion": 0.0,
+          "evidence": 3.344,
+          "total": 63.338
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "hybrid",
+          "wall_ms": 76.628,
+          "query_embedding": 5.999,
+          "retrieval": 31.08,
+          "fusion": 0.12,
+          "expansion": 0.0,
+          "evidence": 3.796,
+          "total": 58.817
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "hybrid",
+          "wall_ms": 84.32,
+          "query_embedding": 8.133,
+          "retrieval": 35.341,
+          "fusion": 0.423,
+          "expansion": 0.001,
+          "evidence": 3.41,
+          "total": 68.967
+        },
+        {
+          "query": "rate2",
+          "mode": "hybrid",
+          "wall_ms": 198.535,
+          "query_embedding": 5.206,
+          "retrieval": 145.292,
+          "fusion": 0.095,
+          "expansion": 0.001,
+          "evidence": 4.021,
+          "total": 179.738
+        },
+        {
+          "query": "render3",
+          "mode": "hybrid",
+          "wall_ms": 125.707,
+          "query_embedding": 9.27,
+          "retrieval": 53.128,
+          "fusion": 0.06,
+          "expansion": 0.0,
+          "evidence": 5.017,
+          "total": 101.418
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "hybrid",
+          "wall_ms": 99.788,
+          "query_embedding": 7.663,
+          "retrieval": 44.876,
+          "fusion": 0.168,
+          "expansion": 0.001,
+          "evidence": 4.159,
+          "total": 79.246
+        },
+        {
+          "query": "price7",
+          "mode": "dependency_hybrid",
+          "wall_ms": 140.874,
+          "query_embedding": 8.249,
+          "retrieval": 47.46,
+          "fusion": 0.096,
+          "expansion": 30.386,
+          "evidence": 3.554,
+          "total": 116.614
+        },
+        {
+          "query": "format6",
+          "mode": "dependency_hybrid",
+          "wall_ms": 162.668,
+          "query_embedding": 8.589,
+          "retrieval": 63.89,
+          "fusion": 0.11699999999999999,
+          "expansion": 36.369,
+          "evidence": 6.327,
+          "total": 145.451
+        },
+        {
+          "query": "Plan1",
+          "mode": "dependency_hybrid",
+          "wall_ms": 136.858,
+          "query_embedding": 6.067,
+          "retrieval": 53.127,
+          "fusion": 0.12,
+          "expansion": 27.943,
+          "evidence": 3.554,
+          "total": 115.153
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "dependency_hybrid",
+          "wall_ms": 184.99,
+          "query_embedding": 10.976,
+          "retrieval": 56.657,
+          "fusion": 0.258,
+          "expansion": 34.429,
+          "evidence": 3.877,
+          "total": 137.243
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "dependency_hybrid",
+          "wall_ms": 157.344,
+          "query_embedding": 7.395,
+          "retrieval": 65.016,
+          "fusion": 0.45,
+          "expansion": 31.813,
+          "evidence": 4.182,
+          "total": 136.283
+        },
+        {
+          "query": "rate2",
+          "mode": "dependency_hybrid",
+          "wall_ms": 190.776,
+          "query_embedding": 8.955,
+          "retrieval": 74.697,
+          "fusion": 0.214,
+          "expansion": 43.002,
+          "evidence": 8.386,
+          "total": 167.366
+        },
+        {
+          "query": "render3",
+          "mode": "dependency_hybrid",
+          "wall_ms": 320.336,
+          "query_embedding": 9.801,
+          "retrieval": 209.725,
+          "fusion": 0.109,
+          "expansion": 30.639,
+          "evidence": 5.08,
+          "total": 291.663
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "dependency_hybrid",
+          "wall_ms": 181.647,
+          "query_embedding": 9.639,
+          "retrieval": 54.209,
+          "fusion": 0.223,
+          "expansion": 29.379,
+          "evidence": 5.121,
+          "total": 145.602
+        }
+      ],
+      "memory_bytes": {
+        "worker": {
+          "current": 266653696,
+          "lifetime_peak": 296022016
+        },
+        "inference": {
+          "current": 104587264,
+          "lifetime_peak": 180006912
+        },
+        "db": {
+          "current": 256086016,
+          "lifetime_peak": 300695552
+        }
+      },
+      "inputs_per_s": 66.478
+    },
+    "incremental": {
+      "commit": "578b1384387247d60fd1dd64d2e6c3b85e26c8a3",
+      "profile": "5fe3dea2d9ac904372ffdb825c6dd55a25025ab6844d31a5092538c60c13c0aa",
+      "fingerprint": "b831f46954f78a7c7dd0d353b3c5b063a8cc30b98f9bdcc79555e4194f0f6502",
+      "stats": {
+        "terms": 1820,
+        "failed": 0,
+        "reused": 1160,
+        "batches": 5,
+        "windows": 1200,
+        "semantic": true,
+        "documents": 1200,
+        "generated": 40,
+        "avg_length": 11.366666666666667,
+        "invalidated": 40,
+        "split_inputs": 0,
+        "inference_calls": 40
+      },
+      "stages_ms": {
+        "corpus": 428.535,
+        "publish": 1071.654,
+        "embedding": 539.877
+      },
+      "wall_ms": 2848.72,
+      "worker_ms": 2089.05,
+      "storage": {
+        "vector_bytes": 1852800,
+        "vector_digest": "6978657a213532ed98f4b4acba2c1e6c",
+        "posting_bytes": 241742,
+        "document_bytes": 453768,
+        "plan": {
+          "operation": "Limit",
+          "rows": 50,
+          "index": null,
+          "children": [
+            {
+              "operation": "Result",
+              "rows": 1,
+              "index": null,
+              "children": []
+            },
+            {
+              "operation": "Sort",
+              "rows": 50,
+              "index": null,
+              "children": [
+                {
+                  "operation": "Result",
+                  "rows": 1200,
+                  "index": null,
+                  "children": [
+                    {
+                      "operation": "Nested Loop",
+                      "rows": 1200,
+                      "index": null,
+                      "children": [
+                        {
+                          "operation": "Index Scan",
+                          "rows": 1200,
+                          "index": "search_documents_repo_id_index_id_file_id_ordinal_key",
+                          "children": []
+                        },
+                        {
+                          "operation": "Limit",
+                          "rows": 1,
+                          "index": null,
+                          "children": [
+                            {
+                              "operation": "Index Scan",
+                              "rows": 1,
+                              "index": "search_indexes_pkey",
+                              "children": [
+                                {
+                                  "operation": "Result",
+                                  "rows": 1,
+                                  "index": null,
+                                  "children": []
+                                }
+                              ]
+                            },
+                            {
+                              "operation": "Result",
+                              "rows": 1,
+                              "index": null,
+                              "children": []
+                            },
+                            {
+                              "operation": "Result",
+                              "rows": 1,
+                              "index": null,
+                              "children": [
+                                {
+                                  "operation": "Index Scan",
+                                  "rows": 1,
+                                  "index": "embeddings_pkey",
+                                  "children": []
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "execution_ms": 13.203
+      },
+      "queries": [
+        {
+          "query": "price7",
+          "mode": "vector",
+          "wall_ms": 88.195,
+          "query_embedding": 7.817,
+          "retrieval": 30.502,
+          "fusion": 0.031,
+          "expansion": 0.001,
+          "evidence": 3.367,
+          "total": 65.556
+        },
+        {
+          "query": "format6",
+          "mode": "vector",
+          "wall_ms": 91.95,
+          "query_embedding": 14.506,
+          "retrieval": 34.345,
+          "fusion": 0.055,
+          "expansion": 0.001,
+          "evidence": 3.308,
+          "total": 72.939
+        },
+        {
+          "query": "Plan1",
+          "mode": "vector",
+          "wall_ms": 100.969,
+          "query_embedding": 8.723,
+          "retrieval": 44.547,
+          "fusion": 0.053,
+          "expansion": 0.001,
+          "evidence": 5.751,
+          "total": 82.476
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "vector",
+          "wall_ms": 144.965,
+          "query_embedding": 7.368,
+          "retrieval": 74.584,
+          "fusion": 0.04,
+          "expansion": 0.001,
+          "evidence": 7.041,
+          "total": 118.01
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "vector",
+          "wall_ms": 175.023,
+          "query_embedding": 10.393,
+          "retrieval": 89.426,
+          "fusion": 0.059,
+          "expansion": 0.001,
+          "evidence": 6.658,
+          "total": 146.877
+        },
+        {
+          "query": "rate2",
+          "mode": "vector",
+          "wall_ms": 136.676,
+          "query_embedding": 18.088,
+          "retrieval": 44.937,
+          "fusion": 0.033,
+          "expansion": 0.001,
+          "evidence": 3.572,
+          "total": 108.11
+        },
+        {
+          "query": "render3",
+          "mode": "vector",
+          "wall_ms": 239.418,
+          "query_embedding": 6.631,
+          "retrieval": 174.234,
+          "fusion": 0.047,
+          "expansion": 0.001,
+          "evidence": 7.208,
+          "total": 213.142
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "vector",
+          "wall_ms": 75.71,
+          "query_embedding": 6.858,
+          "retrieval": 25.153,
+          "fusion": 0.029,
+          "expansion": 0.0,
+          "evidence": 3.209,
+          "total": 52.801
+        },
+        {
+          "query": "price7",
+          "mode": "keyword",
+          "wall_ms": 70.368,
+          "query_embedding": 0.0,
+          "retrieval": 21.393,
+          "fusion": 0.018,
+          "expansion": 0.001,
+          "evidence": 3.195,
+          "total": 40.473
+        },
+        {
+          "query": "format6",
+          "mode": "keyword",
+          "wall_ms": 58.776,
+          "query_embedding": 0.0,
+          "retrieval": 21.057,
+          "fusion": 0.011,
+          "expansion": 0.0,
+          "evidence": 3.079,
+          "total": 39.796
+        },
+        {
+          "query": "Plan1",
+          "mode": "keyword",
+          "wall_ms": 56.238,
+          "query_embedding": 0.0,
+          "retrieval": 20.117,
+          "fusion": 0.009,
+          "expansion": 0.0,
+          "evidence": 1.688,
+          "total": 39.923
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "keyword",
+          "wall_ms": 58.507,
+          "query_embedding": 0.0,
+          "retrieval": 23.345,
+          "fusion": 0.086,
+          "expansion": 0.0,
+          "evidence": 2.416,
+          "total": 42.243
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "keyword",
+          "wall_ms": 70.997,
+          "query_embedding": 0.0,
+          "retrieval": 25.554,
+          "fusion": 0.263,
+          "expansion": 0.001,
+          "evidence": 4.49,
+          "total": 53.093
+        },
+        {
+          "query": "rate2",
+          "mode": "keyword",
+          "wall_ms": 57.763,
+          "query_embedding": 0.0,
+          "retrieval": 21.956,
+          "fusion": 0.017,
+          "expansion": 0.001,
+          "evidence": 2.947,
+          "total": 41.771
+        },
+        {
+          "query": "render3",
+          "mode": "keyword",
+          "wall_ms": 74.011,
+          "query_embedding": 0.0,
+          "retrieval": 32.114,
+          "fusion": 0.012,
+          "expansion": 0.001,
+          "evidence": 2.919,
+          "total": 56.935
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "keyword",
+          "wall_ms": 78.191,
+          "query_embedding": 0.0,
+          "retrieval": 22.373,
+          "fusion": 0.127,
+          "expansion": 0.0,
+          "evidence": 4.694,
+          "total": 54.494
+        },
+        {
+          "query": "price7",
+          "mode": "hybrid",
+          "wall_ms": 207.718,
+          "query_embedding": 5.498,
+          "retrieval": 158.519,
+          "fusion": 0.057,
+          "expansion": 0.0,
+          "evidence": 3.208,
+          "total": 185.178
+        },
+        {
+          "query": "format6",
+          "mode": "hybrid",
+          "wall_ms": 84.603,
+          "query_embedding": 5.298,
+          "retrieval": 29.936,
+          "fusion": 0.054,
+          "expansion": 0.0,
+          "evidence": 2.726,
+          "total": 58.209
+        },
+        {
+          "query": "Plan1",
+          "mode": "hybrid",
+          "wall_ms": 98.327,
+          "query_embedding": 6.272,
+          "retrieval": 47.727,
+          "fusion": 0.055,
+          "expansion": 0.0,
+          "evidence": 3.373,
+          "total": 77.914
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "hybrid",
+          "wall_ms": 98.479,
+          "query_embedding": 6.932,
+          "retrieval": 40.835,
+          "fusion": 0.134,
+          "expansion": 0.001,
+          "evidence": 3.508,
+          "total": 75.094
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "hybrid",
+          "wall_ms": 89.374,
+          "query_embedding": 7.348,
+          "retrieval": 34.314,
+          "fusion": 0.241,
+          "expansion": 0.001,
+          "evidence": 3.944,
+          "total": 71.879
+        },
+        {
+          "query": "rate2",
+          "mode": "hybrid",
+          "wall_ms": 100.632,
+          "query_embedding": 7.65,
+          "retrieval": 34.766,
+          "fusion": 0.064,
+          "expansion": 0.0,
+          "evidence": 3.437,
+          "total": 71.803
+        },
+        {
+          "query": "render3",
+          "mode": "hybrid",
+          "wall_ms": 117.193,
+          "query_embedding": 9.805,
+          "retrieval": 59.139,
+          "fusion": 0.062,
+          "expansion": 0.001,
+          "evidence": 4.362,
+          "total": 100.303
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "hybrid",
+          "wall_ms": 103.842,
+          "query_embedding": 7.119,
+          "retrieval": 49.402,
+          "fusion": 0.174,
+          "expansion": 0.001,
+          "evidence": 4.113,
+          "total": 84.839
+        },
+        {
+          "query": "price7",
+          "mode": "dependency_hybrid",
+          "wall_ms": 122.589,
+          "query_embedding": 6.673,
+          "retrieval": 43.676,
+          "fusion": 0.095,
+          "expansion": 25.272,
+          "evidence": 3.211,
+          "total": 101.731
+        },
+        {
+          "query": "format6",
+          "mode": "dependency_hybrid",
+          "wall_ms": 115.768,
+          "query_embedding": 5.455,
+          "retrieval": 45.128,
+          "fusion": 0.124,
+          "expansion": 29.537,
+          "evidence": 3.513,
+          "total": 100.223
+        },
+        {
+          "query": "Plan1",
+          "mode": "dependency_hybrid",
+          "wall_ms": 309.194,
+          "query_embedding": 9.027,
+          "retrieval": 200.94,
+          "fusion": 0.148,
+          "expansion": 36.345,
+          "evidence": 8.828,
+          "total": 288.249
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "dependency_hybrid",
+          "wall_ms": 163.723,
+          "query_embedding": 8.698,
+          "retrieval": 64.422,
+          "fusion": 0.213,
+          "expansion": 27.58,
+          "evidence": 4.565,
+          "total": 134.416
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "dependency_hybrid",
+          "wall_ms": 172.914,
+          "query_embedding": 8.313,
+          "retrieval": 42.565,
+          "fusion": 0.274,
+          "expansion": 36.527,
+          "evidence": 4.361,
+          "total": 139.199
+        },
+        {
+          "query": "rate2",
+          "mode": "dependency_hybrid",
+          "wall_ms": 266.418,
+          "query_embedding": 17.886,
+          "retrieval": 59.513,
+          "fusion": 0.122,
+          "expansion": 27.004,
+          "evidence": 5.563,
+          "total": 177.969
+        },
+        {
+          "query": "render3",
+          "mode": "dependency_hybrid",
+          "wall_ms": 156.891,
+          "query_embedding": 7.039,
+          "retrieval": 32.748,
+          "fusion": 0.092,
+          "expansion": 21.88,
+          "evidence": 4.064,
+          "total": 88.424
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "dependency_hybrid",
+          "wall_ms": 98.122,
+          "query_embedding": 5.607,
+          "retrieval": 28.393,
+          "fusion": 0.45199999999999996,
+          "expansion": 24.64,
+          "evidence": 3.638,
+          "total": 80.314
+        }
+      ],
+      "memory_bytes": {
+        "worker": {
+          "current": 201420800,
+          "lifetime_peak": 297291776
+        },
+        "inference": {
+          "current": 108089344,
+          "lifetime_peak": 180006912
+        },
+        "db": {
+          "current": 279908352,
+          "lifetime_peak": 300695552
+        }
+      },
+      "inputs_per_s": 74.091
+    },
+    "full": {
+      "commit": "578b1384387247d60fd1dd64d2e6c3b85e26c8a3",
+      "profile": "5fe3dea2d9ac904372ffdb825c6dd55a25025ab6844d31a5092538c60c13c0aa",
+      "fingerprint": "b831f46954f78a7c7dd0d353b3c5b063a8cc30b98f9bdcc79555e4194f0f6502",
+      "stats": {
+        "terms": 1820,
+        "failed": 0,
+        "reused": 0,
+        "batches": 150,
+        "windows": 1200,
+        "semantic": true,
+        "documents": 1200,
+        "generated": 1200,
+        "avg_length": 11.366666666666667,
+        "invalidated": 0,
+        "split_inputs": 0,
+        "inference_calls": 1200
+      },
+      "stages_ms": {
+        "corpus": 441.991,
+        "publish": 1693.897,
+        "embedding": 14996.631
+      },
+      "wall_ms": 18230.61,
+      "worker_ms": 17196.39,
+      "storage": {
+        "vector_bytes": 1852800,
+        "vector_digest": "6978657a213532ed98f4b4acba2c1e6c",
+        "posting_bytes": 241742,
+        "document_bytes": 453768,
+        "plan": {
+          "operation": "Limit",
+          "rows": 50,
+          "index": null,
+          "children": [
+            {
+              "operation": "Result",
+              "rows": 1,
+              "index": null,
+              "children": []
+            },
+            {
+              "operation": "Sort",
+              "rows": 50,
+              "index": null,
+              "children": [
+                {
+                  "operation": "Result",
+                  "rows": 1200,
+                  "index": null,
+                  "children": [
+                    {
+                      "operation": "Nested Loop",
+                      "rows": 1200,
+                      "index": null,
+                      "children": [
+                        {
+                          "operation": "Index Scan",
+                          "rows": 1200,
+                          "index": "search_documents_repo_id_index_id_file_id_ordinal_key",
+                          "children": []
+                        },
+                        {
+                          "operation": "Limit",
+                          "rows": 1,
+                          "index": null,
+                          "children": [
+                            {
+                              "operation": "Index Scan",
+                              "rows": 1,
+                              "index": "search_indexes_pkey",
+                              "children": [
+                                {
+                                  "operation": "Result",
+                                  "rows": 1,
+                                  "index": null,
+                                  "children": []
+                                }
+                              ]
+                            },
+                            {
+                              "operation": "Result",
+                              "rows": 1,
+                              "index": null,
+                              "children": []
+                            },
+                            {
+                              "operation": "Result",
+                              "rows": 1,
+                              "index": null,
+                              "children": [
+                                {
+                                  "operation": "Index Scan",
+                                  "rows": 1,
+                                  "index": "embeddings_pkey",
+                                  "children": []
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "execution_ms": 16.402
+      },
+      "queries": [
+        {
+          "query": "price7",
+          "mode": "vector",
+          "wall_ms": 153.483,
+          "query_embedding": 12.021,
+          "retrieval": 44.807,
+          "fusion": 0.04,
+          "expansion": 0.001,
+          "evidence": 29.776,
+          "total": 124.286
+        },
+        {
+          "query": "format6",
+          "mode": "vector",
+          "wall_ms": 146.554,
+          "query_embedding": 10.607,
+          "retrieval": 51.009,
+          "fusion": 0.028,
+          "expansion": 0.0,
+          "evidence": 29.782,
+          "total": 127.208
+        },
+        {
+          "query": "Plan1",
+          "mode": "vector",
+          "wall_ms": 149.694,
+          "query_embedding": 6.229,
+          "retrieval": 43.195,
+          "fusion": 0.031,
+          "expansion": 0.0,
+          "evidence": 39.296,
+          "total": 123.374
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "vector",
+          "wall_ms": 102.949,
+          "query_embedding": 7.412,
+          "retrieval": 32.458,
+          "fusion": 0.031,
+          "expansion": 0.0,
+          "evidence": 28.229,
+          "total": 87.655
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "vector",
+          "wall_ms": 130.717,
+          "query_embedding": 7.652,
+          "retrieval": 35.807,
+          "fusion": 0.043,
+          "expansion": 0.001,
+          "evidence": 41.531,
+          "total": 110.337
+        },
+        {
+          "query": "rate2",
+          "mode": "vector",
+          "wall_ms": 156.429,
+          "query_embedding": 10.179,
+          "retrieval": 54.482,
+          "fusion": 0.033,
+          "expansion": 0.001,
+          "evidence": 38.241,
+          "total": 132.232
+        },
+        {
+          "query": "render3",
+          "mode": "vector",
+          "wall_ms": 197.133,
+          "query_embedding": 15.102,
+          "retrieval": 63.101,
+          "fusion": 0.033,
+          "expansion": 0.001,
+          "evidence": 36.265,
+          "total": 159.192
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "vector",
+          "wall_ms": 444.133,
+          "query_embedding": 13.993,
+          "retrieval": 151.964,
+          "fusion": 0.055,
+          "expansion": 0.001,
+          "evidence": 66.19,
+          "total": 276.239
+        },
+        {
+          "query": "price7",
+          "mode": "keyword",
+          "wall_ms": 212.691,
+          "query_embedding": 0.0,
+          "retrieval": 56.647,
+          "fusion": 0.01,
+          "expansion": 0.0,
+          "evidence": 17.809,
+          "total": 141.014
+        },
+        {
+          "query": "format6",
+          "mode": "keyword",
+          "wall_ms": 369.759,
+          "query_embedding": 0.0,
+          "retrieval": 303.364,
+          "fusion": 0.012,
+          "expansion": 0.0,
+          "evidence": 9.693,
+          "total": 346.366
+        },
+        {
+          "query": "Plan1",
+          "mode": "keyword",
+          "wall_ms": 88.054,
+          "query_embedding": 0.0,
+          "retrieval": 28.384,
+          "fusion": 0.009,
+          "expansion": 0.001,
+          "evidence": 6.404,
+          "total": 66.646
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "keyword",
+          "wall_ms": 129.567,
+          "query_embedding": 0.0,
+          "retrieval": 33.168,
+          "fusion": 0.086,
+          "expansion": 0.001,
+          "evidence": 37.05,
+          "total": 100.547
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "keyword",
+          "wall_ms": 156.271,
+          "query_embedding": 0.0,
+          "retrieval": 52.08,
+          "fusion": 0.378,
+          "expansion": 0.001,
+          "evidence": 31.934,
+          "total": 118.686
+        },
+        {
+          "query": "rate2",
+          "mode": "keyword",
+          "wall_ms": 105.166,
+          "query_embedding": 0.0,
+          "retrieval": 42.624,
+          "fusion": 0.018,
+          "expansion": 0.001,
+          "evidence": 13.776,
+          "total": 81.878
+        },
+        {
+          "query": "render3",
+          "mode": "keyword",
+          "wall_ms": 114.053,
+          "query_embedding": 0.0,
+          "retrieval": 47.46,
+          "fusion": 0.019,
+          "expansion": 0.001,
+          "evidence": 8.062,
+          "total": 90.222
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "keyword",
+          "wall_ms": 114.267,
+          "query_embedding": 0.0,
+          "retrieval": 39.917,
+          "fusion": 0.133,
+          "expansion": 0.001,
+          "evidence": 30.55,
+          "total": 93.381
+        },
+        {
+          "query": "price7",
+          "mode": "hybrid",
+          "wall_ms": 138.107,
+          "query_embedding": 10.367,
+          "retrieval": 50.868,
+          "fusion": 0.102,
+          "expansion": 0.001,
+          "evidence": 33.106,
+          "total": 118.812
+        },
+        {
+          "query": "format6",
+          "mode": "hybrid",
+          "wall_ms": 121.061,
+          "query_embedding": 7.149,
+          "retrieval": 35.085,
+          "fusion": 0.055,
+          "expansion": 0.0,
+          "evidence": 26.315,
+          "total": 92.626
+        },
+        {
+          "query": "Plan1",
+          "mode": "hybrid",
+          "wall_ms": 162.618,
+          "query_embedding": 7.941,
+          "retrieval": 68.724,
+          "fusion": 0.065,
+          "expansion": 0.001,
+          "evidence": 33.274,
+          "total": 139.703
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "hybrid",
+          "wall_ms": 571.951,
+          "query_embedding": 11.148,
+          "retrieval": 438.37,
+          "fusion": 0.127,
+          "expansion": 0.001,
+          "evidence": 51.004,
+          "total": 537.829
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "hybrid",
+          "wall_ms": 211.189,
+          "query_embedding": 15.643,
+          "retrieval": 77.99,
+          "fusion": 0.241,
+          "expansion": 0.001,
+          "evidence": 43.128,
+          "total": 179.739
+        },
+        {
+          "query": "rate2",
+          "mode": "hybrid",
+          "wall_ms": 161.754,
+          "query_embedding": 8.788,
+          "retrieval": 48.992,
+          "fusion": 0.068,
+          "expansion": 0.0,
+          "evidence": 25.761,
+          "total": 118.828
+        },
+        {
+          "query": "render3",
+          "mode": "hybrid",
+          "wall_ms": 141.815,
+          "query_embedding": 6.91,
+          "retrieval": 45.574,
+          "fusion": 0.055,
+          "expansion": 0.001,
+          "evidence": 39.074,
+          "total": 116.83
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "hybrid",
+          "wall_ms": 142.64,
+          "query_embedding": 9.464,
+          "retrieval": 43.076,
+          "fusion": 0.177,
+          "expansion": 0.001,
+          "evidence": 32.475,
+          "total": 113.457
+        },
+        {
+          "query": "price7",
+          "mode": "dependency_hybrid",
+          "wall_ms": 245.621,
+          "query_embedding": 8.443,
+          "retrieval": 84.228,
+          "fusion": 0.18,
+          "expansion": 50.247,
+          "evidence": 37.514,
+          "total": 218.389
+        },
+        {
+          "query": "format6",
+          "mode": "dependency_hybrid",
+          "wall_ms": 267.301,
+          "query_embedding": 21.498,
+          "retrieval": 91.109,
+          "fusion": 0.1,
+          "expansion": 33.818,
+          "evidence": 36.797,
+          "total": 236.222
+        },
+        {
+          "query": "Plan1",
+          "mode": "dependency_hybrid",
+          "wall_ms": 463.082,
+          "query_embedding": 18.312,
+          "retrieval": 109.921,
+          "fusion": 0.152,
+          "expansion": 54.328,
+          "evidence": 77.083,
+          "total": 317.401
+        },
+        {
+          "query": "calculate a quote",
+          "mode": "dependency_hybrid",
+          "wall_ms": 365.599,
+          "query_embedding": 26.384,
+          "retrieval": 111.106,
+          "fusion": 0.303,
+          "expansion": 39.431,
+          "evidence": 59.746,
+          "total": 298.891
+        },
+        {
+          "query": "present a value on screen",
+          "mode": "dependency_hybrid",
+          "wall_ms": 496.937,
+          "query_embedding": 16.047,
+          "retrieval": 308.886,
+          "fusion": 0.488,
+          "expansion": 44.317,
+          "evidence": 50.889,
+          "total": 469.313
+        },
+        {
+          "query": "rate2",
+          "mode": "dependency_hybrid",
+          "wall_ms": 194.627,
+          "query_embedding": 8.685,
+          "retrieval": 72.899,
+          "fusion": 0.136,
+          "expansion": 35.725,
+          "evidence": 23.256,
+          "total": 168.498
+        },
+        {
+          "query": "render3",
+          "mode": "dependency_hybrid",
+          "wall_ms": 163.548,
+          "query_embedding": 7.792,
+          "retrieval": 35.23,
+          "fusion": 0.146,
+          "expansion": 23.766,
+          "evidence": 32.92,
+          "total": 133.778
+        },
+        {
+          "query": "convert amount to string",
+          "mode": "dependency_hybrid",
+          "wall_ms": 395.184,
+          "query_embedding": 12.848,
+          "retrieval": 85.682,
+          "fusion": 0.28700000000000003,
+          "expansion": 42.652,
+          "evidence": 31.942,
+          "total": 212.712
+        }
+      ],
+      "memory_bytes": {
+        "worker": {
+          "current": 294981632,
+          "lifetime_peak": 302477312
+        },
+        "inference": {
+          "current": 108404736,
+          "lifetime_peak": 180006912
+        },
+        "db": {
+          "current": 288759808,
+          "lifetime_peak": 311861248
+        }
+      },
+      "inputs_per_s": 80.018
+    }
+  }
+]

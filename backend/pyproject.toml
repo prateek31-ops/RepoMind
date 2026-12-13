@@ -47,4 +47,8 @@ ignore = ["E501"]
 plugins = ["pydantic.mypy"]
 strict = true
 mypy_path = "src"
-files = ["src", "tests", "migrations"]
+files = ["src", "tests", "migrations","inference"]
+
+[[tool.mypy.overrides]]
+module = ["numpy","onnxruntime","tokenizers"]
+ignore_missing_imports = true

@@ -1,0 +1,200 @@
+{
+  "version": "v1",
+  "judgments": "Source-inspected reference anchors authored before evaluation. No independent human adjudication.",
+  "config": {
+    "candidates": 50,
+    "rrf": 60,
+    "top_k": 10,
+    "graph_seeds": 5,
+    "graph_weight": 0.5,
+    "graph_neighbors": 20,
+    "context_bytes": 24576,
+    "embedding": "enriched",
+    "filters": {}
+  },
+  "sources": {
+    "portal": [
+      "portal",
+      "main",
+      "edff97bdc670d6c37a7d342dee3f8311348d5954"
+    ],
+    "billing": [
+      "project",
+      "base",
+      "e09d289517913aaca9996ca8077f350b6bc7abb8"
+    ],
+    "pallets": [
+      "https://github.com/pallets/itsdangerous",
+      "main",
+      "672971d66a2ef9f85151e53283113f33d642dabd"
+    ]
+  },
+  "queries": [
+    {
+      "id": "portal-1",
+      "source": "portal",
+      "split": "dev",
+      "category": "identifier",
+      "query": "principal",
+      "labels": [
+        [
+          "accounts/sessions.py",
+          7,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "portal-2",
+      "source": "portal",
+      "split": "dev",
+      "category": "behavior",
+      "query": "expire old activity records",
+      "labels": [
+        [
+          "data/export.py",
+          9,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "portal-3",
+      "source": "portal",
+      "split": "dev",
+      "category": "authentication",
+      "query": "where does signing out happen",
+      "labels": [
+        [
+          "accounts/login.py",
+          15,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "portal-4",
+      "source": "portal",
+      "split": "dev",
+      "category": "class",
+      "query": "Catalog",
+      "labels": [
+        [
+          "data/catalog.py",
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "portal-5",
+      "source": "portal",
+      "split": "dev",
+      "category": "configuration",
+      "query": "how many attempts cause suspension",
+      "labels": [
+        [
+          "accounts/policy.py",
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "portal-6",
+      "source": "portal",
+      "split": "dev",
+      "category": "synonym",
+      "query": "generate a short monogram from a full name",
+      "labels": [
+        [
+          "ui/format.ts",
+          5,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "portal-7",
+      "source": "portal",
+      "split": "dev",
+      "category": "cross_file",
+      "query": "member card and its link builder",
+      "labels": [
+        [
+          "ui/Member.tsx",
+          3,
+          2
+        ],
+        [
+          "client.ts",
+          7,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "portal-8",
+      "source": "portal",
+      "split": "dev",
+      "category": "unanswerable",
+      "query": "graph database replication settings",
+      "labels": []
+    },
+    {
+      "id": "billing-9",
+      "source": "billing",
+      "split": "dev",
+      "category": "identifier",
+      "query": "tax",
+      "labels": [
+        [
+          "billing/rates.py",
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "billing-10",
+      "source": "billing",
+      "split": "dev",
+      "category": "behavior",
+      "query": "print a price for debugging",
+      "labels": [
+        [
+          "billing/audit.py",
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "billing-11",
+      "source": "billing",
+      "split": "dev",
+      "category": "cross_file",
+      "query": "connect the screen to the displayed amount",
+      "labels": [
+        [
+          "ui/invoice.tsx",
+          3,
+          2
+        ],
+        [
+          "ui/format.js",
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "billing-12",
+      "source": "billing",
+      "split": "dev",
+      "category": "unanswerable",
+      "query": "purge expired cookies",
+      "labels": []
+    }
+  ]
+}

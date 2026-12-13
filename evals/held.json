@@ -1,0 +1,1283 @@
+{
+  "version": "v1",
+  "judgments": "Source-inspected reference anchors authored before evaluation. No independent human adjudication.",
+  "config": {
+    "candidates": 50,
+    "rrf": 60,
+    "top_k": 10,
+    "graph_seeds": 5,
+    "graph_weight": 0.5,
+    "graph_neighbors": 20,
+    "context_bytes": 24576,
+    "embedding": "enriched",
+    "filters": {}
+  },
+  "sources": {
+    "portal": [
+      "portal",
+      "main",
+      "edff97bdc670d6c37a7d342dee3f8311348d5954"
+    ],
+    "billing": [
+      "project",
+      "base",
+      "e09d289517913aaca9996ca8077f350b6bc7abb8"
+    ],
+    "pallets": [
+      "https://github.com/pallets/itsdangerous",
+      "main",
+      "672971d66a2ef9f85151e53283113f33d642dabd"
+    ]
+  },
+  "queries": [
+    {
+      "id": "portal-13",
+      "source": "portal",
+      "split": "held",
+      "category": "identifier",
+      "query": "normalize_email",
+      "labels": [
+        [
+          "accounts/profile.py",
+          8,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "portal-14",
+      "source": "portal",
+      "split": "held",
+      "category": "identifier",
+      "query": "fetchProfile",
+      "labels": [
+        [
+          "client.ts",
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "portal-15",
+      "source": "portal",
+      "split": "held",
+      "category": "identifier",
+      "query": "recovery_deadline",
+      "labels": [
+        [
+          "accounts/reset.py",
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "portal-16",
+      "source": "portal",
+      "split": "held",
+      "category": "identifier",
+      "query": "MAX_WAIT",
+      "labels": [
+        [
+          "queue/retry.py",
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "portal-17",
+      "source": "portal",
+      "split": "held",
+      "category": "class",
+      "query": "MemberCard component",
+      "labels": [
+        [
+          "ui/Member.tsx",
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "portal-18",
+      "source": "portal",
+      "split": "held",
+      "category": "class",
+      "query": "Person interface",
+      "labels": [
+        [
+          "ui/Member.tsx",
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "portal-19",
+      "source": "portal",
+      "split": "held",
+      "category": "class",
+      "query": "Locked exception",
+      "labels": [
+        [
+          "accounts/errors.py",
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "portal-20",
+      "source": "portal",
+      "split": "held",
+      "category": "class",
+      "query": "Stale",
+      "labels": [
+        [
+          "accounts/errors.py",
+          7,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "portal-21",
+      "source": "portal",
+      "split": "held",
+      "category": "authentication",
+      "query": "what rejects a returning visitor after their ticket has timed out",
+      "labels": [
+        [
+          "accounts/sessions.py",
+          7,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "portal-22",
+      "source": "portal",
+      "split": "held",
+      "category": "authentication",
+      "query": "verify a member's identity before creating a login",
+      "labels": [
+        [
+          "accounts/login.py",
+          5,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "portal-23",
+      "source": "portal",
+      "split": "held",
+      "category": "authentication",
+      "query": "where do failed proofs increment a counter",
+      "labels": [
+        [
+          "accounts/login.py",
+          10,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "portal-24",
+      "source": "portal",
+      "split": "held",
+      "category": "authentication",
+      "query": "extend a valid login",
+      "labels": [
+        [
+          "accounts/sessions.py",
+          12,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "portal-25",
+      "source": "portal",
+      "split": "held",
+      "category": "authentication",
+      "query": "who is allowed to change records",
+      "labels": [
+        [
+          "accounts/policy.py",
+          5,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "portal-26",
+      "source": "portal",
+      "split": "held",
+      "category": "authentication",
+      "query": "prevent second use of a recovery URL",
+      "labels": [
+        [
+          "accounts/reset.py",
+          8,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "portal-27",
+      "source": "portal",
+      "split": "held",
+      "category": "configuration",
+      "query": "default size of a results page",
+      "labels": [
+        [
+          "settings.ts",
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "portal-28",
+      "source": "portal",
+      "split": "held",
+      "category": "configuration",
+      "query": "lifetime of a signed in account",
+      "labels": [
+        [
+          "accounts/policy.py",
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "portal-29",
+      "source": "portal",
+      "split": "held",
+      "category": "configuration",
+      "query": "base address used by the member API",
+      "labels": [
+        [
+          "settings.ts",
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "portal-30",
+      "source": "portal",
+      "split": "held",
+      "category": "configuration",
+      "query": "where is British regional formatting selected",
+      "labels": [
+        [
+          "settings.ts",
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "portal-31",
+      "source": "portal",
+      "split": "held",
+      "category": "configuration",
+      "query": "time allowed to recover an account",
+      "labels": [
+        [
+          "accounts/policy.py",
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "portal-32",
+      "source": "portal",
+      "split": "held",
+      "category": "behavior",
+      "query": "turn a cart into an amount before discounts",
+      "labels": [
+        [
+          "billing/charges.py",
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "portal-33",
+      "source": "portal",
+      "split": "held",
+      "category": "behavior",
+      "query": "save a list of products and quantities as a spreadsheet file",
+      "labels": [
+        [
+          "data/export.py",
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "portal-34",
+      "source": "portal",
+      "split": "held",
+      "category": "behavior",
+      "query": "compute delay before another delivery attempt",
+      "labels": [
+        [
+          "queue/retry.py",
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "portal-35",
+      "source": "portal",
+      "split": "held",
+      "category": "behavior",
+      "query": "split a list into screenfuls",
+      "labels": [
+        [
+          "ui/pager.js",
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "portal-36",
+      "source": "portal",
+      "split": "held",
+      "category": "behavior",
+      "query": "lowercase and remove whitespace from contact addresses",
+      "labels": [
+        [
+          "accounts/profile.py",
+          8,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "portal-37",
+      "source": "portal",
+      "split": "held",
+      "category": "description",
+      "query": "choose the part before the at sign when an alias is missing",
+      "labels": [
+        [
+          "accounts/profile.py",
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "portal-38",
+      "source": "portal",
+      "split": "held",
+      "category": "description",
+      "query": "which routine returns the maximum number of pages",
+      "labels": [
+        [
+          "ui/pager.js",
+          5,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "portal-39",
+      "source": "portal",
+      "split": "held",
+      "category": "description",
+      "query": "present pennies as pounds sterling",
+      "labels": [
+        [
+          "ui/format.ts",
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "portal-40",
+      "source": "portal",
+      "split": "held",
+      "category": "description",
+      "query": "find the test proving a viewer cannot change data",
+      "labels": [
+        [
+          "tests/test_policy.py",
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "portal-41",
+      "source": "portal",
+      "split": "held",
+      "category": "error",
+      "query": "reject an attempt to return more money than paid",
+      "labels": [
+        [
+          "billing/charges.py",
+          7,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "portal-42",
+      "source": "portal",
+      "split": "held",
+      "category": "error",
+      "query": "how is an unsuccessful request for account data handled",
+      "labels": [
+        [
+          "client.ts",
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "portal-43",
+      "source": "portal",
+      "split": "held",
+      "category": "error",
+      "query": "where is insufficient stock reported",
+      "labels": [
+        [
+          "data/catalog.py",
+          7,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "portal-44",
+      "source": "portal",
+      "split": "held",
+      "category": "error",
+      "query": "which HTTP responses can be tried again",
+      "labels": [
+        [
+          "queue/retry.py",
+          7,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "portal-45",
+      "source": "portal",
+      "split": "held",
+      "category": "error",
+      "query": "what kind of failure means the proof was refused",
+      "labels": [
+        [
+          "accounts/errors.py",
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "portal-46",
+      "source": "portal",
+      "split": "held",
+      "category": "synonym",
+      "query": "erase personal details of a former customer",
+      "labels": [
+        [
+          "accounts/profile.py",
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "portal-47",
+      "source": "portal",
+      "split": "held",
+      "category": "synonym",
+      "query": "allocate merchandise from a warehouse",
+      "labels": [
+        [
+          "data/catalog.py",
+          5,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "portal-48",
+      "source": "portal",
+      "split": "held",
+      "category": "synonym",
+      "query": "loyalty discount for subscribers",
+      "labels": [
+        [
+          "billing/charges.py",
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "portal-49",
+      "source": "portal",
+      "split": "held",
+      "category": "synonym",
+      "query": "construct a safe hyperlink to a user",
+      "labels": [
+        [
+          "client.ts",
+          7,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "portal-50",
+      "source": "portal",
+      "split": "held",
+      "category": "ambiguous",
+      "query": "member name",
+      "labels": [
+        [
+          "accounts/profile.py",
+          1,
+          2
+        ],
+        [
+          "ui/Member.tsx",
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "portal-51",
+      "source": "portal",
+      "split": "held",
+      "category": "ambiguous",
+      "query": "expiration",
+      "labels": [
+        [
+          "accounts/sessions.py",
+          7,
+          2
+        ],
+        [
+          "accounts/reset.py",
+          8,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "portal-52",
+      "source": "portal",
+      "split": "held",
+      "category": "ambiguous",
+      "query": "retry",
+      "labels": [
+        [
+          "queue/retry.py",
+          3,
+          2
+        ],
+        [
+          "queue/send.py",
+          3,
+          1
+        ],
+        [
+          "queue/retry.py",
+          7,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "portal-53",
+      "source": "portal",
+      "split": "held",
+      "category": "cross_file",
+      "query": "checkout and the arithmetic behind its member deduction",
+      "labels": [
+        [
+          "billing/checkout.py",
+          4,
+          2
+        ],
+        [
+          "billing/charges.py",
+          4,
+          1
+        ],
+        [
+          "billing/charges.py",
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "portal-54",
+      "source": "portal",
+      "split": "held",
+      "category": "cross_file",
+      "query": "message sending and the policy used to reschedule it",
+      "labels": [
+        [
+          "queue/send.py",
+          3,
+          2
+        ],
+        [
+          "queue/retry.py",
+          3,
+          1
+        ],
+        [
+          "queue/retry.py",
+          7,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "portal-55",
+      "source": "portal",
+      "split": "held",
+      "category": "cross_file",
+      "query": "login lockout check and threshold",
+      "labels": [
+        [
+          "accounts/login.py",
+          7,
+          2
+        ],
+        [
+          "accounts/policy.py",
+          8,
+          1
+        ],
+        [
+          "accounts/policy.py",
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "portal-56",
+      "source": "portal",
+      "split": "held",
+      "category": "cross_file",
+      "query": "where is a session created and its lifetime defined",
+      "labels": [
+        [
+          "accounts/sessions.py",
+          4,
+          2
+        ],
+        [
+          "accounts/policy.py",
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "portal-57",
+      "source": "portal",
+      "split": "held",
+      "category": "cross_file",
+      "query": "currency conversion and region configuration",
+      "labels": [
+        [
+          "ui/format.ts",
+          2,
+          2
+        ],
+        [
+          "settings.ts",
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "portal-58",
+      "source": "portal",
+      "split": "held",
+      "category": "cross_file",
+      "query": "load a user from the configured endpoint",
+      "labels": [
+        [
+          "client.ts",
+          2,
+          2
+        ],
+        [
+          "settings.ts",
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "portal-59",
+      "source": "portal",
+      "split": "held",
+      "category": "cross_file",
+      "query": "how does paging use the global batch size",
+      "labels": [
+        [
+          "ui/pager.js",
+          2,
+          2
+        ],
+        [
+          "settings.ts",
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "portal-60",
+      "source": "portal",
+      "split": "held",
+      "category": "cross_file",
+      "query": "connect purchase to active account verification",
+      "labels": [
+        [
+          "billing/checkout.py",
+          4,
+          2
+        ],
+        [
+          "accounts/sessions.py",
+          7,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "portal-61",
+      "source": "portal",
+      "split": "held",
+      "category": "unanswerable",
+      "query": "rotate a PDF document clockwise",
+      "labels": []
+    },
+    {
+      "id": "portal-62",
+      "source": "portal",
+      "split": "held",
+      "category": "unanswerable",
+      "query": "configure Kubernetes autoscaling",
+      "labels": []
+    },
+    {
+      "id": "portal-63",
+      "source": "portal",
+      "split": "held",
+      "category": "unanswerable",
+      "query": "websocket chat notifications",
+      "labels": []
+    },
+    {
+      "id": "portal-64",
+      "source": "portal",
+      "split": "held",
+      "category": "unanswerable",
+      "query": "zzyyxquokka",
+      "labels": []
+    },
+    {
+      "id": "billing-65",
+      "source": "billing",
+      "split": "held",
+      "category": "identifier",
+      "query": "Invoice",
+      "labels": [
+        [
+          "ui/invoice.tsx",
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "billing-66",
+      "source": "billing",
+      "split": "held",
+      "category": "class",
+      "query": "Order interface",
+      "labels": [
+        [
+          "ui/model.ts",
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "billing-67",
+      "source": "billing",
+      "split": "held",
+      "category": "configuration",
+      "query": "map the UI path alias to a directory",
+      "labels": [
+        [
+          "tsconfig.json",
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "billing-68",
+      "source": "billing",
+      "split": "held",
+      "category": "behavior",
+      "query": "what adds the levy to the original price",
+      "labels": [
+        [
+          "billing/orders.py",
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "billing-69",
+      "source": "billing",
+      "split": "held",
+      "category": "behavior",
+      "query": "run an example calculation from the console",
+      "labels": [
+        [
+          "cli.py",
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "billing-70",
+      "source": "billing",
+      "split": "held",
+      "category": "description",
+      "query": "which component wraps the bill in a paragraph",
+      "labels": [
+        [
+          "ui/invoice.tsx",
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "billing-71",
+      "source": "billing",
+      "split": "held",
+      "category": "synonym",
+      "query": "convert a number to text",
+      "labels": [
+        [
+          "ui/format.js",
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "billing-72",
+      "source": "billing",
+      "split": "held",
+      "category": "synonym",
+      "query": "sales surcharge fraction",
+      "labels": [
+        [
+          "billing/rates.py",
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "billing-73",
+      "source": "billing",
+      "split": "held",
+      "category": "error",
+      "query": "locate the unfinished Python declaration",
+      "labels": [
+        [
+          "broken.py",
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "billing-74",
+      "source": "billing",
+      "split": "held",
+      "category": "cross_file",
+      "query": "invoice and its display formatter",
+      "labels": [
+        [
+          "ui/invoice.tsx",
+          3,
+          2
+        ],
+        [
+          "ui/format.js",
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "billing-75",
+      "source": "billing",
+      "split": "held",
+      "category": "cross_file",
+      "query": "total cost and the function providing the tax rate",
+      "labels": [
+        [
+          "billing/orders.py",
+          4,
+          2
+        ],
+        [
+          "billing/rates.py",
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "billing-76",
+      "source": "billing",
+      "split": "held",
+      "category": "cross_file",
+      "query": "where does the total routine record a price and which module receives it",
+      "labels": [
+        [
+          "billing/orders.py",
+          4,
+          2
+        ],
+        [
+          "billing/audit.py",
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "billing-77",
+      "source": "billing",
+      "split": "held",
+      "category": "cross_file",
+      "query": "application entry and invoice component",
+      "labels": [
+        [
+          "app.jsx",
+          2,
+          2
+        ],
+        [
+          "ui/invoice.tsx",
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "billing-78",
+      "source": "billing",
+      "split": "held",
+      "category": "ambiguous",
+      "query": "order price",
+      "labels": [
+        [
+          "ui/model.ts",
+          1,
+          2
+        ],
+        [
+          "billing/orders.py",
+          4,
+          1
+        ],
+        [
+          "ui/invoice.tsx",
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "billing-79",
+      "source": "billing",
+      "split": "held",
+      "category": "unanswerable",
+      "query": "convert a cryptocurrency wallet balance",
+      "labels": []
+    },
+    {
+      "id": "billing-80",
+      "source": "billing",
+      "split": "held",
+      "category": "unanswerable",
+      "query": "database schema migration tool",
+      "labels": []
+    },
+    {
+      "id": "pallets-81",
+      "source": "pallets",
+      "split": "held",
+      "category": "identifier",
+      "query": "base64_decode",
+      "labels": [
+        [
+          "src/itsdangerous/encoding.py",
+          28,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pallets-82",
+      "source": "pallets",
+      "split": "held",
+      "category": "identifier",
+      "query": "int_to_bytes",
+      "labels": [
+        [
+          "src/itsdangerous/encoding.py",
+          49,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pallets-83",
+      "source": "pallets",
+      "split": "held",
+      "category": "identifier",
+      "query": "want_bytes",
+      "labels": [
+        [
+          "src/itsdangerous/encoding.py",
+          11,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pallets-84",
+      "source": "pallets",
+      "split": "held",
+      "category": "class",
+      "query": "SignatureExpired",
+      "labels": [
+        [
+          "src/itsdangerous/exc.py",
+          60,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pallets-85",
+      "source": "pallets",
+      "split": "held",
+      "category": "class",
+      "query": "URLSafeTimedSerializer",
+      "labels": [
+        [
+          "src/itsdangerous/url_safe.py",
+          79,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pallets-86",
+      "source": "pallets",
+      "split": "held",
+      "category": "class",
+      "query": "BadPayload",
+      "labels": [
+        [
+          "src/itsdangerous/exc.py",
+          92,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pallets-87",
+      "source": "pallets",
+      "split": "held",
+      "category": "behavior",
+      "query": "convert an encoded timestamp to a date object",
+      "labels": [
+        [
+          "src/itsdangerous/timed.py",
+          35,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pallets-88",
+      "source": "pallets",
+      "split": "held",
+      "category": "behavior",
+      "query": "try older signing configurations for compatibility",
+      "labels": [
+        [
+          "src/itsdangerous/serializer.py",
+          287,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pallets-89",
+      "source": "pallets",
+      "split": "held",
+      "category": "error",
+      "query": "reject a message which outlived its allowed age",
+      "labels": [
+        [
+          "src/itsdangerous/timed.py",
+          72,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pallets-90",
+      "source": "pallets",
+      "split": "held",
+      "category": "authentication",
+      "query": "derive the key used by a signer",
+      "labels": [
+        [
+          "src/itsdangerous/signer.py",
+          182,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pallets-91",
+      "source": "pallets",
+      "split": "held",
+      "category": "authentication",
+      "query": "validate the signature attached to a value",
+      "labels": [
+        [
+          "src/itsdangerous/signer.py",
+          227,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pallets-92",
+      "source": "pallets",
+      "split": "held",
+      "category": "description",
+      "query": "prepare compressed data for inclusion in a URL",
+      "labels": [
+        [
+          "src/itsdangerous/url_safe.py",
+          55,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pallets-93",
+      "source": "pallets",
+      "split": "held",
+      "category": "synonym",
+      "query": "serialize objects without surplus spaces",
+      "labels": [
+        [
+          "src/itsdangerous/_json.py",
+          15,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pallets-94",
+      "source": "pallets",
+      "split": "held",
+      "category": "cross_file",
+      "query": "timestamp verification and its expiration exception",
+      "labels": [
+        [
+          "src/itsdangerous/timed.py",
+          72,
+          2
+        ],
+        [
+          "src/itsdangerous/exc.py",
+          60,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pallets-95",
+      "source": "pallets",
+      "split": "held",
+      "category": "cross_file",
+      "query": "where are URL payloads encoded and converted to base64",
+      "labels": [
+        [
+          "src/itsdangerous/url_safe.py",
+          55,
+          2
+        ],
+        [
+          "src/itsdangerous/encoding.py",
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pallets-96",
+      "source": "pallets",
+      "split": "held",
+      "category": "unanswerable",
+      "query": "connect to the Redis cluster",
+      "labels": []
+    }
+  ]
+}

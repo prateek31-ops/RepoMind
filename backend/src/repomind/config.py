@@ -26,6 +26,16 @@ class DatabaseSettings(BaseSettings):
 
 
 class Settings(DatabaseSettings):
+    embed_batch: int = Field(8, ge=1, le=32)
+    embed_tokens: int = Field(256, ge=32, le=256)
+    embed_timeout: int = Field(12, ge=1, le=25)
+    search_chunks: int = Field(5000, ge=1, le=10000)
+    search_query: int = Field(2000, ge=1, le=2000)
+    search_context: int = Field(24576, ge=1024, le=65536)
+    search_candidates: int = Field(50, ge=1, le=150)
+    search_neighbors: int = Field(20, ge=0, le=80)
+    search_rrf: int = Field(60, ge=1, le=200)
+    search_seconds: int = Field(165, ge=5, le=600)
     parse_bytes: int = Field(default=262144, ge=1024, le=524288)
     parse_ms: int = Field(default=1500, ge=50, le=5000)
     syntax_nodes: int = Field(default=40000, ge=50, le=100000)
