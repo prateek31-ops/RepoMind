@@ -16,7 +16,7 @@ export interface Repository {
   default_ref: string | null;
   created_at: string;
   role: Role;
-  indexing_status: "not_indexed";
+  indexing_status: string;
 }
 
 export const client = new QueryClient({
@@ -63,10 +63,12 @@ export async function api<T>(
   method = "GET",
   body?: unknown,
   session?: Account,
+  commandKey?: string,
 ): Promise<T> {
   const headers: Record<string, string> = { "X-RepoMind": "1" };
   if (body !== undefined) headers["Content-Type"] = "application/json";
   if (session) headers["X-CSRF-Token"] = session.csrf_token;
+  if (commandKey) headers["Idempotency-Key"] = commandKey;
   let response: Response;
   try {
     response = await fetch("/api/v1" + path, {

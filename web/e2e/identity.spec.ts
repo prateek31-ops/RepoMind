@@ -26,6 +26,53 @@ async function fits(page: Page) {
   ).toBe(true);
 }
 
+test("ingest branches, read pinned source and recover from missing refs", async ({
+  page,
+}, info) => {
+  test.setTimeout(90000);
+  await enroll(page);
+  await page.getByRole("link", { name: "Add repository" }).click();
+  page.setDefaultTimeout(8000);
+  await page.getByRole("combobox", { name: "Source" }).selectOption("local");
+  await page.getByLabel("Approved source ID").fill("sample");
+  await page.getByRole("button", { name: "Register repository" }).click();
+  const branch = page.getByLabel("Branch to ingest");
+  const start = page.getByRole("button", { name: "Start ingestion" });
+  await branch.fill("base");
+  await start.click();
+  const snapshot = page.getByLabel("Select snapshot");
+  await expect(snapshot).toContainText("base", { timeout: 30000 });
+  const first = await snapshot.inputValue();
+  await page.getByRole("button", { name: "src", exact: true }).click();
+  await page.getByRole("button", { name: "hello.py" }).click();
+  await expect(page.getByLabel("Source code")).toContainText("first");
+  await branch.fill("main");
+  await start.click();
+  await expect(snapshot).toContainText("main", { timeout: 30000 });
+  await expect(page.getByText("1 renamed", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "src", exact: true }).click();
+  await page.getByRole("button", { name: "hello.py" }).click();
+  await expect(page.getByLabel("Source code")).toContainText("second");
+  await fits(page);
+  await page.screenshot({
+    path: info.outputPath("explorer.png"),
+    fullPage: true,
+  });
+  await snapshot.selectOption(first);
+  await page.getByRole("button", { name: "src", exact: true }).click();
+  await page.getByRole("button", { name: "hello.py" }).click();
+  await expect(page.getByLabel("Source code")).toContainText("first");
+  await branch.fill("absent");
+  await start.click();
+  await expect(page.getByText("The branch could not be found.")).toBeVisible({
+    timeout: 30000,
+  });
+  await expect(page.getByRole("button", { name: "Retry job" })).toBeEnabled();
+  await page.getByText("Attempt history").click();
+  await expect(page.getByText(/#1 ·/)).toBeVisible();
+  await fits(page);
+});
+
 test("protected routes, registration, logout and session loss", async ({
   page,
 }, info) => {

@@ -14,6 +14,7 @@ import {
 import { api, ApiError, client, type Account, type Repository } from "./client";
 import { AccountId } from "./Identity";
 import { AccessPanel } from "./AccessPanel";
+import { Ingestion } from "./Ingestion";
 
 type Props = { user: Account };
 type Page = { items: Repository[]; next_cursor: string | null };
@@ -199,7 +200,8 @@ export function NewRepository({ user }: Props) {
       <Back />
       <h1>Add repository</h1>
       <p className="muted">
-        Only metadata is saved. Source files will not be downloaded or indexed.
+        Register a source, then choose a branch and start ingestion from its
+        repository page.
       </p>
       <form className="panel fields form-body" onSubmit={add}>
         <label>
@@ -312,6 +314,7 @@ function RepositoryPage({
         {repo.source_kind === "github" ? "GitHub" : "Local"} ·{" "}
         {repo.source_locator}
       </p>
+      <Ingestion user={user} repo={repo} path={path} />
       <div className="repo-grid">
         <div className="column">
           <section className="panel">
@@ -321,7 +324,9 @@ function RepositoryPage({
                 <GitBranch size={16} />
                 {repo.indexing_status === "not_indexed"
                   ? "Not indexed"
-                  : "Unknown"}
+                  : repo.indexing_status === "ready"
+                    ? "Snapshot ready"
+                    : repo.indexing_status.replaceAll("_", " ")}
               </p>
               {repo.role === "viewer" ? (
                 <p className="muted">
@@ -392,7 +397,7 @@ function RepositoryPage({
             <p className="form-body muted">
               {repo.role === "viewer"
                 ? "You can view this repository."
-                : "You can update the repository name and default branch."}{" "}
+                : "You can update metadata and manage ingestion jobs."}{" "}
               Only owners can manage membership and archive the repository.
             </p>
           </section>
