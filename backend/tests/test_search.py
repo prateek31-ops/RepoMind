@@ -10,12 +10,12 @@ from fastapi.testclient import TestClient
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 from test_analysis import create, publish, snapshot
-from test_identity import browser, engine, enroll
+from test_identity import REPOS, browser, engine, enroll
 from test_ingestion import headers, wait
 
 from repomind import indexing, search
 from repomind.config import Settings
-from repomind.embeddings import Batch, assemble, check_inputs, checked, key
+from repomind.embeddings import Batch, Local, assemble, check_inputs, checked, key
 from repomind.ingestion import LostLease, claim, execute, now, transaction
 from repomind.models import Job
 from repomind.ranking import bm25, fusion, order, terms, tokens
@@ -48,6 +48,27 @@ def test_reject(inputs: list[str]) -> None:
 def test_bad_vector(value: list[float]) -> None:
     with pytest.raises(Failure):
         checked(Batch([dict(value=value, tokens=1, windows=1)], 1), 1)
+
+
+@pytest.mark.parametrize(
+    "data",
+    [
+        {},
+        {"rows": None, "calls": 1},
+        {"rows": [None], "calls": 1},
+        {"rows": [{}], "calls": "1"},
+        {"rows": [dict(value=[1] + [0] * 383, windows=True, tokens=1)], "calls": 1},
+        {"rows": [dict(value=[1] + [0] * 383, windows=1, tokens=255)], "calls": 1},
+        {"rows": [dict(value=[10**500] + [0] * 383, windows=1, tokens=1)], "calls": 1},
+    ],
+)
+def test_malformed_model_payload(
+    monkeypatch: pytest.MonkeyPatch, data: dict[str, Any]
+) -> None:
+    provider = Local(1)
+    monkeypatch.setattr(provider, "request", lambda body: data)
+    with pytest.raises(Failure, match="model_response"):
+        provider.encode(["total"], 256)
 
 
 def test_scoring() -> None:
@@ -192,6 +213,17 @@ def test_filters_cosine_graph_and_access(double: Double) -> None:
             query="total",
             mode="vector",
         )
+        before = len(double.inputs)
+        for invalid in (
+            {"query": " ".join(str(i) for i in range(129))},
+            {"query": "token=" + "x" * 20},
+            {"path": "password=" + "x" * 16},
+            {"kinds": ["secret=canary"]},
+            {"fallback": "yes"},
+        ):
+            denied = c.post(endpoint, json=q | invalid)
+            assert denied.status_code == 422 and "canary" not in denied.text
+        assert len(double.inputs) == before
         result = c.post(endpoint, json=q).json()["items"]
         assert result[0]["cosine"] == 1 and result[1]["cosine"] == 0
         assert result[0]["symbol"] == "total" and result[0]["start_line"] == 4
@@ -250,6 +282,28 @@ def test_filters_cosine_graph_and_access(double: Double) -> None:
             bind(db, "repo", repo.split("/")[-1])
             for table in (SearchIndex, Embedding, Document, Posting):
                 assert db.scalar(select(table)) is None
+
+
+@pytest.mark.integration
+def test_test_filter_applies_to_all_branches(double: Double) -> None:
+    with browser(local_sources=["portal"]) as c:
+        enroll(c)
+        created = c.post(REPOS, json=dict(source_kind="local", source_locator="portal"))
+        assert created.status_code == 201
+        repo = REPOS + "/" + created.json()["id"]
+        url = snapshot(c, repo, "main")
+        publish(c, url)
+        run = build(c, url, 3)
+        for mode in ("keyword", "vector", "hybrid", "dependency_hybrid"):
+            q = dict(
+                snapshot_id=run["snapshot_id"],
+                query="test_viewer_is_read_only",
+                mode=mode,
+                path="tests/",
+            )
+            assert c.post(repo + "/search", json=q).json()["items"]
+            filtered = c.post(repo + "/search", json=dict(q, include_tests=False))
+            assert not filtered.json()["items"]
 
 
 @pytest.mark.integration

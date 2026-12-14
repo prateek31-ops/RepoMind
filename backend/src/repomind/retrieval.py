@@ -6,7 +6,7 @@ from time import monotonic
 from typing import Any, Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator
 from sqlalchemy import cast, or_, select, true
 from sqlalchemy.orm import Session
 
@@ -28,7 +28,7 @@ class Query(BaseModel):
     index_id: UUID | None = None
     query: str = Field(min_length=1, max_length=2000)
     mode: Mode = "hybrid"
-    fallback: bool = False
+    fallback: StrictBool = False
     top_k: int = Field(10, ge=1, le=50)
     candidates: int | None = Field(None, ge=1, le=150)
     rrf: int | None = Field(None, ge=1, le=200)
@@ -38,6 +38,13 @@ class Query(BaseModel):
     ] = Field(default_factory=list, max_length=6)
     kinds: list[str] = Field(default_factory=list, max_length=16)
     include_tests: bool = True
+
+    @field_validator("query")
+    @classmethod
+    def term_budget(cls, value: str) -> str:
+        if len(set(tokens(value))) > 128:
+            raise ValueError("query_limit")
+        return value
 
 
 def filters(run: SearchIndex, q: Query) -> list[Any]:
@@ -61,8 +68,6 @@ def lexical(
     db: Session, run: SearchIndex, query: str, docs: dict[int, D]
 ) -> dict[int, float]:
     words = sorted(set(tokens(query)))
-    if len(words) > 128:
-        raise Failure("query_limit")
     scores: dict[int, float] = defaultdict(float)
     postings = db.scalars(
         select(Posting.counts)

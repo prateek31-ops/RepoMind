@@ -138,7 +138,7 @@ def run(name: str, dev: Row, held: Row, folder: Path, max_queries: int) -> None:
     print(name, len(rows), "searches", flush=True)
 
 
-def report(folder: Path, held: Row) -> None:
+def reference(folder: Path, held: Row) -> Row:
     bench = json.loads((ROOT / "evals" / "phase5-benchmark.json").read_bytes())
     edits = ROOT / "evals" / "phase5-edits.json"
     if edits.is_file():
@@ -149,9 +149,24 @@ def report(folder: Path, held: Row) -> None:
     }
     rows = [row for values in data.values() for row in values["rows"]]
     labels = {q["id"]: q for q in held["queries"]}
-    assert len(rows) == len(labels) * 4
+    expected = {(key, mode) for key in labels for mode in MODES}
+    actual = {(r["id"], r["mode"]) for r in rows}
+    if actual != expected or len(rows) != len(expected):
+        raise ValueError("Incomplete or duplicate evaluation comparisons")
+    for name, dataset in data.items():
+        if dataset["index"]["commit"] != held["sources"][name][2] or any(
+            r["source"] != name or labels[r["id"]]["source"] != name
+            for r in dataset["rows"]
+        ):
+            raise ValueError("Evaluation source mismatch")
     for row in rows:
-        assert score(labels[row["id"]]["labels"], row["hits"]) == row["metrics"]
+        question = labels[row["id"]]
+        if (
+            question["category"] != row["category"]
+            or score(question["labels"], row["hits"]) != row["metrics"]
+            or not all(hit["valid"] for hit in row["hits"])
+        ):
+            raise ValueError("Invalid saved evaluation evidence")
     detail = [
         dict(
             q,
@@ -170,7 +185,7 @@ def report(folder: Path, held: Row) -> None:
         )
         for q in held["queries"]
     ]
-    output = dict(
+    return dict(
         version=held["version"],
         digest=hashlib.sha256(json.dumps(held, sort_keys=True).encode()).hexdigest(),
         config=held["config"],
@@ -199,10 +214,39 @@ def report(folder: Path, held: Row) -> None:
             for t in bench
         ],
     )
+
+
+def report(folder: Path, held: Row) -> None:
+    output = reference(folder, held)
     (ROOT / "backend/src/repomind/evaluation.json").write_text(
         json.dumps(output, separators=(",", ":")) + "\n", encoding="utf8", newline="\n"
     )
     print(output["summary"])
+
+
+def verify_replay(original: Path, replay: Path) -> None:
+    """Compare exact evidence order independently of timing and float rounding."""
+    before, after = (json.loads(path.read_bytes()) for path in (original, replay))
+    for field in ("commit", "profile", "fingerprint"):
+        if before["index"][field] != after["index"][field]:
+            raise ValueError(f"Changed index {field}")
+
+    for old, new in zip(before["rows"], after["rows"], strict=True):
+        if any(
+            old[k] != new[k] for k in ("id", "mode", "metrics", "source", "category")
+        ):
+            raise ValueError("Changed evaluation case or metrics")
+        for expected, actual in zip(old["hits"], new["hits"], strict=True):
+            # The original v1 capture identified graph seeds by position alone.
+            # Preserve every captured edge field when reading the extended schema.
+            if expected["graph"] and actual["graph"]:
+                for key in ("seed_path", "seed_line"):
+                    if key not in expected["graph"]:
+                        actual["graph"].pop(key, None)
+            expected.pop("score")
+            actual.pop("score")
+            if expected != actual:
+                raise ValueError("Changed held-out ranking or citation evidence")
 
 
 def main() -> None:
@@ -212,6 +256,9 @@ def main() -> None:
         "targets", nargs="+", choices=["portal", "billing", "pallets", "report"]
     )
     parser.add_argument("--max-queries", type=int, choices=range(1, 81), default=64)
+    parser.add_argument(
+        "--replay-dir", type=Path, help="Check rankings in a new output directory"
+    )
     args = parser.parse_args()
     held, dev = (
         json.loads((ROOT / "evals" / (k + ".json")).read_bytes())
@@ -219,9 +266,18 @@ def main() -> None:
     )
     folder = ROOT / "evals" / "phase5"
     folder.mkdir(exist_ok=True)
+    if args.replay_dir:
+        if "report" in args.targets or len(set(args.targets)) != len(args.targets):
+            parser.error("Replay accepts distinct dataset names only")
+        args.replay_dir.mkdir(parents=True, exist_ok=False)
     for name in args.targets:
         if name == "report":
             report(folder, held)
+        elif args.replay_dir:
+            run(name, dev, held, args.replay_dir, args.max_queries)
+            filename = name + ".json"
+            verify_replay(folder / filename, args.replay_dir / filename)
+            print(name, "held-out ranks and citations match")
         else:
             run(name, dev, held, folder, args.max_queries)
 

@@ -196,7 +196,7 @@ def run_search(
     try:
         result = retrieve(db, cfg, record, index, q, mode, vector, ms)
     except Failure as err:
-        raise HTTPException(422 if err.code == "query_limit" else 409) from err
+        raise HTTPException(409) from err
     result["fallback_reason"] = reason
     result["timings_ms"]["total"] = elapsed(start_time)
     return result

@@ -39,17 +39,28 @@ def check_inputs(inputs: list[str]) -> None:
 
 
 def checked(batch: Batch, count: int) -> Batch:
-    if len(batch.rows) != count or batch.calls < 1:
+    if (
+        not isinstance(batch.rows, list)
+        or len(batch.rows) != count
+        or type(batch.calls) is not int
+        or not 1 <= batch.calls <= count * 64
+    ):
         raise Failure("model_response")
     for row in batch.rows:
+        if not isinstance(row, dict):
+            raise Failure("model_response")
         values = row.get("value")
+        windows = row.get("windows")
+        tokens = row.get("tokens")
         if (
             not isinstance(values, list)
             or len(values) != DIM
-            or any(type(v) not in (float, int) or not math.isfinite(v) for v in values)
+            or any(type(v) not in (float, int) or not -1 <= v <= 1 for v in values)
             or not math.isclose(sum(v * v for v in values), 1, abs_tol=1e-4)
-            or not 1 <= row.get("windows", 0) <= 64
-            or row.get("tokens", -1) < 0
+            or type(windows) is not int
+            or not 1 <= windows <= 64
+            or type(tokens) is not int
+            or not 0 <= tokens <= windows * 254
         ):
             raise Failure("model_response")
     return batch
@@ -74,11 +85,22 @@ class Local:
                 raise Failure(
                     "input_limit" if res.status == 422 else "model_unavailable"
                 )
-            obj = json.loads(res.read(1 << 20))
+            raw = res.read((1 << 20) + 1)
+            if len(raw) > 1 << 20:
+                raise Failure("model_response")
+            obj = json.loads(raw)
             if not isinstance(obj, dict) or obj.get("revision") != self.revision:
                 raise Failure("model_revision")
+            if body is None:
+                load = obj.get("load_ms", -1)
+                if (
+                    obj.get("model") != MODEL
+                    or type(load) not in (float, int)
+                    or not 0 <= load < math.inf
+                ):
+                    raise Failure("model_response")
             return obj
-        except (OSError, HTTPException, ValueError) as err:
+        except (OSError, HTTPException, ValueError, RecursionError) as err:
             raise Failure("model_unavailable") from err
         finally:
             conn.close()
@@ -88,6 +110,8 @@ class Local:
         data = self.request(
             json.dumps({"inputs": inputs, "limit": limit}, ensure_ascii=False).encode()
         )
+        if "rows" not in data or "calls" not in data:
+            raise Failure("model_response")
         return checked(Batch(data["rows"], data["calls"]), len(inputs))
 
 
