@@ -3,6 +3,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { Braces, Network, ArrowUpRight } from "lucide-react";
 import { api, type Account } from "./client";
 import "./syntax.css";
+import { Search } from "./Search";
 
 type Scope = {
   user: Account;
@@ -159,6 +160,12 @@ export function Intelligence(props: Scope & { canWrite: boolean }) {
             ))}
           </div>
           <Workspace key={run.id} {...props} path={url} run={run.id} />
+          <Search
+            key={"search" + run.id}
+            {...props}
+            run={run.id}
+            canWrite={canWrite && !active}
+          />
         </>
       )}
     </section>

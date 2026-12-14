@@ -250,3 +250,96 @@ test("explore symbols, source evidence and dependency cycles", async ({
   await expect(panel.getByText(/export_not_found/)).toBeVisible();
   await fits(page);
 });
+
+test("search pinned evidence and inspect measured retrieval results", async ({
+  page,
+}, info) => {
+  test.setTimeout(120000);
+  await enroll(page);
+  await page.getByRole("link", { name: "Add repository" }).click();
+  await page.getByRole("combobox", { name: "Source" }).selectOption("local");
+  await page.getByLabel("Approved source ID").fill("project");
+  await page.getByRole("button", { name: "Register repository" }).click();
+  await page.getByLabel("Branch to ingest").fill("base");
+  await page.getByRole("button", { name: "Start ingestion" }).click();
+  await page
+    .getByRole("button", { name: "Analyze snapshot" })
+    .click({ timeout: 35000 });
+  const panel = page.getByRole("region", { name: "Code search" });
+  const button = (name: string) =>
+    panel.getByRole("button", { name, exact: true });
+  const semantic = process.env.RM_TEST_MODEL === "1";
+  await button(semantic ? "Build hybrid index" : "Build lexical index").click({
+    timeout: 35000,
+  });
+  const field = panel.getByLabel("Search code");
+  await expect(field).toBeVisible({ timeout: 35000 });
+  await expect(button("Search")).toBeDisabled();
+  await field.fill("total");
+  await panel.getByLabel("Search mode").selectOption("keyword");
+  await panel.getByLabel("Include test files").uncheck();
+  await expect(panel.getByLabel("Allow BM25 fallback")).toHaveCount(0);
+  const prefix = panel.getByLabel("Path prefix");
+  await prefix.fill("missing/");
+  const request = page.waitForRequest((r) => r.url().endsWith("/search"));
+  await button("Search").click();
+  expect((await request).postDataJSON()).toMatchObject({
+    include_tests: false,
+    fallback: false,
+  });
+  await expect(panel.getByText(/No matching evidence/)).toBeVisible();
+  await prefix.fill("billing/orders");
+  await panel.getByLabel("Search language").selectOption("python");
+  await panel.getByLabel("Search kind").selectOption("function");
+  await button("Search").click();
+  const hits = panel.locator(".hits");
+  await expect(hits.locator("button")).toContainText("billing/orders.py · L4");
+  await expect(hits).toContainText("BM25 #1");
+  await hits.getByRole("link", { name: "Source link" }).click();
+  await expect(page).toHaveURL(/#evidence=.*?,4$/);
+  const selected = page
+    .getByLabel("Source code")
+    .locator("[data-selected=true]");
+  await expect(selected).toHaveText("4def total(price):");
+  if (semantic) {
+    await prefix.clear();
+    await panel.getByLabel("Search kind").selectOption("");
+    await field.fill("calculate total price");
+    await panel.getByLabel("Search mode").selectOption("dependency_hybrid");
+    const fallback = panel.getByLabel("Allow BM25 fallback");
+    await expect(fallback).not.toBeChecked();
+    await fallback.check();
+    const graph = page.waitForRequest((r) => r.url().endsWith("/search"));
+    await button("Search").click();
+    expect((await graph).postDataJSON().fallback).toBe(true);
+    await expect(hits).toContainText("Cosine #");
+    await expect(hits).toContainText("RRF ");
+    await expect(hits.locator(".accent").first()).toBeVisible();
+  }
+  const response = page.waitForResponse((r) =>
+    r.url().endsWith("/evaluations"),
+  );
+  await button("Evaluation").click();
+  const saved = await (await response).json();
+  const dashboard = panel.getByRole("region", { name: "Reference evaluation" });
+  await expect(
+    dashboard.getByLabel("Evaluation query").locator("option"),
+  ).toHaveCount(saved.queries.length);
+  await expect(dashboard.locator("tbody tr")).toHaveCount(4);
+  await expect(
+    dashboard
+      .locator("tbody tr")
+      .filter({ hasText: "Vector" })
+      .locator("td")
+      .nth(2),
+  ).toHaveText(saved.summary.vector.recall10.toFixed(3));
+  await button("Show failures").click();
+  await expect(dashboard).toContainText("Expected");
+  await fits(page);
+  await page.screenshot({
+    path: info.outputPath("retrieval.png"),
+    fullPage: true,
+  });
+  await page.reload();
+  await expect(selected).toHaveText("4def total(price):", { timeout: 10000 });
+});

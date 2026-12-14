@@ -98,11 +98,23 @@ function Pager({
   );
 }
 
+function citation() {
+  const match =
+    /^#evidence=([a-f0-9-]{36}),([a-f0-9-]{36}),([1-9][0-9]{0,6})$/.exec(
+      window.location.hash,
+    );
+  return {
+    snapshot: match?.[1] ?? "",
+    file: match?.[2] ?? "",
+    line: Number(match?.[3] ?? 1),
+  };
+}
+
 export function Ingestion({ user, repo, path }: Props) {
   const [offset, setOffset] = useState(0);
   const [selected, select] = useState("");
   const [branch, setBranch] = useState("");
-  const [chosen, choose] = useState("");
+  const [chosen, choose] = useState(() => citation().snapshot);
   const [snapOffset, setSnapOffset] = useState(0);
   const jobsPath = path + "/index-jobs";
   const jobs = useQuery({
@@ -127,8 +139,17 @@ export function Ingestion({ user, repo, path }: Props) {
     queryFn: () =>
       api<Page<Stats>>(path + "/snapshots?limit=20&offset=" + snapOffset),
   });
+  const pinned = useQuery({
+    queryKey: ["repository", user.id, path + "/snapshots/" + chosen],
+    queryFn: () => api<Stats>(path + "/snapshots/" + chosen),
+    enabled:
+      !!chosen &&
+      !snaps.isPending &&
+      !snaps.data?.items.some((s) => s.id === chosen),
+  });
   const recent =
     snaps.data?.items.find((s) => s.id === chosen) ??
+    (chosen ? pinned.data : undefined) ??
     snaps.data?.items.find((s) => s.id === first?.snapshot_id) ??
     snaps.data?.items[0];
   const command = useMutation({
@@ -273,9 +294,11 @@ export function Ingestion({ user, repo, path }: Props) {
             />
           </>
         )}
-        {snaps.isError ? (
+        {chosen && pinned.isError ? (
+          <p role="alert">{pinned.error.message}</p>
+        ) : snaps.isError ? (
           <p role="alert">{snaps.error.message}</p>
-        ) : snaps.isPending ? (
+        ) : snaps.isPending || pinned.isLoading ? (
           <p>Loading snapshots…</p>
         ) : (
           <>
@@ -288,7 +311,12 @@ export function Ingestion({ user, repo, path }: Props) {
                     value={recent.id}
                     onChange={(e) => choose(e.target.value)}
                   >
-                    {snaps.data.items.map((s) => (
+                    {(chosen &&
+                    pinned.data &&
+                    !snaps.data.items.some((s) => s.id === chosen)
+                      ? [pinned.data, ...snaps.data.items]
+                      : snaps.data.items
+                    ).map((s) => (
                       <option key={s.id} value={s.id}>
                         {s.branch} · {s.commit_oid.slice(0, 12)}
                       </option>
@@ -359,8 +387,16 @@ function Snapshot({
   canWrite: boolean;
 }) {
   const [prefix, setPrefix] = useState("");
-  const [file, setFile] = useState("");
-  const [line, setLine] = useState(1);
+  const [file, setFile] = useState(() =>
+    citation().snapshot === info.id ? citation().file : "",
+  );
+  const [line, setLine] = useState(() =>
+    citation().snapshot === info.id ? citation().line : 1,
+  );
+  useEffect(() => {
+    if (citation().snapshot === info.id)
+      document.getElementById("pinned-source")?.scrollIntoView();
+  }, [info.id]);
   const [offset, setOffset] = useState(0);
   const tree = useRecord<Page<Node>>(
     user,
