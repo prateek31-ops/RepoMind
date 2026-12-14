@@ -1,6 +1,6 @@
 # Implementation plan
 
-Each phase delivers a usable slice and updates [progress](PROGRESS.md). Phase 5 is the current authorization boundary. Later gates describe future work. Complete each gate with the relevant tests, lint and type checks in [Testing](docs/TESTING.md), current docs and decisions, then a verified local commit. Record failures and blocked checks explicitly.
+Each phase delivers a usable slice and updates [progress](PROGRESS.md). Phase 6 is the current authorization boundary. Later gates describe future work. Complete each gate with the relevant tests, lint and type checks in [Testing](docs/TESTING.md), current docs and decisions, then a verified local commit. Record failures and blocked checks explicitly.
 
 ## Phase 0 — Design and readiness
 
@@ -49,9 +49,12 @@ See [the implementation](docs/RETRIEVAL.md), [ADR 0009](docs/decisions/0009-sear
 - Add versioned local embeddings, BM25 postings, exact vector search, filtered fusion and bounded graph expansion. Deliver search with source previews and deep links.
 - On a frozen labeled corpus run all four retrieval modes, store raw ranks, Recall@K, MRR and latency. Verify stable tie breaks, no out-of-scope candidates, explicit degradation, and valid line ranges. Do not assume hybrid wins.
 
-## Phase 6 — Grounded assistant
+## Phase 6 — Grounded assistant and pasted issue investigation
 
-- Connect a bounded LangGraph workflow to shared tools, a local Ollama adapter and a configurable external adapter. Display citations, traces, cancellation and failure states.
+The [approved specification](docs/phases/PHASE_06.md) brings pasted issue investigation into this phase. Public issue synchronization, impact visualization and automated reviews remain outside this gate.
+
+- Connect a bounded LangGraph workflow to shared tools, a local CPU generation adapter and a configurable external adapter. Display citations, traces, cancellation and failure states.
+- Investigate pasted symptoms and optional errors, qualify possible causes against supporting and conflicting evidence and suggest fixes and tests. Record real local measurements and compare with a retrieval baseline.
 - Demonstrate multi-step evidence collection, abstention, checkpoint recovery, revoked access, prompt injection rejection, budget termination and provider timeouts. Verify local operation without paid credentials. Evaluate citation support and end-to-end latency.
 
 ## Phase 7 — Issue investigation and impact

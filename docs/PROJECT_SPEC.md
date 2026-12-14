@@ -14,7 +14,7 @@ Build a portfolio-quality agentic software engineering and code intelligence pla
 | Code intelligence | Tree-sitter for Python, JavaScript and TypeScript, syntax chunks, classes, functions, imports, symbols, lines, traversable dependencies and evidence quality | 4 |
 | Retrieval | Configurable BM25 and embedding retrieval, pgvector, rank fusion, metadata filters, dependency expansion and verifiable citations | 5–6 |
 | Agent | Stateful LangGraph loop with restricted search, file, symbol and graph tools, iterative evidence gathering, limits, traces and graceful errors | 6 |
-| Issues | Bug text and GitHub issue inputs, likely locations, dependency paths, supported hypotheses, uncertainty and possible fixes | 7 |
+| Issues | [Pasted bug reports](phases/PHASE_06.md), likely locations, dependency paths, hypotheses, uncertainty and possible fixes in Phase 6. GitHub inputs remain future work | 6–7 |
 | Impact | Affected files, symbols, modules and tests, interactive graph and explanations of inferred impact | 7 |
 | Review | GitHub PR diff and repository context, correctness, regressions, security concerns and missing tests, deduplicated findings with severity, confidence and sources, human-controlled publication | 8 |
 | MCP | Authenticated, authorized, validated read-only access to code search, symbol lookup, file reading, dependency and impact analysis | 9 |

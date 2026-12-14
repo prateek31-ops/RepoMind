@@ -1,5 +1,9 @@
 # Implementation progress
 
+## Phase 6 — In progress · 2026-12-14
+
+The [approved specification](docs/phases/PHASE_06.md) includes pasted issues and excludes PR review. Selected one 491,400,064-byte Qwen Coder 0.5B Q4_K_M artifact after checking the 3.76 GiB Docker VM. SHA-256 matched the upstream file. The locked backend image resolves and imports LangGraph 1.3.3 and the existing TestClient. Runtime, workflow, persistence, UI and evaluation verification are pending.
+
 ## Phase 5 — Search and evaluation baseline · Completed locally 2026-12-14
 
 The [retrieval guide](docs/RETRIEVAL.md), [ADR 0009](docs/decisions/0009-search.md) and [API contracts](docs/API_CONTRACTS.md) cover the recovered backend and completed browser workflow. A separate job publishes a lexical, source-only or enriched index for an immutable analysis. A private CPU encoder supplies 384-dimensional vectors. PostgreSQL holds repository-local cached vectors, weighted BM25 postings and occurrence metadata. Search supports exact filtered cosine, BM25, reciprocal rank fusion and one-hop dependency expansion. The browser shows progress, reuse, source previews, deep links, rank contributions, explicit keyword fallback and a saved evaluation dashboard.
