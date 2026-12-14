@@ -10,3 +10,4 @@ These decisions guide implementation. Supersede a record with a linked successor
 - [0006 · Browser identity and repository boundaries](0006-identity.md)
 - [0007 · Checkout-free ingestion and publication](0007-ingestion.md)
 - [0008 · Syntax reuse and snapshot graph projections](0008-syntax.md)
+- [0009 · Local CPU embeddings and exact search](0009-search.md)

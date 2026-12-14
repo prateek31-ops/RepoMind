@@ -18,11 +18,24 @@ The helper locates Docker on PATH or in the per-user Windows Desktop installatio
 
 A fresh PostgreSQL volume runs [init.sql](../infra/init.sql) to enable pgvector and provision roles. After PostgreSQL is healthy, the migrator runs once. Its expected status is Exited (0). The API and Celery require successful migration and healthy Redis. Web waits for API readiness. Open [web](http://127.0.0.1:5173/) and [API docs](http://127.0.0.1:8000/docs). Owners and maintainers can submit ingestion through the workspace. The diagnostic probe remains operator-only.
 
+## Optional semantic profile
+
+Use an AVX2-capable x86-64 Linux environment for the tested quantized model. As the Windows user who runs Docker, execute the following from the project root. The download checks SHA-256 and length before writing and revalidates existing files. Never grant broad filesystem permissions to fix a mount. Use only the narrow model directory under the operator account.
+
+```powershell
+python backend/inference/model.py
+python infra/compose.py --profile semantic up -d --build --wait --wait-timeout 120
+python infra/smoke.py
+python infra/compose.py --profile semantic ps -a
+```
+
+The model requires 23,513,036 bytes plus the inference image. Preserve the verified files for offline use. An absent directory prevents the optional mount, and invalid files leave inference unhealthy. Check the pinned hashes, host permissions and CPU. The API and worker do not depend on inference health. Use the default five-service startup for BM25, and explicitly stop inference with `python infra/compose.py --profile semantic stop inference` to release memory. Include `--profile semantic` when stopping the whole project. Docker limits inference to one CPU, 320 MiB and 40 processes/threads. Keep the default one concurrent request on the tested 8 GB host. [Limits and model details](RETRIEVAL.md) and [measurements](BENCHMARKS.md) include failure behavior. Back up vectors and all search tables with the rest of PostgreSQL.
+
 ## Local accounts
 
 Open [registration](http://127.0.0.1:5173/register) and sign in through the same web origin. A fresh install has no default accounts. Use a unique passphrase of 15–128 characters with at least four distinct characters. Email is an unverified login name. To share a repository, privately confirm the recipient's account UUID from their signed-in workspace. See [permissions and limits](SECURITY.md).
 
-Before upgrading an existing installation, back up the PostgreSQL database outside the checkout. Upgrade through 0004_syntax and 0005_artifact_reads with the bundled migrator. These changes keep earlier jobs and source snapshots. Verify the head and schema before processing jobs. Protect the dump and credentials separately. Archive hides metadata and source, revokes keys and retains database records.
+Before upgrading an existing installation, back up the PostgreSQL database outside the checkout. Upgrade through 0006_search and 0007_embedding_attempts with the bundled migrator. These changes keep earlier jobs and source snapshots. Verify the head and schema before processing jobs. Protect the dump and credentials separately. Archive hides metadata and source, revokes keys and retains database records.
 
 ## Syntax operations
 
@@ -41,7 +54,7 @@ Linux images install the pinned native grammars via the existing frozen lock. Th
 | RM_GRAPH_DEPTH | 5 | Maximum hops |
 | RM_GRAPH_LIMIT | 80 | Maximum returned nodes and edges each |
 
-The [settings](../backend/src/repomind/config.py) validate bounds. The worker also enforces a 12 MiB serialized extraction budget, 20,000 chunk occurrences, a 4 MiB child response cap, one active job per repository, one execution slot, 320 MiB container memory and the existing 180 second soft deadline plus five seconds hard grace. Analysis has its own five submissions per repository per hour. Query pages and graphs respect the response byte budget, default 128 KiB. Reduce the requested graph size for 413. Keep UI presets within configured limits or expect 422 for higher presets. Inspect attempt outcome codes and redacted service health before retrying. Raise budgets only after measuring real workloads.
+The [settings](../backend/src/repomind/config.py) validate bounds. The worker also enforces a 12 MiB serialized extraction budget, 20,000 chunk occurrences, a 4 MiB child response cap, one active job per repository, one execution slot, 320 MiB container memory and the existing 180 second soft deadline plus five seconds hard grace. Analysis has its own five submissions per stage per repository per hour. Query pages and graphs respect the response byte budget, default 128 KiB. Reduce the requested graph size for 413. Keep UI presets within configured limits or expect 422 for higher presets. Inspect attempt outcome codes and redacted service health before retrying. Raise budgets only after measuring real workloads.
 
 ## Routine operations
 
@@ -118,11 +131,13 @@ Set shell overrides before startup. The worker runs non-root on a read-only file
 | RM_NETWORK_SECONDS, RM_GITHUB_REQUESTS | 10 seconds per socket operation, 55 requests per attempt. GitHub metadata responses have independent 2–4 MiB ceilings |
 | RM_INGESTION_SECONDS | 180 seconds per attempt with a hard deadline five seconds later |
 | RM_INGESTION_RETRIES | 2 automatic retries including stale leases. Range 0–3 |
-| RM_WORKER_CONCURRENCY, RM_TEMP_MIB | 1 shared worker slot and 16 MiB tmpfs. One active job per repository, five submissions per repository per hour |
+| RM_WORKER_CONCURRENCY, RM_TEMP_MIB | 1 shared worker slot and 16 MiB tmpfs. One active job per repository, five submissions per stage per repository per hour |
 
 Local SHA-1 object support includes loose objects and v2 indexes for pack versions 2 and 3, up to 50000 indexed objects, a 2 MiB index per pack, 32 delta levels and 2 MiB materialized objects. Unsupported storage can fail the job. Check [job history](INGESTION.md) for the safe error code. The API relay starts automatically with Compose. A worker restart can leave an in-flight job waiting for its lease. Redis loss does not erase PostgreSQL jobs. Do not delete the volume to recover work.
 
 ## Resource budget
+
+On 2026-12-14 a Phase 5 Docker sample after QA shutdown, main migration, smoke probe and a 384-component test encoding totaled 619.92 MiB across six containers. Web used 252.3 MiB, API 88.72 MiB, worker 136.7 MiB, inference 75.48 MiB, Redis 6.34 MiB and database 60.38 MiB. The model reported a load time of 1516.416 ms. These figures exclude Docker Desktop and VM overhead. See [benchmark peaks](BENCHMARKS.md) for indexing workloads. Keep one worker and one inference slot on this machine.
 
 One Phase 4 Docker sample after QA shutdown totaled 527.96 MiB and 0.93% CPU. Web used 216.5 MiB, API 88.15 MiB, worker 137.4 MiB, Redis 22.2 MiB and database 63.71 MiB. The worker lifetime peak during the isolated [analysis benchmark](BENCHMARKS.md) reached 264.95 MiB. Treat idle statistics as snapshots because health checks, service age and caches vary.
 

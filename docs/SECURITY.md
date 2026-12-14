@@ -1,5 +1,13 @@
 # Security design and risk register
 
+## Phase 5 search trust boundary
+
+Only the user-authorized snapshot and published index can supply occurrences, posting counts or graph candidates. Filters apply before cutoff. The API releases its connection during inference and rechecks the live session and repository membership before returning source. Worker transactions recheck role, attempt, lease and cancellation. Membership loss blocks future reads and publication. An already-running native call may finish. Runtime RLS is defense in depth and depends on correct trusted principal binding. Cache keys never deduplicate between repositories.
+
+[Input checks](../backend/src/repomind/embeddings.py) apply the existing heuristic secret screen to the final assembled input. Query, path and kind fields are screened. Never enter credentials into the search box. Pattern detection cannot identify every secret and can reject legitimate source. The model receives only text and a token ceiling on a private Docker network. Authentication cookies, tokens, database credentials and Git metadata are excluded. No request-body logging, public model port, remote code loading, external inference or repository execution. Content and query strings remain untrusted even after screening. Excerpts are rendered as text. A deep link carries IDs and a line number only.
+
+The inference service has no independent user authentication or TLS. Trust the Docker host and attached application containers. It uses a non-root user, read-only root and model mount, an internal-only network, bounded CPU, threads, payloads and memory. Its offline model has pinned hashes verified before use. A missing or invalid artifact affects dense availability. Treat stored embeddings, lexical postings and backups as sensitive derivatives. The shared dashboard contains only authored and public reference results. The [fault runner](../evals/runners/recovery.py) deliberately interrupts isolated QA services. Keep it off the main stack.
+
 ## Phase 4 syntax trust boundary
 
 All members may read a retained projection of their repository. Only owners and maintainers may submit, retry or cancel jobs. Metadata credentials have no syntax access. Every read resolves the repository and pinned snapshot before accepting run, file or graph identifiers. Runtime permissions and RLS are described in [storage](DATABASE_DESIGN.md). A worker rechecks role, cancellation and lease on lock acquisition. Old workers cannot commit after losing their attempt. Only the job UUID travels through Redis.

@@ -1,8 +1,12 @@
 # System architecture
 
+## Phase 5 search
+
+[Retrieval diagrams and rationale](RETRIEVAL.md) describe the third durable command. The API and worker share one optional CPU encoder on an internal network. The worker publishes an immutable index and PostgreSQL stores the vectors, postings and associations. The [React workspace](../web/src/Search.tsx) reads pinned evidence through the same authorized API. [Evaluation runners](EVALUATION.md) replay authored queries through the web proxy and verify citations against separate content reads. Only the frozen public and synthetic report ships with the application.
+
 ## Phase 4 syntax and dependencies
 
-[Processing and sequence diagrams](SYNTAX.md) trace the second job stage from authorized snapshot selection through isolated parsing, normalization and graph publication. The worker reads screened database bytes, reuses repository-local units and recomputes resolution against the entire pinned path set. Job progress commits independently from the atomic artifact publication. The [API](../backend/src/repomind/intelligence.py) uses scoped SQL for filtering and bounded graph walks. The [React workspace](../web/src/Intelligence.tsx) pins reads to the completed run and source to the immutable file. [ADR 0008](decisions/0008-syntax.md) covers alternatives and performance tradeoffs. Model, retrieval and agent stages remain future work.
+[Processing and sequence diagrams](SYNTAX.md) trace the second job stage from authorized snapshot selection through isolated parsing, normalization and graph publication. The worker reads screened database bytes, reuses repository-local units and recomputes resolution against the entire pinned path set. Job progress commits independently from the atomic artifact publication. The [API](../backend/src/repomind/intelligence.py) uses scoped SQL for filtering and bounded graph walks. The [React workspace](../web/src/Intelligence.tsx) pins reads to the completed run and source to the immutable file. [ADR 0008](decisions/0008-syntax.md) covers alternatives and performance tradeoffs. Search consumes the immutable analysis. Agent stages remain future work.
 
 ## Phase 3 source ingestion
 

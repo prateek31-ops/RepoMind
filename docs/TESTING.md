@@ -1,15 +1,15 @@
 # Verification and evaluation
 
-## Phase 4 verification and regression
+## Phase 5 verification and regression
 
 Start with [local setup](DEPLOYMENT.md). Use a separate PowerShell window in the project root for all commands below. The integration and browser tests leave synthetic accounts, audit rows and repositories. Isolate them in a separate Compose project with its own volume and ports. The tools profile activates when explicitly targeted. A new volume exercises initialization and migration from empty. Repeated startup must preserve prior rows. Never reset an existing volume to test a fresh database.
 
 ```powershell
-$env:COMPOSE_PROJECT_NAME="repomind-p4"
+$env:COMPOSE_PROJECT_NAME="repomind-p5"
 $env:COMPOSE_FILE="compose.yaml;compose.fixtures.yaml"
-$env:RM_WEB_PORT="15174"
-$env:RM_API_PORT="18004"
-$env:WEB_URL="http://127.0.0.1:15174"
+$env:RM_WEB_PORT="15175"
+$env:RM_API_PORT="18005"
+$env:WEB_URL="http://127.0.0.1:15175"
 python infra/fixtures.py
 python infra/compose.py up -d --build --wait --wait-timeout 120
 python -m unittest discover -s tests -v
@@ -25,6 +25,20 @@ python infra/smoke.py --outage
 ```
 
 The outage check intentionally stops **only this project's Redis** and restarts it in a finally block. Use it on a local test stack without valuable pending messages. It checks 503 readiness, 200 liveness, degraded status through Vite, recovery and a real worker round trip. Omit the flag for a non-interrupting check. Pytest runs unit and integration tests by default. Select unit tests alone with `-m "not integration"`. The integration suite creates diagnostic history including a deliberately failed dispatch and verifies grants, constraints, migration mismatch and duplicate delivery.
+
+### Optional real-model integration
+
+For the full local run, perform this step **before** the outage smoke and browser checks. The default CI path exercises BM25 and uses deterministic vectors only inside isolated Python tests. The two explicit tests require actual CPU inference. They check multi-window pooling, oversized-token rejection, stable vectors across batch composition, retrieval and rebuild invocation counts. Keep the same test project variables.
+
+```powershell
+python backend/inference/model.py
+python infra/compose.py --profile semantic up -d --build --wait --wait-timeout 120
+python infra/compose.py run --rm --no-deps test pytest -p no:cacheprovider -q tests/real_model.py
+$env:RM_TEST_MODEL="1"
+python infra/smoke.py --outage
+```
+
+The browser suite runs the search workflow on both layouts and compares the reference metrics with the actual response. With RM_TEST_MODEL set, it also checks real hybrid and graph evidence. [Evaluation](EVALUATION.md) and [benchmarking](BENCHMARKS.md) are separate from test counts.
 
 ### Frontend
 
@@ -46,7 +60,15 @@ The build runs strict TypeScript before Vite. For Linux CI use npm, leave BROWSE
 
 Generate the fixtures using Python and host Git before starting services. On Linux separate Compose filenames with a colon. The [generator](../infra/fixtures.py) writes new bare Git fixture directories and invokes Git only to pack trusted generated objects. No network or imported project is required for ingestion tests. Use an isolated test project with no personal data or unrelated jobs. The fixture override grants access to synthetic repositories for test accounts.
 
-Run [the benchmark](BENCHMARKS.md) before shutdown. With the Phase 3 project and ports described in the benchmark guide, the optional network smoke test is `python evals/runners/ingestion.py --github`. After testing, run `python infra/compose.py -p repomind-p4 down` from the root to stop the test project and retain its volume. Close that PowerShell window to discard the port and project overrides.
+Run [the benchmark](BENCHMARKS.md) before shutdown. With the Phase 3 project and ports described in the benchmark guide, the optional network smoke test is `python evals/runners/ingestion.py --github`. After testing, run `python infra/compose.py --profile semantic -p repomind-p5 down` from the root to stop the test project and retain its volume. Close that PowerShell window to discard the port and project overrides.
+
+### Phase 5 local evidence on 2026-12-14
+
+- The full local run passed 133 default Pytest cases, two explicit native encoder tests, nine Vitest tests, fourteen Playwright tests and eleven standard-library tests. The counts exclude earlier targeted checks, one-off smoke probes, benchmark trials and live evaluation requests.
+- [Search tests](../backend/tests/test_search.py) exercise admission limits, rejection of credential canaries before inference, malformed responses, repository isolation, grants revoked during inference, RLS, cancellation, stale attempts, retries, rollback, revision changes, repeated inputs and full versus incremental fingerprints. All four methods respect path, language, declaration and test filters. [Real model tests](../backend/tests/real_model.py) used the pinned CPU ONNX files on the internal service. Existing files matched both hashes.
+- The isolated database reached 0007_embedding_attempts with pgvector 1.0.0 and no Alembic drift. Inspection of the retained repomind-upgrade5 rehearsal at that revision found one row in each of the twenty earlier application tables. Redis outage yielded 503 readiness, 200 liveness and degraded proxy status. Restart restored readiness and worker delivery. The saved [worker and inference outage experiment](../evals/phase5-recovery.json) covers a separate earlier interruption.
+- [Browser checks](../web/e2e/identity.spec.ts) on desktop and mobile Edge verified filtered and empty results, explicit fallback selection, dependency evidence, commit-specific navigation, reload and live dashboard values. The [offline checks](../tests/test_metrics.py) reconstructed the entire reference response and verified eight paired benchmark comparisons. The [billing replay](EVALUATION.md) matched all 64 held-out rankings. No new public import was needed.
+- Ruff lint and formatting and strict mypy passed on 51 backend and 12 helper, runner and check files. Strict type checking initially exposed a nullable model status field. The adapter now rejects an absent load time. Prettier formatting was corrected before the passing frontend checks. ESLint, strict TypeScript and the production Vite build passed. The local run reused installed Node dependencies and Docker layers. Hosted CI and a full backup restoration remain unverified.
 
 ### Phase 4 local evidence on 2026-12-13
 
@@ -111,7 +133,9 @@ Ruff 0.17.7 and mypy 2.4.1 are verification tools. For an isolated pip target on
 | Browser | TypeScript strict checks, lint, Vitest interactions and Playwright desktop/mobile journeys against real services. Verify keyboard navigation, focus, empty and offline states |
 | Delivery | GitHub Actions with locked inputs, migrations, smoke tests and artifact capture. No external writes, paid services or imported repository execution in tests |
 
-## Reproducible evaluation protocol
+## Longer-term evaluation protocol
+
+For the measured Phase 5 subset and the limits of its capture, see [evaluation](EVALUATION.md).
 
 Version the dataset manifest, redistribution license, repository identity and commit, setup and mutation sequence, expected paths, symbols, spans, queries and review labels. Prefer small self-authored multi-language fixtures first. Maintain held-out queries separately from tuning data. Record annotation criteria, adjudication and unknowns. Never run the sample repository. Derive an immutable corpus digest from the fixture files and labels.
 

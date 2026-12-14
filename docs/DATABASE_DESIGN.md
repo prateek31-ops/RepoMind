@@ -1,5 +1,20 @@
 # Database design
 
+## Phase 5 storage
+
+[0006_search](../backend/migrations/versions/0006_search_search.py) and [0007_embedding_attempts](../backend/migrations/versions/0007_embedding_attempts.py) upgrade the Phase 4 head in place. Existing jobs have nullable search fields. A check pairs analysis and kind and a composite foreign key binds a search job to its repository, snapshot and analysis. Job attempts gain optional JSONB counters and a column-specific update grant. See [ORM mappings](../backend/src/repomind/search_store.py).
+
+| Table | Keys and responsibility |
+| --- | --- |
+| embeddings | Primary key (repo_id, fingerprint), profile, pgvector vector(384), token and window counts. Each fingerprint includes complete input and profile. |
+| search_indexes | Job UUID, composite links to the job target and analysis, latest-run B-tree, immutable profile JSON, fingerprint and statistics including N and average weighted length. |
+| search_documents | Primary key (repo_id, index_id, position), unique file and ordinal per index. Composite links to index, manifest file, syntax chunk and optional vector. Stores term length, filters, node IDs, digest and coordinates. |
+| search_postings | Primary key (repo_id, index_id, term). JSONB maps positions to positive weighted counts. Number of entries gives document frequency. |
+
+All four tables use RLS and SELECT/INSERT grants. Reads require current membership and repository binding. Inserts require the submitting actor, writer role and an unfinished finalizing search lease. Occurrence and posting writes bind the job ID. Worker transactions enforce attempt identity and snapshot consistency. JSON posting positions, node references and profile-key hashing are application invariants. Index publication, vector inserts and completion share one commit. An uncommitted run is never a candidate. A dimension change needs a separate column/table migration and explicit rebuild. Do not downgrade a populated installation. Retained indexes grow until a future reachability and deletion policy exists.
+
+Reference evaluations use versioned sanitized [files](EVALUATION.md). No operational query history table is created. See [exact plans and storage](BENCHMARKS.md).
+
 ## Implemented schema
 
 PostgreSQL 17 initializes the vector extension and two login roles from [init.sql](../infra/init.sql) only on a new volume. The provisioning account stays in the database container. The migration role can create objects in public. The application role can read Alembic's revision, read and insert probes, and update only their state and completion time. It has no schema creation or migration update rights.

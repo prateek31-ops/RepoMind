@@ -1,5 +1,44 @@
 # API contracts
 
+## Phase 5 search · API 0.5.0
+
+Let R be `/api/v1/repositories/{repo_id}` and S be `R/snapshots/{snapshot_id}`. All routes require a current browser session, X-RepoMind and repository membership. Use same-origin requests with the session CSRF token on POST. Scoped metadata credentials cannot read search results. Search itself is a member read carried by POST to avoid putting query text in URLs. See [routes](../backend/src/repomind/search.py) and [ranking](RETRIEVAL.md).
+
+| Route | Contract |
+| --- | --- |
+| POST S/search-index | Owner or maintainer, UUID Idempotency-Key. Required analysis_id on S, kind enriched (default), source or lexical, optional retry UUID for a matching failed job. Returns 202, JobInfo and Location. Use a fresh key for retry. |
+| GET S/search-index | Latest search job with attempts and latest published index, independently nullable. The index includes id, snapshot_id, commit_oid, analysis_id, configuration, profile, fingerprint, creation time and counts. A failed rebuild leaves the earlier index available. |
+| GET R/index-jobs/{job_id} | Stage, progress, attempt outcomes, timings and optional embedding_stats. Search jobs carry target_id, search_analysis_id and search_kind. Source history list continues to show source jobs only. |
+| POST R/index-jobs/{job_id}/cancel | Existing owner/maintainer cancellation contract. Use search-index for retries. |
+| GET R/search-model | Encoder availability, pinned enriched profile and load_ms when online. No input or vector payload. |
+| POST R/search | Bounded search of the selected published index. No pagination or write permission required. |
+| GET R/evaluations | Saved reference report with dataset digest, settings, comparisons, categories, repository slices, throughput, reuse and individual query ranks. No tenant queries or private inputs. |
+
+Example search body follows. Replace identifiers with actual IDs.
+
+```json
+{
+  "snapshot_id": "00000000-0000-4000-8000-000000000001",
+  "index_id": "00000000-0000-4000-8000-000000000002",
+  "mode": "dependency_hybrid",
+  "query": "calculate total price",
+  "languages": ["python"],
+  "path": "billing/",
+  "kinds": ["function"],
+  "include_tests": false,
+  "candidates": 50,
+  "rrf": 60,
+  "top_k": 10,
+  "fallback": false
+}
+```
+
+Only snapshot_id and a screened nonblank query are mandatory. Omitted index_id pins the latest published index at admission. Modes are keyword, vector, hybrid (default) and dependency_hybrid. Path is a literal case-sensitive prefix. Empty filter arrays are unrestricted. Languages use the lower-case syntax IDs including text. Up to 16 kinds, 24 characters each. Tests are included by default. Top K defaults to ten and cannot exceed 50 or the candidate count. [Operator limits](RETRIEVAL.md) can reduce request limits.
+
+The response gives requested and effective mode, fallback_reason, index_id, analysis_id, candidates, rrf, context_limited, timings_ms and items. Each item has repository, snapshot, commit, file, path, chunk identity, ordinal, position, language, symbol, kind, zero-based half-open byte range, one-based inclusive line range, SHA-256 digest, plain excerpt, rank and score. Nullable BM25 and cosine fields and one-based branch ranks explain contributions. Graph reasons include the seed position, path, line, direction, kind, rule and resolution. Source reads use the existing file endpoint. Scores cannot be interpreted as confidence.
+
+Unknown or out-of-scope identifiers return 404. A missing published index, incompatible profile or unavailable required model returns 409. Only the JSON boolean `fallback: true` permits keyword degradation. A string such as `"yes"` is invalid. All modes enforce a maximum of 128 distinct lexical terms before inference. Invalid input returns 422, body overflow 413 and throttling 429. No lexical matches is 200 with an empty list. Membership is checked again after inference. Read limits are 240 searches per actor per minute and admission permits five jobs per stage per repository per hour.
+
 ## Phase 4 code intelligence
 
 Use the existing session and membership scope on `S = /api/v1/repositories/{repo_id}/snapshots/{snapshot_id}`. Let A be `S/analysis`. Owners and maintainers may write with Origin, X-RepoMind, CSRF and a UUID Idempotency-Key. Every member may read. No metadata credential access. See [routes](../backend/src/repomind/intelligence.py) and [evidence conventions](SYNTAX.md).
@@ -98,7 +137,6 @@ The following future routes are relative to `/api/v1`. R abbreviates `/repositor
 | Method and path | Behavior |
 | --- | --- |
 | GET R/symbols, GET R/dependencies | Qualified name lookup or traversal by file/symbol, direction, depth and edge class |
-| POST R/search | Query, snapshot, mode, top_k and filters. Return ranked spans, effective mode and diagnostics |
 | POST R/runs, GET R/runs/{id}, GET R/runs/{id}/steps | Start and inspect question, investigation, impact or review workflows |
 | POST R/runs/{id}/cancel | Stop future steps and preserve safe partial results |
 | GET R/reviews/{id}, PATCH R/reviews/{id} | Read findings or edit a draft with If-Match. Invalidate prior approval |
@@ -108,7 +146,7 @@ The following future routes are relative to `/api/v1`. R abbreviates `/repositor
 ## Request and result shapes
 
 - **Index** follows the Phase 3 contract above. A snapshot ID becomes available after atomic publication. Unknown totals remain null.
-- **Search** requires snapshot ID, a 1–2,000 character screened query and a mode in `keyword | vector | hybrid | dependency_hybrid`. Default top_k is 10, maximum 50. Filters include path prefix, languages, symbol kinds and include_tests. Return hits with file ID, chunk ID, excerpt, citation, per-list ranks and graph rationale where applicable. Reject unavailable modes with 409 unless explicit fallback is requested.
+- **Search** requires snapshot ID and a 1–2,000 character screened query. Select an optional mode in `keyword | vector | hybrid | dependency_hybrid`. Default top_k is 10, maximum 50. Filters include path prefix, languages, symbol kinds and include_tests. Return hits with file ID, chunk ID, excerpt, citation, per-list ranks and graph rationale where applicable. Reject unavailable modes with 409 unless explicit fallback is requested.
 - **Citation** contains repository ID, snapshot ID, commit OID, file ID, path, start_line, end_line and span digest. Read with the same snapshot and file IDs. Return only authorized, screened content. Missing evidence never resolves against a newer branch.
 - **Run** is a discriminated union. Question takes text and snapshot. Investigation takes exactly one of bug text or same-repository issue number plus snapshot. Impact takes snapshot and changed file or symbol IDs. Review takes a same-repository PR number and freezes base/head OIDs before analysis. Return 202 and a run URL. States are queued, running, completed, partial, failed or cancelled.
 - **Result** includes stop reason, evidence, coverage limits and typed output. Hypotheses carry uncertainty and fix suggestions. Impact items include ordered edge paths and inferred status. Findings require category, severity, confidence, base/head side, path, line, explanation, recommendation and evidence IDs. Diff locations are verified against the pinned side.

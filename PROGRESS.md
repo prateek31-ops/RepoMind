@@ -1,5 +1,23 @@
 # Implementation progress
 
+## Phase 5 — Search and evaluation baseline · Completed locally 2026-12-14
+
+The [retrieval guide](docs/RETRIEVAL.md), [ADR 0009](docs/decisions/0009-search.md) and [API contracts](docs/API_CONTRACTS.md) cover the recovered backend and completed browser workflow. A separate job publishes a lexical, source-only or enriched index for an immutable analysis. A private CPU encoder supplies 384-dimensional vectors. PostgreSQL holds repository-local cached vectors, weighted BM25 postings and occurrence metadata. Search supports exact filtered cosine, BM25, reciprocal rank fusion and one-hop dependency expansion. The browser shows progress, reuse, source previews, deep links, rank contributions, explicit keyword fallback and a saved evaluation dashboard.
+
+### Recovery and verification
+
+- Recovered the existing implementation and artifacts from `ab9bff3`, the staged UI and the pending documentation. Both MiniLM files matched pinned sizes and SHA-256 checksums. No open ingestion, analysis or search jobs were found in either project. The existing fixture repositories, images, dependency caches and PostgreSQL volumes were reused.
+- [Local verification](docs/TESTING.md) passed 169 tests across 133 default Pytest, two native encoder, nine Vitest, fourteen desktop/mobile Playwright and eleven documentation and evaluation checks. Ruff, strict mypy, Prettier, ESLint, TypeScript, Vite and Alembic checks passed. The isolated Redis outage recovered. No jobs were open when the isolated project stopped. The migration rehearsal also stopped. All volumes remain.
+- A new pre-upgrade dump outside the checkout contained all 21 prior table payloads and passed a full archive read. The main database advanced from 0005_artifact_reads to 0007_embedding_attempts with unchanged prior row counts, including thirteen probes. A new worker probe succeeded. All six main services were healthy, including a real CPU encoding check. [Resource measurements](docs/DEPLOYMENT.md) cover the main stack and isolated benchmarks.
+
+### Measurements and limits
+
+- The [frozen evaluation](docs/EVALUATION.md) covers 84 held-out questions on three snapshots, 336 searches and 3,020 valid citation coordinates. Recall@10 on 77 answerable questions was .584 for BM25, .918 for vector, .851 for hybrid and .807 with dependencies. All dense modes returned candidates on seven absent questions. Retrieval still needs separate evidence sufficiency assessment. The full saved report was reproduced offline. A fresh billing replay matched 64 rankings and 544 citations.
+- [Benchmarks](docs/BENCHMARKS.md) include [unchanged inputs](evals/phase5-benchmark.json), [body edits](evals/phase5-edits.json) and [fault recovery](evals/phase5-recovery.json). All eight paired target fingerprints and vector digests matched. At 1,200 chunks the body edit trials reused 1,160 vectors, generated 40 and took 1.96–2.09 seconds of worker time compared with 16.93–17.20 seconds for clean builds.
+- Limits include heuristic screening, single-author judgments, one small public corpus, bounded exact scans, a shared CPU slot and retained historical data. Timings reflect local sequential workloads. Hosted CI, a full backup restore and larger multi-user workloads remain unverified. See [release risks](PLAN.md).
+
+**Next phase** is Phase 6, grounded assistance, pending explicit authorization. Work stopped at Phase 5.
+
 ## Phase 4 — Syntax and dependencies · 2026-12-13
 
 Implemented an explicit recoverable analysis job for existing screened snapshots. [Syntax design](docs/SYNTAX.md), [ADR 0008](docs/decisions/0008-syntax.md), [API contracts](docs/API_CONTRACTS.md) and [testing](docs/TESTING.md) cover the worker, adapter rules, evidence model, schema, access controls, UI and verification. PostgreSQL stores reusable syntax units separately from each snapshot's graph. The browser provides symbol navigation, outlines, diagnostics, imports, cycle labels, graph controls and actual processing counts.
@@ -17,7 +35,7 @@ Implemented an explicit recoverable analysis job for existing screened snapshots
 
 Static resolution has explicit limits around dynamic loading, namespace packages, wildcard exports, shadowing and type dispatch. Text fallback has no syntax identity. The generated corpus supports controlled comparisons only. [Release risks](PLAN.md) retain the 55-request GitHub budget, limited public smoke evidence, independent reader review, historical storage management, earlier worker health timeout, hosted CI and full restoration checks. No external publication, deployment or model work occurred.
 
-**Next recommended phase** is Phase 5, search and evaluation baseline, pending approval.
+Phase 5 was subsequently authorized and is recorded above.
 
 ## Phase 3 — Safe incremental repository ingestion · 2026-12-13
 
