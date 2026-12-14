@@ -1,0 +1,17 @@
+{
+  "commit": "5387ae6a28fa6079a6f29ea3dbfa0929d326cb34",
+  "cancel_during": "generating",
+  "cancel_ack_ms": 206.8,
+  "cancel_result": null,
+  "outage_error": "model_unavailable",
+  "outage_attempts": 2,
+  "outage_elapsed_ms": 15366.02,
+  "outage_events": [
+    "model_unavailable",
+    "ok",
+    "model_unavailable"
+  ],
+  "restart_ready_ms": 50610.57,
+  "new_run": "answered",
+  "new_run_ms": 9031.13
+}

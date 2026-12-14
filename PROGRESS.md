@@ -2,7 +2,7 @@
 
 ## Phase 6 — In progress · 2026-12-14
 
-The [approved specification](docs/phases/PHASE_06.md) includes pasted issues and excludes PR review. Selected one 491,400,064-byte Qwen Coder 0.5B Q4_K_M artifact after checking the 3.76 GiB Docker VM. SHA-256 matched the upstream file. The locked backend image imports LangGraph 1.3.3. The first 16 focused tests passed with migrated PostgreSQL, including checkpoint fencing and private histories. A second development run retrieved the accepted refund expression correctly after an earlier miss. Guest checkout still drew a weak diagnosis. Held-out evaluation, outage testing, full regression and main upgrade remain to verify.
+The [approved specification](docs/phases/PHASE_06.md) includes pasted issues and excludes PR review. Selected one 491,400,064-byte Qwen Coder 0.5B Q4_K_M artifact after checking the 3.76 GiB Docker VM. SHA-256 matched the upstream file. The locked backend image imports LangGraph 1.3.3. The first 16 focused tests passed with migrated PostgreSQL, including checkpoint fencing and private histories. A second development run retrieved the accepted refund expression correctly after an earlier miss. Guest checkout still drew a weak diagnosis. [Held results](docs/AGENT_RESULTS.md) cover 36 runs and two security denials. All eight agent citations resolved, 5/8 automated checks passed, and the agent abstained on 4/4 negatives. The two generated issue reports were unreliable on source review. The isolated provider outage, cancellation and restart checks passed. The default suite passed 150 tests and three separate live-model tests passed. Browser and main checks remain pending.
 
 ## Phase 5 — Search and evaluation baseline · Completed locally 2026-12-14
 

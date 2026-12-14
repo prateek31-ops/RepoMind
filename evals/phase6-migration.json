@@ -1,0 +1,32 @@
+{
+  "before": "0007_embedding_attempts",
+  "after": "0008_assistant",
+  "compared": "sorted per-row JSONB digests excluding new assistant flag, before backup, after restore and after migration",
+  "matching_table_counts": {
+    "analyses": 108,
+    "audit_events": 1108,
+    "branches": 124,
+    "credentials": 6,
+    "dependency_edges": 54631,
+    "embeddings": 14282,
+    "graph_nodes": 27776,
+    "index_jobs": 373,
+    "job_attempts": 379,
+    "manifest_files": 8558,
+    "members": 141,
+    "repositories": 137,
+    "search_documents": 21017,
+    "search_indexes": 91,
+    "search_postings": 39903,
+    "sessions": 183,
+    "snapshot_changes": 8581,
+    "snapshots": 124,
+    "source_content": 6377,
+    "symbols": 14359,
+    "syntax_chunks": 17543,
+    "syntax_units": 6282,
+    "users": 179,
+    "worker_probes": 9
+  },
+  "legacy_jobs_with_assistant_true": 0
+}

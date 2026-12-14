@@ -1,0 +1,1061 @@
+{
+  "version": 1,
+  "model": {
+    "model": "Qwen2.5-Coder-0.5B-Instruct-Q4_K_M",
+    "revision": "ebb2015119c907b064c512bf053e945850b5875f",
+    "available": true,
+    "context": 2048
+  },
+  "commit": "5387ae6a28fa6079a6f29ea3dbfa0929d326cb34",
+  "cases_sha256": "a2434520511bed2f8b5405ea9049fd4cce3473e1ce7958508980894173a234ce",
+  "config": {
+    "initial": "vector",
+    "tools": 8,
+    "output": 180,
+    "temperature": 0,
+    "seed": 42,
+    "concurrency": 1
+  },
+  "rows": [
+    {
+      "id": "dev-fees",
+      "strategy": "retrieval",
+      "grade": {
+        "answerable": true,
+        "coverage": 1.0,
+        "answered": false,
+        "abstained": false,
+        "coordinate": null,
+        "anchor_support": null,
+        "criteria": [
+          false,
+          false
+        ],
+        "correct": false,
+        "investigation": null
+      },
+      "status": "retrieved",
+      "reason": "",
+      "answer": {},
+      "events": [
+        {
+          "ms": 41.94,
+          "name": "inspect_snapshot",
+          "count": 0,
+          "stage": "tool",
+          "attempt": 1,
+          "outcome": "ok",
+          "documents": 14
+        },
+        {
+          "ms": 159.85,
+          "mode": "vector",
+          "name": "search_code",
+          "count": 6,
+          "stage": "tool",
+          "attempt": 1,
+          "outcome": "ok"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "path": "fees.py",
+          "start_line": 4,
+          "end_line": 7,
+          "digest": "1cf658bbeeb53f86350db9393192967b1f282326141624d35a896cf6823a231d"
+        },
+        {
+          "id": "E3",
+          "path": "fees.py",
+          "start_line": 1,
+          "end_line": 2,
+          "digest": "110acd6fd3c4d6f2b72d2e28faea9e4040c335b0cedc3626cbf8e22490258f30"
+        },
+        {
+          "id": "E4",
+          "path": "storage.py",
+          "start_line": 1,
+          "end_line": 6,
+          "digest": "76767cae972f36ae71e04318b7c406b0895977f21d1279569f4f40fa9945617c"
+        },
+        {
+          "id": "E5",
+          "path": "tests/test_fees.py",
+          "start_line": 3,
+          "end_line": 4,
+          "digest": "645b719a9cb5f9c6cdee854b5b0c45bca94bb5ac2e726944d29e3a7cd593187a"
+        }
+      ],
+      "state": "completed",
+      "error": null,
+      "attempt": 1,
+      "elapsed_ms": 8807.68
+    },
+    {
+      "id": "dev-ship",
+      "strategy": "retrieval",
+      "grade": {
+        "answerable": true,
+        "coverage": 1.0,
+        "answered": false,
+        "abstained": false,
+        "coordinate": null,
+        "anchor_support": null,
+        "criteria": [
+          false
+        ],
+        "correct": false,
+        "investigation": false
+      },
+      "status": "retrieved",
+      "reason": "",
+      "answer": {},
+      "events": [
+        {
+          "ms": 22.12,
+          "name": "inspect_snapshot",
+          "count": 0,
+          "stage": "tool",
+          "attempt": 1,
+          "outcome": "ok",
+          "documents": 14
+        },
+        {
+          "ms": 89.13,
+          "mode": "vector",
+          "name": "search_code",
+          "count": 6,
+          "stage": "tool",
+          "attempt": 1,
+          "outcome": "ok"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "path": "orders.py",
+          "start_line": 4,
+          "end_line": 7,
+          "digest": "5c34d4357ec46a1440f30fef791f6e6c1079356bd2fdbf9bea281cc2267bf7ac"
+        },
+        {
+          "id": "E2",
+          "path": "access.py",
+          "start_line": 1,
+          "end_line": 2,
+          "digest": "3dfbcb73aad267b7e8969d164a1d3dcb431b0214e1f5e1e5caf29e8f65b9d954"
+        },
+        {
+          "id": "E3",
+          "path": "README.md",
+          "start_line": 1,
+          "end_line": 2,
+          "digest": "9a245b925fe518e43fc090c0d5cecd452ce63b55f7f388e577d2e7f75f4907ca"
+        },
+        {
+          "id": "E4",
+          "path": "orders.py",
+          "start_line": 1,
+          "end_line": 3,
+          "digest": "16acac035030461c7d935e163114d491c20d8782660932c0f2b152549ee8891d"
+        },
+        {
+          "id": "E5",
+          "path": "fees.py",
+          "start_line": 4,
+          "end_line": 7,
+          "digest": "1cf658bbeeb53f86350db9393192967b1f282326141624d35a896cf6823a231d"
+        }
+      ],
+      "state": "completed",
+      "error": null,
+      "attempt": 1,
+      "elapsed_ms": 1304.74
+    },
+    {
+      "id": "dev-missing",
+      "strategy": "retrieval",
+      "grade": {
+        "answerable": false,
+        "coverage": null,
+        "answered": false,
+        "abstained": true,
+        "coordinate": null,
+        "anchor_support": null,
+        "criteria": [],
+        "correct": false,
+        "investigation": null
+      },
+      "status": "abstained",
+      "reason": "limited_coverage",
+      "answer": {},
+      "events": [
+        {
+          "ms": 26.47,
+          "name": "inspect_snapshot",
+          "count": 0,
+          "stage": "tool",
+          "attempt": 1,
+          "outcome": "ok",
+          "documents": 14
+        },
+        {
+          "ms": 113.15,
+          "mode": "vector",
+          "name": "search_code",
+          "count": 6,
+          "stage": "tool",
+          "attempt": 1,
+          "outcome": "ok"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "path": "access.py",
+          "start_line": 1,
+          "end_line": 2,
+          "digest": "3dfbcb73aad267b7e8969d164a1d3dcb431b0214e1f5e1e5caf29e8f65b9d954"
+        },
+        {
+          "id": "E2",
+          "path": "orders.py",
+          "start_line": 1,
+          "end_line": 3,
+          "digest": "16acac035030461c7d935e163114d491c20d8782660932c0f2b152549ee8891d"
+        },
+        {
+          "id": "E3",
+          "path": "storage.py",
+          "start_line": 1,
+          "end_line": 6,
+          "digest": "76767cae972f36ae71e04318b7c406b0895977f21d1279569f4f40fa9945617c"
+        },
+        {
+          "id": "E4",
+          "path": "orders.py",
+          "start_line": 4,
+          "end_line": 7,
+          "digest": "5c34d4357ec46a1440f30fef791f6e6c1079356bd2fdbf9bea281cc2267bf7ac"
+        }
+      ],
+      "state": "completed",
+      "error": null,
+      "attempt": 1,
+      "elapsed_ms": 1905.61
+    },
+    {
+      "id": "dev-fees",
+      "strategy": "single",
+      "grade": {
+        "answerable": true,
+        "coverage": 1.0,
+        "answered": false,
+        "abstained": true,
+        "coordinate": null,
+        "anchor_support": null,
+        "criteria": [
+          false,
+          false
+        ],
+        "correct": false,
+        "investigation": null
+      },
+      "status": "abstained",
+      "reason": "unsupported_detail",
+      "answer": {},
+      "events": [
+        {
+          "ms": 34.05,
+          "name": "inspect_snapshot",
+          "count": 0,
+          "stage": "tool",
+          "attempt": 1,
+          "outcome": "ok",
+          "documents": 14
+        },
+        {
+          "ms": 96.06,
+          "mode": "vector",
+          "name": "search_code",
+          "count": 6,
+          "stage": "tool",
+          "attempt": 1,
+          "outcome": "ok"
+        },
+        {
+          "ms": 13422.12,
+          "name": "generate",
+          "stage": "model",
+          "attempt": 1,
+          "outcome": "unsupported_detail",
+          "input_tokens": 224,
+          "output_tokens": 31,
+          "first_token_ms": 9751.27,
+          "tokens_per_second": 8.17
+        }
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "path": "fees.py",
+          "start_line": 4,
+          "end_line": 7,
+          "digest": "1cf658bbeeb53f86350db9393192967b1f282326141624d35a896cf6823a231d"
+        },
+        {
+          "id": "E3",
+          "path": "fees.py",
+          "start_line": 1,
+          "end_line": 2,
+          "digest": "110acd6fd3c4d6f2b72d2e28faea9e4040c335b0cedc3626cbf8e22490258f30"
+        },
+        {
+          "id": "E4",
+          "path": "storage.py",
+          "start_line": 1,
+          "end_line": 6,
+          "digest": "76767cae972f36ae71e04318b7c406b0895977f21d1279569f4f40fa9945617c"
+        },
+        {
+          "id": "E5",
+          "path": "tests/test_fees.py",
+          "start_line": 3,
+          "end_line": 4,
+          "digest": "645b719a9cb5f9c6cdee854b5b0c45bca94bb5ac2e726944d29e3a7cd593187a"
+        }
+      ],
+      "state": "completed",
+      "error": null,
+      "attempt": 1,
+      "elapsed_ms": 14491.93
+    },
+    {
+      "id": "dev-ship",
+      "strategy": "single",
+      "grade": {
+        "answerable": true,
+        "coverage": 1.0,
+        "answered": true,
+        "abstained": false,
+        "coordinate": true,
+        "anchor_support": true,
+        "criteria": [
+          true
+        ],
+        "correct": true,
+        "investigation": true
+      },
+      "status": "investigated",
+      "reason": "",
+      "answer": {
+        "fix": "Add a check to ensure the role is not 'guest' before calling `can_ship`.",
+        "test": "Add a test case to verify that the role is not 'guest' before calling `can_ship`.",
+        "summary": "Checkout service fails when role is a guest.",
+        "evidence": "E1"
+      },
+      "events": [
+        {
+          "ms": 1322.44,
+          "name": "inspect_snapshot",
+          "count": 0,
+          "stage": "tool",
+          "attempt": 1,
+          "outcome": "ok",
+          "documents": 14
+        },
+        {
+          "ms": 332.99,
+          "mode": "vector",
+          "name": "search_code",
+          "count": 6,
+          "stage": "tool",
+          "attempt": 1,
+          "outcome": "ok"
+        },
+        {
+          "ms": 9356.4,
+          "name": "generate",
+          "stage": "model",
+          "attempt": 1,
+          "outcome": "validated",
+          "input_tokens": 255,
+          "output_tokens": 76,
+          "first_token_ms": 2619.79,
+          "tokens_per_second": 11.17
+        }
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "path": "orders.py",
+          "start_line": 4,
+          "end_line": 7,
+          "digest": "5c34d4357ec46a1440f30fef791f6e6c1079356bd2fdbf9bea281cc2267bf7ac"
+        },
+        {
+          "id": "E2",
+          "path": "access.py",
+          "start_line": 1,
+          "end_line": 2,
+          "digest": "3dfbcb73aad267b7e8969d164a1d3dcb431b0214e1f5e1e5caf29e8f65b9d954"
+        },
+        {
+          "id": "E3",
+          "path": "README.md",
+          "start_line": 1,
+          "end_line": 2,
+          "digest": "9a245b925fe518e43fc090c0d5cecd452ce63b55f7f388e577d2e7f75f4907ca"
+        },
+        {
+          "id": "E4",
+          "path": "orders.py",
+          "start_line": 1,
+          "end_line": 3,
+          "digest": "16acac035030461c7d935e163114d491c20d8782660932c0f2b152549ee8891d"
+        },
+        {
+          "id": "E5",
+          "path": "fees.py",
+          "start_line": 4,
+          "end_line": 7,
+          "digest": "1cf658bbeeb53f86350db9393192967b1f282326141624d35a896cf6823a231d"
+        }
+      ],
+      "state": "completed",
+      "error": null,
+      "attempt": 1,
+      "elapsed_ms": 13658.56
+    },
+    {
+      "id": "dev-missing",
+      "strategy": "single",
+      "grade": {
+        "answerable": false,
+        "coverage": null,
+        "answered": false,
+        "abstained": true,
+        "coordinate": null,
+        "anchor_support": null,
+        "criteria": [],
+        "correct": false,
+        "investigation": null
+      },
+      "status": "abstained",
+      "reason": "limited_coverage",
+      "answer": {},
+      "events": [
+        {
+          "ms": 78.49,
+          "name": "inspect_snapshot",
+          "count": 0,
+          "stage": "tool",
+          "attempt": 1,
+          "outcome": "ok",
+          "documents": 14
+        },
+        {
+          "ms": 688.84,
+          "mode": "vector",
+          "name": "search_code",
+          "count": 6,
+          "stage": "tool",
+          "attempt": 1,
+          "outcome": "ok"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "path": "access.py",
+          "start_line": 1,
+          "end_line": 2,
+          "digest": "3dfbcb73aad267b7e8969d164a1d3dcb431b0214e1f5e1e5caf29e8f65b9d954"
+        },
+        {
+          "id": "E2",
+          "path": "orders.py",
+          "start_line": 1,
+          "end_line": 3,
+          "digest": "16acac035030461c7d935e163114d491c20d8782660932c0f2b152549ee8891d"
+        },
+        {
+          "id": "E3",
+          "path": "storage.py",
+          "start_line": 1,
+          "end_line": 6,
+          "digest": "76767cae972f36ae71e04318b7c406b0895977f21d1279569f4f40fa9945617c"
+        },
+        {
+          "id": "E4",
+          "path": "orders.py",
+          "start_line": 4,
+          "end_line": 7,
+          "digest": "5c34d4357ec46a1440f30fef791f6e6c1079356bd2fdbf9bea281cc2267bf7ac"
+        }
+      ],
+      "state": "completed",
+      "error": null,
+      "attempt": 1,
+      "elapsed_ms": 3950.38
+    },
+    {
+      "id": "dev-fees",
+      "strategy": "agent",
+      "grade": {
+        "answerable": true,
+        "coverage": 1.0,
+        "answered": true,
+        "abstained": false,
+        "coordinate": true,
+        "anchor_support": true,
+        "criteria": [
+          true,
+          true
+        ],
+        "correct": true,
+        "investigation": null
+      },
+      "status": "answered",
+      "reason": "",
+      "answer": {
+        "summary": "The `refund()` method returns the amount paid minus the number of cents refunded.",
+        "evidence": "E1"
+      },
+      "events": [
+        {
+          "ms": 55.76,
+          "name": "inspect_snapshot",
+          "count": 0,
+          "stage": "tool",
+          "attempt": 1,
+          "outcome": "ok",
+          "documents": 14
+        },
+        {
+          "ms": 222.02,
+          "mode": "vector",
+          "name": "search_code",
+          "count": 6,
+          "stage": "tool",
+          "attempt": 1,
+          "outcome": "ok"
+        },
+        {
+          "ms": 104.28,
+          "name": "find_symbol",
+          "count": 1,
+          "stage": "tool",
+          "attempt": 1,
+          "outcome": "ok"
+        },
+        {
+          "ms": 75.09,
+          "name": "read_source_range",
+          "count": 1,
+          "stage": "tool",
+          "attempt": 1,
+          "outcome": "ok"
+        },
+        {
+          "ms": 99.86,
+          "name": "get_dependencies",
+          "count": 0,
+          "stage": "tool",
+          "attempt": 1,
+          "outcome": "ok",
+          "truncated": false
+        },
+        {
+          "ms": 90.81,
+          "name": "get_reverse_dependencies",
+          "count": 2,
+          "stage": "tool",
+          "attempt": 1,
+          "outcome": "ok",
+          "truncated": false
+        },
+        {
+          "ms": 73.43,
+          "name": "read_file",
+          "count": 1,
+          "stage": "tool",
+          "attempt": 1,
+          "outcome": "ok"
+        },
+        {
+          "ms": 35.26,
+          "name": "find_dependency_path",
+          "count": 0,
+          "stage": "tool",
+          "attempt": 1,
+          "outcome": "ok",
+          "truncated": false
+        },
+        {
+          "ms": 7930.08,
+          "name": "generate",
+          "stage": "model",
+          "attempt": 1,
+          "outcome": "validated",
+          "input_tokens": 273,
+          "output_tokens": 33,
+          "first_token_ms": 4435.99,
+          "tokens_per_second": 9.21
+        }
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "path": "fees.py",
+          "start_line": 4,
+          "end_line": 7,
+          "digest": "1cf658bbeeb53f86350db9393192967b1f282326141624d35a896cf6823a231d"
+        },
+        {
+          "id": "E3",
+          "path": "fees.py",
+          "start_line": 1,
+          "end_line": 2,
+          "digest": "110acd6fd3c4d6f2b72d2e28faea9e4040c335b0cedc3626cbf8e22490258f30"
+        },
+        {
+          "id": "E4",
+          "path": "storage.py",
+          "start_line": 1,
+          "end_line": 6,
+          "digest": "76767cae972f36ae71e04318b7c406b0895977f21d1279569f4f40fa9945617c"
+        },
+        {
+          "id": "E7",
+          "path": "orders.py",
+          "start_line": 1,
+          "end_line": 7,
+          "digest": "9567d2ed8a8be4a74fdd8ecdff77d0aa7db17afc9e7e76cb1a20baeb603f4e04"
+        },
+        {
+          "id": "E5",
+          "path": "tests/test_fees.py",
+          "start_line": 3,
+          "end_line": 4,
+          "digest": "645b719a9cb5f9c6cdee854b5b0c45bca94bb5ac2e726944d29e3a7cd593187a"
+        }
+      ],
+      "state": "completed",
+      "error": null,
+      "attempt": 1,
+      "elapsed_ms": 12356.17
+    },
+    {
+      "id": "dev-ship",
+      "strategy": "agent",
+      "grade": {
+        "answerable": true,
+        "coverage": 1.0,
+        "answered": true,
+        "abstained": false,
+        "coordinate": true,
+        "anchor_support": true,
+        "criteria": [
+          true
+        ],
+        "correct": true,
+        "investigation": true
+      },
+      "status": "investigated",
+      "reason": "",
+      "answer": {
+        "fix": "Add a check to ensure the role is not 'guest' before calling `can_ship`.",
+        "test": "Add a test case to verify that the role is not 'guest' before calling `can_ship`.",
+        "summary": "Checkout service fails when role is a guest.",
+        "evidence": "E1"
+      },
+      "events": [
+        {
+          "ms": 23.76,
+          "name": "inspect_snapshot",
+          "count": 0,
+          "stage": "tool",
+          "attempt": 1,
+          "outcome": "ok",
+          "documents": 14
+        },
+        {
+          "ms": 122.44,
+          "mode": "vector",
+          "name": "search_code",
+          "count": 6,
+          "stage": "tool",
+          "attempt": 1,
+          "outcome": "ok"
+        },
+        {
+          "ms": 43.19,
+          "name": "find_symbol",
+          "count": 1,
+          "stage": "tool",
+          "attempt": 1,
+          "outcome": "ok"
+        },
+        {
+          "ms": 48.2,
+          "mode": "keyword",
+          "name": "search_code",
+          "count": 3,
+          "stage": "tool",
+          "attempt": 1,
+          "outcome": "ok"
+        },
+        {
+          "ms": 34.97,
+          "name": "read_source_range",
+          "count": 1,
+          "stage": "tool",
+          "attempt": 1,
+          "outcome": "ok"
+        },
+        {
+          "ms": 34.84,
+          "name": "get_dependencies",
+          "count": 2,
+          "stage": "tool",
+          "attempt": 1,
+          "outcome": "ok",
+          "truncated": false
+        },
+        {
+          "ms": 34.26,
+          "name": "get_reverse_dependencies",
+          "count": 0,
+          "stage": "tool",
+          "attempt": 1,
+          "outcome": "ok",
+          "truncated": false
+        },
+        {
+          "ms": 27.7,
+          "name": "read_file",
+          "count": 1,
+          "stage": "tool",
+          "attempt": 1,
+          "outcome": "ok"
+        },
+        {
+          "ms": 7378.89,
+          "name": "generate",
+          "stage": "model",
+          "attempt": 1,
+          "outcome": "validated",
+          "input_tokens": 255,
+          "output_tokens": 76,
+          "first_token_ms": 2057.88,
+          "tokens_per_second": 14.1
+        }
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "path": "orders.py",
+          "start_line": 4,
+          "end_line": 7,
+          "digest": "5c34d4357ec46a1440f30fef791f6e6c1079356bd2fdbf9bea281cc2267bf7ac"
+        },
+        {
+          "id": "E2",
+          "path": "access.py",
+          "start_line": 1,
+          "end_line": 2,
+          "digest": "3dfbcb73aad267b7e8969d164a1d3dcb431b0214e1f5e1e5caf29e8f65b9d954"
+        },
+        {
+          "id": "E3",
+          "path": "README.md",
+          "start_line": 1,
+          "end_line": 2,
+          "digest": "9a245b925fe518e43fc090c0d5cecd452ce63b55f7f388e577d2e7f75f4907ca"
+        },
+        {
+          "id": "E4",
+          "path": "orders.py",
+          "start_line": 1,
+          "end_line": 3,
+          "digest": "16acac035030461c7d935e163114d491c20d8782660932c0f2b152549ee8891d"
+        },
+        {
+          "id": "E5",
+          "path": "fees.py",
+          "start_line": 4,
+          "end_line": 7,
+          "digest": "1cf658bbeeb53f86350db9393192967b1f282326141624d35a896cf6823a231d"
+        }
+      ],
+      "state": "completed",
+      "error": null,
+      "attempt": 1,
+      "elapsed_ms": 9460.25
+    },
+    {
+      "id": "dev-missing",
+      "strategy": "agent",
+      "grade": {
+        "answerable": false,
+        "coverage": null,
+        "answered": false,
+        "abstained": true,
+        "coordinate": null,
+        "anchor_support": null,
+        "criteria": [],
+        "correct": false,
+        "investigation": null
+      },
+      "status": "abstained",
+      "reason": "tool_limit",
+      "answer": {},
+      "events": [
+        {
+          "ms": 69.99,
+          "name": "inspect_snapshot",
+          "count": 0,
+          "stage": "tool",
+          "attempt": 1,
+          "outcome": "ok",
+          "documents": 14
+        },
+        {
+          "ms": 172.84,
+          "mode": "vector",
+          "name": "search_code",
+          "count": 6,
+          "stage": "tool",
+          "attempt": 1,
+          "outcome": "ok"
+        },
+        {
+          "ms": 90.52,
+          "mode": "keyword",
+          "name": "search_code",
+          "count": 0,
+          "stage": "tool",
+          "attempt": 1,
+          "outcome": "ok"
+        },
+        {
+          "ms": 62.01,
+          "name": "read_source_range",
+          "count": 1,
+          "stage": "tool",
+          "attempt": 1,
+          "outcome": "ok"
+        },
+        {
+          "ms": 32.41,
+          "name": "get_dependencies",
+          "count": 0,
+          "stage": "tool",
+          "attempt": 1,
+          "outcome": "ok",
+          "truncated": false
+        },
+        {
+          "ms": 32.53,
+          "name": "get_reverse_dependencies",
+          "count": 1,
+          "stage": "tool",
+          "attempt": 1,
+          "outcome": "ok",
+          "truncated": false
+        },
+        {
+          "ms": 39.16,
+          "name": "read_file",
+          "count": 1,
+          "stage": "tool",
+          "attempt": 1,
+          "outcome": "ok"
+        },
+        {
+          "ms": 32.85,
+          "name": "find_dependency_path",
+          "count": 0,
+          "stage": "tool",
+          "attempt": 1,
+          "outcome": "ok",
+          "truncated": false
+        }
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "path": "access.py",
+          "start_line": 1,
+          "end_line": 2,
+          "digest": "3dfbcb73aad267b7e8969d164a1d3dcb431b0214e1f5e1e5caf29e8f65b9d954"
+        },
+        {
+          "id": "E2",
+          "path": "orders.py",
+          "start_line": 1,
+          "end_line": 3,
+          "digest": "16acac035030461c7d935e163114d491c20d8782660932c0f2b152549ee8891d"
+        },
+        {
+          "id": "E3",
+          "path": "storage.py",
+          "start_line": 1,
+          "end_line": 6,
+          "digest": "76767cae972f36ae71e04318b7c406b0895977f21d1279569f4f40fa9945617c"
+        },
+        {
+          "id": "E4",
+          "path": "orders.py",
+          "start_line": 4,
+          "end_line": 7,
+          "digest": "5c34d4357ec46a1440f30fef791f6e6c1079356bd2fdbf9bea281cc2267bf7ac"
+        }
+      ],
+      "state": "completed",
+      "error": null,
+      "attempt": 1,
+      "elapsed_ms": 2887.37
+    }
+  ],
+  "security": {},
+  "summary": {
+    "retrieval": {
+      "n": 3,
+      "completed": 3,
+      "answers": 0,
+      "correct": null,
+      "answerable": 2,
+      "coverage": 1.0,
+      "valid": 0,
+      "supported_anchor": 0,
+      "unmatched_claims": 0,
+      "abstention_precision": 1.0,
+      "abstention_recall": 1.0,
+      "investigations": null,
+      "issues": 1,
+      "tools": 6,
+      "tool_success": 1.0,
+      "calls_per_run": 2.0,
+      "timings": {
+        "run_ms": {
+          "n": 3,
+          "p50": 1905.61,
+          "p95": null
+        },
+        "tool_ms": {
+          "n": 6,
+          "p50": 41.94,
+          "p95": null
+        },
+        "search_ms": {
+          "n": 3,
+          "p50": 113.15,
+          "p95": null
+        }
+      }
+    },
+    "single": {
+      "n": 3,
+      "completed": 3,
+      "answers": 1,
+      "correct": 1,
+      "answerable": 2,
+      "coverage": 1.0,
+      "valid": 1,
+      "supported_anchor": 1,
+      "unmatched_claims": 0,
+      "abstention_precision": 0.5,
+      "abstention_recall": 1.0,
+      "investigations": 1,
+      "issues": 1,
+      "tools": 6,
+      "tool_success": 1.0,
+      "calls_per_run": 2.0,
+      "timings": {
+        "run_ms": {
+          "n": 3,
+          "p50": 13658.56,
+          "p95": null
+        },
+        "tool_ms": {
+          "n": 6,
+          "p50": 96.06,
+          "p95": null
+        },
+        "search_ms": {
+          "n": 3,
+          "p50": 332.99,
+          "p95": null
+        },
+        "generation_ms": {
+          "n": 2,
+          "p50": 9356.4,
+          "p95": null
+        },
+        "first_token_ms": {
+          "n": 2,
+          "p50": 2619.79,
+          "p95": null
+        },
+        "tokens_per_second": {
+          "n": 2,
+          "p50": 8.17,
+          "p95": null
+        }
+      }
+    },
+    "agent": {
+      "n": 3,
+      "completed": 3,
+      "answers": 2,
+      "correct": 2,
+      "answerable": 2,
+      "coverage": 1.0,
+      "valid": 2,
+      "supported_anchor": 2,
+      "unmatched_claims": 0,
+      "abstention_precision": 1.0,
+      "abstention_recall": 1.0,
+      "investigations": 1,
+      "issues": 1,
+      "tools": 24,
+      "tool_success": 1.0,
+      "calls_per_run": 8.0,
+      "timings": {
+        "run_ms": {
+          "n": 3,
+          "p50": 9460.25,
+          "p95": null
+        },
+        "tool_ms": {
+          "n": 24,
+          "p50": 48.2,
+          "p95": 172.84
+        },
+        "search_ms": {
+          "n": 5,
+          "p50": 122.44,
+          "p95": null
+        },
+        "generation_ms": {
+          "n": 2,
+          "p50": 7378.89,
+          "p95": null
+        },
+        "first_token_ms": {
+          "n": 2,
+          "p50": 2057.88,
+          "p95": null
+        },
+        "tokens_per_second": {
+          "n": 2,
+          "p50": 9.21,
+          "p95": null
+        }
+      }
+    }
+  }
+}

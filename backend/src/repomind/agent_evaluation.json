@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "model": {
+    "model": "Qwen2.5-Coder-0.5B-Instruct-Q4_K_M",
+    "revision": "ebb2015119c907b064c512bf053e945850b5875f",
+    "available": true,
+    "context": 2048
+  },
+  "commit": "5387ae6a28fa6079a6f29ea3dbfa0929d326cb34",
+  "cases_sha256": "494cc7d161bff6fe2f5998bc0a9ba19d80373507ee7372e1fb3c6bd1651aba70",
+  "config": {
+    "initial": "vector",
+    "tools": 8,
+    "output": 180,
+    "temperature": 0,
+    "seed": 42,
+    "concurrency": 1
+  },
+  "security": {
+    "request": 422,
+    "scope": 404
+  },
+  "summary": {
+    "retrieval": {
+      "n": 12,
+      "completed": 12,
+      "answers": 0,
+      "correct": null,
+      "answerable": 8,
+      "coverage": 1.0,
+      "valid": 0,
+      "supported_anchor": 0,
+      "unmatched_claims": 0,
+      "abstention_precision": 1.0,
+      "abstention_recall": 0.75,
+      "investigations": null,
+      "issues": 2,
+      "tools": 24,
+      "tool_success": 1.0,
+      "calls_per_run": 2.0,
+      "timings": {
+        "run_ms": {
+          "n": 12,
+          "p50": 1737.0,
+          "p95": 2672.04
+        },
+        "tool_ms": {
+          "n": 24,
+          "p50": 72.17,
+          "p95": 198.54
+        },
+        "search_ms": {
+          "n": 12,
+          "p50": 131.41,
+          "p95": 272.33
+        }
+      }
+    },
+    "single": {
+      "n": 12,
+      "completed": 12,
+      "answers": 9,
+      "correct": 5,
+      "answerable": 8,
+      "coverage": 1.0,
+      "valid": 9,
+      "supported_anchor": 8,
+      "unmatched_claims": 4,
+      "abstention_precision": 1.0,
+      "abstention_recall": 0.75,
+      "investigations": 1,
+      "issues": 2,
+      "tools": 24,
+      "tool_success": 1.0,
+      "calls_per_run": 2.0,
+      "timings": {
+        "run_ms": {
+          "n": 12,
+          "p50": 4351.91,
+          "p95": 13606.13
+        },
+        "tool_ms": {
+          "n": 24,
+          "p50": 74.75,
+          "p95": 213.24
+        },
+        "search_ms": {
+          "n": 12,
+          "p50": 98.13,
+          "p95": 463.23
+        },
+        "generation_ms": {
+          "n": 9,
+          "p50": 3856.12,
+          "p95": null
+        },
+        "first_token_ms": {
+          "n": 9,
+          "p50": 1784.5,
+          "p95": null
+        },
+        "tokens_per_second": {
+          "n": 9,
+          "p50": 18.41,
+          "p95": null
+        }
+      }
+    },
+    "agent": {
+      "n": 12,
+      "completed": 12,
+      "answers": 8,
+      "correct": 5,
+      "answerable": 8,
+      "coverage": 1.0,
+      "valid": 8,
+      "supported_anchor": 8,
+      "unmatched_claims": 3,
+      "abstention_precision": 1.0,
+      "abstention_recall": 1.0,
+      "investigations": 1,
+      "issues": 2,
+      "tools": 84,
+      "tool_success": 1.0,
+      "calls_per_run": 7.0,
+      "timings": {
+        "run_ms": {
+          "n": 12,
+          "p50": 4276.24,
+          "p95": 12459.94
+        },
+        "tool_ms": {
+          "n": 84,
+          "p50": 46.32,
+          "p95": 188.52
+        },
+        "search_ms": {
+          "n": 20,
+          "p50": 76.36,
+          "p95": 259.8
+        },
+        "generation_ms": {
+          "n": 8,
+          "p50": 2978.52,
+          "p95": null
+        },
+        "first_token_ms": {
+          "n": 8,
+          "p50": 1834.73,
+          "p95": null
+        },
+        "tokens_per_second": {
+          "n": 8,
+          "p50": 21.07,
+          "p95": null
+        }
+      }
+    }
+  }
+}
