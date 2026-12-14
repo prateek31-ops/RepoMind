@@ -272,6 +272,7 @@ class Job(Base):
     repo_id: Mapped[UUID] = mapped_column(ForeignKey("repositories.id"))
     actor_id: Mapped[UUID] = mapped_column(ForeignKey("users.id"))
     command: Mapped[UUID]
+    assistant: Mapped[bool] = mapped_column(default=False, server_default=text("false"))
     target_id: Mapped[UUID | None]
     search_analysis_id: Mapped[UUID | None]
     search_kind: Mapped[str | None] = mapped_column(String(12))

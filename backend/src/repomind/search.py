@@ -29,6 +29,7 @@ from repomind.ranking import LEXICAL
 from repomind.repositories import access
 from repomind.retrieval import Mode, Query, elapsed, retrieve
 from repomind.screening import sensitive
+from repomind.search_store import SearchIndex
 from repomind.security import DB, Actor, bind, config, current
 from repomind.sources import Failure
 from repomind.syntax import Record
@@ -125,6 +126,20 @@ def evaluation(repo: Repo) -> Record:
     return result
 
 
+def query_vector(index: SearchIndex, model: Provider, query: str) -> list[float]:
+    if index.configuration.get("lexical") != LEXICAL:
+        raise Failure("index_revision")
+    if not index.stats["semantic"]:
+        raise Failure("lexical_only")
+    limit = index.configuration["limit"]
+    profile = configuration(index.configuration["preprocessing"], limit, model.revision)
+    if fingerprint(profile) != index.profile:
+        raise Failure("model_revision")
+    check_inputs([query])
+    result: list[float] = checked(model.encode([query], limit), 1).rows[0]["value"]
+    return result
+
+
 def run_search(
     repo_id: UUID,
     request: Request,
@@ -170,16 +185,7 @@ def run_search(
     stage = monotonic()
     if mode != "keyword":
         try:
-            if not index.stats["semantic"]:
-                raise Failure("lexical_only")
-            limit = index.configuration["limit"]
-            profile = configuration(
-                index.configuration["preprocessing"], limit, model.revision
-            )
-            if fingerprint(profile) != index.profile:
-                raise Failure("model_revision")
-            check_inputs([q.query])
-            vector = checked(model.encode([q.query], limit), 1).rows[0]["value"]
+            vector = query_vector(index, model, q.query)
         except Failure as err:
             if not q.fallback:
                 raise HTTPException(409) from err

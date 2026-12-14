@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session
 
 from repomind.database import WorkerProbe
 
-REVISION = "0007_embedding_attempts"
+REVISION = "0008_assistant"
 
 
 class ProbeStatus(BaseModel):

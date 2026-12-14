@@ -185,6 +185,8 @@ services:
 
   worker:
     <<: *runtime
+    # Leave room for the LangGraph imports and a concurrent Celery health probe.
+    mem_limit: 384m
     cpus: 1.0
     tmpfs: ["/tmp:size=${RM_TEMP_MIB:-16}m,noexec,nosuid,nodev"]
     command: [celery, -A, repomind.worker:app, worker, --loglevel=INFO, --without-gossip, --without-mingle]

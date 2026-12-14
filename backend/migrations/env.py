@@ -1,6 +1,6 @@
 from alembic import context
 
-from repomind import models, search_store, syntax_store  # noqa: F401
+from repomind import ai_store, models, search_store, syntax_store  # noqa: F401
 from repomind.config import DatabaseSettings
 from repomind.database import Base, open_engine
 

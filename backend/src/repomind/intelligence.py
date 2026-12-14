@@ -19,6 +19,7 @@ from repomind.browsing import (
     history,
     submit,
 )
+from repomind.config import Settings
 from repomind.dependencies import IMPORTS
 from repomind.models import File, Job, Snapshot
 from repomind.security import DB, Actor, config
@@ -71,6 +72,7 @@ def status(db: DB, repo: Repo, record: Pinned) -> Record:
             Job.repo_id == repo.id,
             Job.target_id == record.id,
             Job.search_analysis_id.is_(None),
+            Job.assistant.is_(False),
         )
         .order_by(Job.generation.desc())
         .limit(1)
@@ -399,7 +401,7 @@ Kind = Literal[
 
 
 def traverse(
-    request: Request,
+    cfg: Settings,
     db: DB,
     record: Snapshot,
     run: Analysis,
@@ -411,7 +413,6 @@ def traverse(
     dfs: bool = False,
     target: UUID | None = None,
 ) -> Record:
-    cfg = config(request)
     if depth > cfg.graph_depth or limit > cfg.graph_limit:
         raise HTTPException(422)
     requested = {node, target} if target else {node}
@@ -482,7 +483,16 @@ def graph(
     order: Literal["bfs", "dfs"] = "bfs",
 ) -> Record:
     return traverse(
-        request, db, record, run, node, direction, kind, depth, limit, order == "dfs"
+        config(request),
+        db,
+        record,
+        run,
+        node,
+        direction,
+        kind,
+        depth,
+        limit,
+        order == "dfs",
     )
 
 
@@ -500,5 +510,14 @@ def route(
     limit: int = Query(40, ge=1),
 ) -> Record:
     return traverse(
-        request, db, record, run, node, direction, kind, depth, limit, target=target
+        config(request),
+        db,
+        record,
+        run,
+        node,
+        direction,
+        kind,
+        depth,
+        limit,
+        target=target,
     )

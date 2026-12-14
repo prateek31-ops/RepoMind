@@ -95,8 +95,8 @@ def generate(folder: Path, count: int = 0, packed: bool = False) -> None:
         )
         return key
 
-    if folder.name == "portal":
-        source = Path(__file__).resolve().parents[1] / "evals" / "portal.json"
+    if folder.name in ("portal", "agentlab"):
+        source = Path(__file__).resolve().parents[1] / "evals" / (folder.name + ".json")
         commit(
             "main",
             {
@@ -202,6 +202,7 @@ if __name__ == "__main__":
         ("medium", 1000),
         ("project", 0),
         ("portal", 0),
+        ("agentlab", 0),
         ("atlas20", 20),
         ("atlas200", 200),
         ("atlas20edit", 20),

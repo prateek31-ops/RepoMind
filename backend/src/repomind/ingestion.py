@@ -139,7 +139,9 @@ def claim(
         job.lease_until = now() + timedelta(seconds=LEASE)
         job.due = job.lease_until
         job.state = (
-            "indexing"
+            "planning"
+            if job.assistant
+            else "indexing"
             if job.search_analysis_id
             else "parsing"
             if job.target_id
@@ -374,7 +376,11 @@ def execute(engine: Engine, cfg: Settings, identifier: UUID) -> None:
             return
         job, repo = claimed
         try:
-            if job.search_analysis_id:
+            if job.assistant:
+                from repomind.agent import execute_agent
+
+                execute_agent(engine, cfg, job)
+            elif job.search_analysis_id:
                 from repomind.indexing import build_index
 
                 build_index(engine, cfg, job)

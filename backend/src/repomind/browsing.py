@@ -9,6 +9,7 @@ from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request, R
 from pydantic import BaseModel, ConfigDict, Field, computed_field, field_validator
 from sqlalchemy import func, select
 
+from repomind.config import Settings
 from repomind.ingestion import finish, now
 from repomind.models import (
     Attempt,
@@ -116,7 +117,9 @@ def page[T](items: list[T], window: Window) -> Page[T]:
 
 
 def find_job(db: DB, repo: Repository, identifier: UUID, lock: bool = False) -> Job:
-    stmt = select(Job).where(Job.repo_id == repo.id, Job.id == identifier)
+    stmt = select(Job).where(
+        Job.repo_id == repo.id, Job.id == identifier, Job.assistant.is_(False)
+    )
     job = db.scalar(stmt.with_for_update() if lock else stmt)
     if not job:
         raise HTTPException(404)
@@ -148,7 +151,7 @@ def submit(
         )
     )
     if job:
-        if job.request_digest != fingerprint:
+        if job.assistant or job.request_digest != fingerprint:
             raise HTTPException(409)
     else:
         if retry:
@@ -180,6 +183,7 @@ def submit(
                 .where(
                     Job.repo_id == repo.id,
                     Job.created_at > now() - timedelta(hours=1),
+                    Job.assistant.is_(False),
                     Job.target_id.is_not(None) if target else Job.target_id.is_(None),
                     Job.search_analysis_id.is_not(None)
                     if analysis_id
@@ -470,6 +474,17 @@ def content(
     offset: int = Query(0, ge=0, le=1 << 20),
     line: int | None = Query(None, ge=1, le=1 << 20),
 ) -> Source:
+    return read_content(config(request), db, record, file_id, offset, line)
+
+
+def read_content(
+    cfg: Settings,
+    db: DB,
+    record: Snapshot,
+    file_id: UUID,
+    offset: int,
+    line: int | None,
+) -> Source:
     row = db.execute(
         select(File.path, Content.data)
         .join(
@@ -492,7 +507,7 @@ def content(
     if offset > len(data) or (offset < len(data) and data[offset] & 192 == 128):
         raise HTTPException(422)
     # Leave room for UTF-8 path and metadata plus worst-case escapes in screened text.
-    end = min(len(data), offset + (config(request).response_bytes - 3072) // 2)
+    end = min(len(data), offset + (cfg.response_bytes - 3072) // 2)
     while end < len(data) and data[end] & 192 == 128:
         end -= 1
     if end < len(data):

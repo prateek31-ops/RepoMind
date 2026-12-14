@@ -26,6 +26,13 @@ class DatabaseSettings(BaseSettings):
 
 
 class Settings(DatabaseSettings):
+    ai_seconds: int = Field(105, ge=5, le=155)
+    ai_tools: int = Field(8, ge=1, le=10)
+    ai_timeout: int = Field(35, ge=1, le=38)
+    external_url: HttpUrl | None = None
+    external_model: str = Field("", max_length=100)
+    external_key: SecretStr | None = None
+    external_repositories: list[str] = Field(default_factory=list)
     embed_batch: int = Field(8, ge=1, le=32)
     embed_tokens: int = Field(256, ge=32, le=256)
     embed_timeout: int = Field(12, ge=1, le=25)

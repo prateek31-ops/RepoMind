@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "source": "agentlab",
+  "commit": "5387ae6a28fa6079a6f29ea3dbfa0929d326cb34",
+  "cases": [
+    {
+      "id": "dev-fees",
+      "category": "direct",
+      "question": "What does refund() return for an accepted refund?",
+      "anchors": [
+        [
+          "fees.py",
+          7
+        ]
+      ],
+      "criteria": [
+        "paid",
+        "cents"
+      ],
+      "error": ""
+    },
+    {
+      "id": "dev-ship",
+      "category": "investigate",
+      "question": "checkout() fails when role is a guest.",
+      "anchors": [
+        [
+          "orders.py",
+          5
+        ]
+      ],
+      "criteria": [
+        "permission|role|can_ship"
+      ],
+      "error": ""
+    },
+    {
+      "id": "dev-missing",
+      "category": "unanswerable",
+      "question": "Who manages offshore leases?",
+      "anchors": [],
+      "criteria": [],
+      "error": ""
+    }
+  ]
+}

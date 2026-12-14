@@ -2,10 +2,10 @@
 services:
   api:
     environment:
-      RM_LOCAL_SOURCES: '["sample","packed","small","medium","project","atlas20","atlas200","atlas20edit","atlas200edit","portal"]'
+      RM_LOCAL_SOURCES: '["sample","packed","small","medium","project","atlas20","atlas200","atlas20edit","atlas200edit","portal","agentlab"]'
   worker:
     environment:
-      RM_LOCAL_GRANTS: '{"sample":["*"],"packed":["*"],"small":["*"],"medium":["*"],"project":["*"],"atlas20":["*"],"atlas200":["*"],"atlas20edit":["*"],"atlas200edit":["*"],"portal":["*"]}'
+      RM_LOCAL_GRANTS: '{"sample":["*"],"packed":["*"],"small":["*"],"medium":["*"],"project":["*"],"atlas20":["*"],"atlas200":["*"],"atlas20edit":["*"],"atlas200edit":["*"],"portal":["*"],"agentlab":["*"]}'
     volumes:
       - ./.local/phase3:/sources:ro
   test:
