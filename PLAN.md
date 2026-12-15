@@ -59,9 +59,9 @@ The [approved specification](docs/phases/PHASE_06.md) brings pasted issue invest
 
 See [implemented workflow](docs/ASSISTANT.md) and [evaluation](docs/AGENT_RESULTS.md). Stop at Phase 6 pending explicit approval.
 
-## Phase 7 — Issue integration and impact
+## Phase 7 — Change impact and read-only review
 
-- Extend pasted issue investigation to public GitHub issues. Return ranked hypotheses, possible fixes, uncertainty and supporting code. Visualize dependency paths to affected files, functions, modules and tests with React Flow.
+- The [approved brief](docs/phases/PHASE_07.md) moves read-only review here. Compare analyzed snapshots or a pasted patch, explain impact paths and evaluate evidence-backed findings. Live GitHub integration stays deferred.
 - Use labeled examples with cycles, absent tests and misleading issue instructions. Every impact item exposes a path or labeled heuristic. Unknown causes remain uncertain. Enforce traversal bounds and accessible list navigation.
 
 ## Phase 8 — Pull request review

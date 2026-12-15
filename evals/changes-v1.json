@@ -1,0 +1,223 @@
+{
+ "version": 1,
+ "sets": [
+  {
+   "source": "portal",
+   "branch": "main",
+   "commit": "edff97bdc670d6c37a7d342dee3f8311348d5954",
+   "cases": [
+    {
+     "id": "expiry boundary",
+     "path": "accounts/sessions.py",
+     "old": "if now >= session['expires']:",
+     "new": "if now > session['expires']:",
+     "impact": [
+      "accounts/login.py",
+      "billing/checkout.py"
+     ],
+     "expected": [
+      "validation",
+      "missing_tests"
+     ],
+     "harmless": false
+    },
+    {
+     "id": "different exception",
+     "path": "accounts/reset.py",
+     "old": "raise ValueError('invalid link')",
+     "new": "raise RuntimeError('invalid link')",
+     "impact": [],
+     "expected": [
+      "exception",
+      "missing_tests"
+     ],
+     "harmless": false
+    },
+    {
+     "id": "lost inventory guard",
+     "path": "data/catalog.py",
+     "old": "        if qty <= 0 or self.entries.get(sku, 0) < qty:\n            raise ValueError('insufficient inventory')\n",
+     "new": "",
+     "impact": [],
+     "expected": [
+      "validation",
+      "exception",
+      "missing_tests"
+     ],
+     "harmless": false
+    },
+    {
+     "id": "test dependency",
+     "path": "accounts/policy.py",
+     "old": "def may_edit(role):",
+     "new": "def may_edit(role, scope):",
+     "impact": [
+      "accounts/login.py",
+      "accounts/reset.py",
+      "accounts/sessions.py",
+      "billing/checkout.py",
+      "tests/test_policy.py"
+     ],
+     "expected": [
+      "interface",
+      "missing_tests"
+     ],
+     "harmless": false
+    },
+    {
+     "id": "comment only",
+     "path": "accounts/policy.py",
+     "old": "MAX_MISSES = 5",
+     "new": "# Login budget\nMAX_MISSES = 5",
+     "impact": [
+      "accounts/login.py",
+      "accounts/reset.py",
+      "accounts/sessions.py",
+      "billing/checkout.py",
+      "tests/test_policy.py"
+     ],
+     "expected": [],
+     "harmless": true
+    },
+    {
+     "id": "invalid range",
+     "path": "billing/charges.py",
+     "old": "if cents > paid or cents <= 0:",
+     "new": "if cents > paid:",
+     "impact": [
+      "billing/checkout.py"
+     ],
+     "expected": [
+      "validation",
+      "missing_tests"
+     ],
+     "harmless": false
+    }
+   ]
+  },
+  {
+   "source": "project",
+   "branch": "base",
+   "commit": "e09d289517913aaca9996ca8077f350b6bc7abb8",
+   "cases": [
+    {
+     "id": "required argument",
+     "path": "billing/rates.py",
+     "old": "def tax(price):",
+     "new": "def tax(price, country):",
+     "impact": [
+      "billing/orders.py",
+      "billing/audit.py",
+      "billing/__init__.py",
+      "cli.py"
+     ],
+     "expected": [
+      "interface",
+      "missing_tests"
+     ],
+     "harmless": false
+    },
+    {
+     "id": "renamed import",
+     "path": "billing/rates.py",
+     "old": "def tax(price):",
+     "new": "def levy(price):",
+     "impact": [
+      "billing/orders.py",
+      "billing/audit.py",
+      "billing/__init__.py",
+      "cli.py"
+     ],
+     "expected": [
+      "interface",
+      "missing_tests"
+     ],
+     "harmless": false
+    },
+    {
+     "id": "deleted export",
+     "path": "billing/rates.py",
+     "old": "def tax(price):\n    return price / 5\n",
+     "new": "",
+     "impact": [
+      "billing/orders.py",
+      "billing/audit.py",
+      "billing/__init__.py",
+      "cli.py"
+     ],
+     "expected": [
+      "interface",
+      "missing_tests"
+     ],
+     "harmless": false
+    },
+    {
+     "id": "formatting",
+     "path": "billing/rates.py",
+     "old": "return price / 5",
+     "new": "return price / 5  ",
+     "impact": [
+      "billing/orders.py",
+      "billing/audit.py",
+      "billing/__init__.py",
+      "cli.py"
+     ],
+     "expected": [],
+     "harmless": true
+    },
+    {
+     "id": "docs",
+     "path": "README.md",
+     "old": "# Billing",
+     "new": "# Billing guide",
+     "impact": [],
+     "expected": [],
+     "harmless": true
+    },
+    {
+     "id": "dynamic input",
+     "path": "billing/rates.py",
+     "old": "return price / 5",
+     "new": "return eval(price)",
+     "impact": [
+      "billing/orders.py",
+      "billing/audit.py",
+      "billing/__init__.py",
+      "cli.py"
+     ],
+     "expected": [
+      "dynamic_execution",
+      "missing_tests"
+     ],
+     "harmless": false
+    },
+    {
+     "id": "broken syntax",
+     "path": "broken.py",
+     "old": "def unfinished(",
+     "new": "def unfinished(x,",
+     "impact": [],
+     "expected": [],
+     "harmless": false
+    },
+    {
+     "id": "script removal",
+     "path": "ui/format.js",
+     "old": "export function format(value) {return String(value)}\n",
+     "new": "",
+     "impact": [
+      "ui/invoice.tsx",
+      "ui/index.ts",
+      "app.jsx",
+      "tools.js"
+     ],
+     "expected": [
+      "interface",
+      "missing_tests"
+     ],
+     "harmless": false
+    }
+   ]
+  }
+ ]
+}

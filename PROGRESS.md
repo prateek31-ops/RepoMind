@@ -1,5 +1,9 @@
 # Implementation progress
 
+## Phase 7 — In progress
+
+[Approved scope](docs/phases/PHASE_07.md). Updated only main API, worker and web at 6de7694 after checking for unfinished jobs. Seven services healthy, smoke checks and a synthetic worker-to-local-generator answer passed. [Change scenarios](evals/changes-v1.json) frozen before implementation. Impact labels count reachable importing modules including tests. Review labels pair category with changed path. Missing tests means a risky change lacks a related test change, not that no tests exist.
+
 ## Phase 6.5 — Completed locally · 2026-12-15
 
 202 passing tests (157 backend, three native, 17 offline, nine web unit and 16 desktop/mobile). Ruff checks and formatting, strict mypy, web lint, formatting, TypeScript and production build passed. Both live revocation checks closed without answers (404 and 401). Both stacks passed smoke checks. The revised stack was tested in repomind-p6 and stopped with no open jobs. The seven healthy main services retain their original images. Phase 7 has not started and requires separate authorization.
