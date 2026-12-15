@@ -3,13 +3,16 @@
 import base64
 import hashlib
 import http.client
+import io
 import ipaddress
 import json
 import re
 import socket
 import ssl
+import tarfile
 import time
 import unicodedata
+import zlib
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from typing import Any, Protocol
@@ -108,13 +111,19 @@ class PublicHTTPS(http.client.HTTPSConnection):
     """Pin the validated address while retaining TLS certificate and host checks."""
 
     def connect(self) -> None:
-        addresses = socket.getaddrinfo(HOST, 443, socket.AF_INET, socket.SOCK_STREAM)
+        if self.host not in (HOST, "codeload.github.com"):
+            raise Failure("unsafe_destination")
+        addresses = socket.getaddrinfo(
+            self.host, 443, socket.AF_INET, socket.SOCK_STREAM
+        )
         if not addresses or any(
             not ipaddress.ip_address(addr[4][0]).is_global for addr in addresses
         ):
             raise Failure("unsafe_destination")
         raw = socket.create_connection((str(addresses[0][4][0]), 443), self.timeout)
-        self.sock = ssl.create_default_context().wrap_socket(raw, server_hostname=HOST)
+        self.sock = ssl.create_default_context().wrap_socket(
+            raw, server_hostname=self.host
+        )
 
 
 class GitHub:
@@ -123,18 +132,29 @@ class GitHub:
             raise Failure("invalid_source")
         self.root = "/repos/" + locator
         self.budget = budget
+        self.bulk: dict[str, bytes] = {}
 
     def get(self, suffix: str, missing: str, cap: int = 2 << 20) -> dict[str, Any]:
+        body = self.download(HOST, self.root + suffix, missing, cap)
+        try:
+            result = json.loads(body)
+        except (ValueError, RecursionError) as exc:
+            raise Failure("provider_response") from exc
+        if not isinstance(result, dict):
+            raise Failure("provider_response")
+        return result
+
+    def download(self, host: str, path: str, missing: str, cap: int) -> bytes:
         budget = self.budget
         budget.charge()
         budget.requests += 1
         if budget.requests > budget.settings.github_requests:
             raise Failure("request_limit")
-        conn = PublicHTTPS(HOST, timeout=budget.settings.network_seconds)
+        conn = PublicHTTPS(host, timeout=budget.settings.network_seconds)
         try:
             conn.request(
                 "GET",
-                self.root + suffix,
+                path,
                 headers={
                     "User-Agent": "RepoMind/0.3",
                     "Accept": "application/vnd.github+json",
@@ -163,10 +183,7 @@ class GitHub:
                     if len(body) + len(chunk) > cap:
                         raise Failure("response_limit")
                     body.extend(chunk)
-            result = json.loads(body)
-            if not isinstance(result, dict):
-                raise Failure("provider_response")
-            return result
+            return bytes(body)
         except TimeoutError as exc:
             raise Failure("timeout", True) from exc
         except (OSError, http.client.HTTPException) as exc:
@@ -221,7 +238,55 @@ class GitHub:
             else:
                 yield Entry(path, item["mode"], obj, item.get("size"))
 
+    def prefetch(self, commit: str, wanted: dict[str, str]) -> None:
+        # Git tree paths alone determine inclusion. Never extract archive paths.
+        if len(set(wanted.values())) <= min(
+            20, self.budget.settings.github_requests - self.budget.requests
+        ):
+            return
+        raw = self.download(
+            "codeload.github.com",
+            self.root.removeprefix("/repos") + "/tar.gz/" + oid(commit),
+            "archive_missing",
+            8 << 20,
+        )
+        limit = min(self.budget.remaining, 20 << 20)
+        try:
+            decoder = zlib.decompressobj(31)
+            data = decoder.decompress(raw, limit + 1)
+            self.budget.charge(len(data))
+            if not decoder.eof or decoder.unused_data or len(data) > limit:
+                raise Failure("archive_limit")
+            with tarfile.open(fileobj=io.BytesIO(data), mode="r:") as archive:
+                for i, member in enumerate(archive):
+                    self.budget.charge()
+                    if i > self.budget.settings.max_entries:
+                        raise Failure("entry_limit")
+                    path = member.name.partition("/")[2]
+                    key = wanted.get(path)
+                    if (
+                        not key
+                        or member.type not in (tarfile.REGTYPE, tarfile.AREGTYPE)
+                        or member.sparse is not None
+                    ):
+                        continue
+                    if not 0 <= member.size <= self.budget.settings.max_file_bytes:
+                        continue
+                    body = data[member.offset_data : member.offset_data + member.size]
+                    if git_hash("blob", body) == key:
+                        self.bulk[key] = body
+        except (
+            tarfile.TarError,
+            zlib.error,
+            ValueError,
+            OverflowError,
+            RecursionError,
+        ) as exc:
+            raise Failure("invalid_archive") from exc
+
     def blob(self, entry: Entry) -> bytes:
+        if entry.oid in self.bulk:
+            return self.bulk[entry.oid]
         info = self.get("/git/blobs/" + oid(entry.oid), "blob_missing")
         if info["encoding"] != "base64":
             raise Failure("provider_response")

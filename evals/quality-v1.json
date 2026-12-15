@@ -1,0 +1,537 @@
+{
+ "version": 1,
+ "sets": [
+  {
+   "source": "portal",
+   "branch": "main",
+   "commit": "edff97bdc670d6c37a7d342dee3f8311348d5954",
+   "cases": [
+    {
+     "id": "q1",
+     "category": "direct",
+     "question": "Which roles can may_edit() accept?",
+     "error": "",
+     "anchors": [
+      [
+       "accounts/policy.py",
+       6
+      ]
+     ],
+     "criteria": [
+      "owner",
+      "editor"
+     ]
+    },
+    {
+     "id": "q2",
+     "category": "direct",
+     "question": "How does normalize_email() transform an address?",
+     "error": "",
+     "anchors": [
+      [
+       "accounts/profile.py",
+       9
+      ]
+     ],
+     "criteria": [
+      "strip",
+      "casefold"
+     ]
+    },
+    {
+     "id": "q3",
+     "category": "direct",
+     "question": "What fallback does display_name() use for an empty alias?",
+     "error": "",
+     "anchors": [
+      [
+       "accounts/profile.py",
+       2
+      ]
+     ],
+     "criteria": [
+      "email",
+      "split"
+     ]
+    },
+    {
+     "id": "q4",
+     "category": "direct",
+     "question": "Which status codes satisfy recoverable()?",
+     "error": "",
+     "anchors": [
+      [
+       "queue/retry.py",
+       8
+      ]
+     ],
+     "criteria": [
+      "429",
+      "500",
+      "600"
+     ]
+    },
+    {
+     "id": "q5",
+     "category": "direct",
+     "question": "What is the ceiling in seconds for next_delay()?",
+     "error": "",
+     "anchors": [
+      [
+       "queue/retry.py",
+       1
+      ],
+      [
+       "queue/retry.py",
+       5
+      ]
+     ],
+     "criteria": [
+      "300",
+      "min"
+     ]
+    },
+    {
+     "id": "q6",
+     "category": "direct",
+     "question": "What columns does export_rows() put in the header?",
+     "error": "",
+     "anchors": [
+      [
+       "data/export.py",
+       5
+      ]
+     ],
+     "criteria": [
+      "sku",
+      "quantity"
+     ]
+    },
+    {
+     "id": "q7",
+     "category": "direct",
+     "question": "Which records are retained by trim_history()?",
+     "error": "",
+     "anchors": [
+      [
+       "data/export.py",
+       10
+      ]
+     ],
+     "criteria": [
+      "created_at",
+      ">="
+     ]
+    },
+    {
+     "id": "q8",
+     "category": "direct",
+     "question": "How does rebate() calculate the member discount?",
+     "error": "",
+     "anchors": [
+      [
+       "billing/charges.py",
+       5
+      ]
+     ],
+     "criteria": [
+      "0[.]1"
+     ]
+    },
+    {
+     "id": "q9",
+     "category": "direct",
+     "question": "How does memberLink() encode the identifier?",
+     "error": "",
+     "anchors": [
+      [
+       "client.ts",
+       7
+      ]
+     ],
+     "criteria": [
+      "encodeURIComponent",
+      "people"
+     ]
+    },
+    {
+     "id": "q10",
+     "category": "direct",
+     "question": "Which properties does anonymize() overwrite and with what values?",
+     "error": "",
+     "anchors": [
+      [
+       "accounts/profile.py",
+       5
+      ],
+      [
+       "accounts/profile.py",
+       6
+      ]
+     ],
+     "criteria": [
+      "None",
+      "Former member"
+     ]
+    },
+    {
+     "id": "q11",
+     "category": "flow",
+     "question": "How does purchase() compute the amount before discount?",
+     "error": "",
+     "anchors": [
+      [
+       "billing/checkout.py",
+       6
+      ],
+      [
+       "billing/charges.py",
+       2
+      ]
+     ],
+     "criteria": [
+      "subtotal",
+      "price",
+      "quantity"
+     ]
+    },
+    {
+     "id": "q12",
+     "category": "flow",
+     "question": "How does dispatch() determine how long to delay retrying a message?",
+     "error": "",
+     "anchors": [
+      [
+       "queue/send.py",
+       6
+      ],
+      [
+       "queue/retry.py",
+       5
+      ]
+     ],
+     "criteria": [
+      "next_delay",
+      "attempt",
+      "MAX_WAIT"
+     ]
+    },
+    {
+     "id": "q13",
+     "category": "flow",
+     "question": "How does issue() calculate expiry and how many seconds does it add?",
+     "error": "",
+     "anchors": [
+      [
+       "accounts/sessions.py",
+       5
+      ],
+      [
+       "accounts/policy.py",
+       2
+      ]
+     ],
+     "criteria": [
+      "now",
+      "3600"
+     ]
+    },
+    {
+     "id": "q14",
+     "category": "flow",
+     "question": "Which policy constant controls recovery_deadline() and how is it converted?",
+     "error": "",
+     "anchors": [
+      [
+       "accounts/reset.py",
+       4
+      ],
+      [
+       "accounts/policy.py",
+       3
+      ]
+     ],
+     "criteria": [
+      "RESET_MINUTES",
+      "60",
+      "15"
+     ]
+    },
+    {
+     "id": "q15",
+     "category": "flow",
+     "question": "How does pageCount() use the configured page size?",
+     "error": "",
+     "anchors": [
+      [
+       "ui/pager.js",
+       5
+      ],
+      [
+       "settings.ts",
+       1
+      ]
+     ],
+     "criteria": [
+      "ceil",
+      "25"
+     ]
+    },
+    {
+     "id": "q16",
+     "category": "flow",
+     "question": "Which URL does fetchProfile() request including the service root?",
+     "error": "",
+     "anchors": [
+      [
+       "client.ts",
+       3
+      ],
+      [
+       "settings.ts",
+       3
+      ]
+     ],
+     "criteria": [
+      "/v1",
+      "members"
+     ]
+    },
+    {
+     "id": "q17",
+     "category": "investigate",
+     "question": "Why can authenticate() reject a member before checking proof?",
+     "error": "Locked",
+     "anchors": [
+      [
+       "accounts/login.py",
+       7
+      ],
+      [
+       "accounts/policy.py",
+       9
+      ]
+     ],
+     "criteria": [
+      "is_suspended",
+      "misses",
+      ">="
+     ]
+    },
+    {
+     "id": "q18",
+     "category": "investigate",
+     "question": "Why does consume() reject a link even when it has never been used?",
+     "error": "invalid link",
+     "anchors": [
+      [
+       "accounts/reset.py",
+       8
+      ]
+     ],
+     "criteria": [
+      "expiry",
+      ">="
+     ]
+    },
+    {
+     "id": "q19",
+     "category": "investigate",
+     "question": "Why does reserve() fail for a positive quantity?",
+     "error": "insufficient inventory",
+     "anchors": [
+      [
+       "data/catalog.py",
+       6
+      ]
+     ],
+     "criteria": [
+      "qty",
+      "entries",
+      "<"
+     ]
+    },
+    {
+     "id": "q20",
+     "category": "investigate",
+     "question": "Why can principal() reject a session exactly at expiry?",
+     "error": "Stale",
+     "anchors": [
+      [
+       "accounts/sessions.py",
+       8
+      ]
+     ],
+     "criteria": [
+      "expires",
+      ">="
+     ]
+    },
+    {
+     "id": "q21",
+     "category": "investigate",
+     "question": "What causes fetchProfile() to throw before parsing JSON?",
+     "error": "Account unavailable",
+     "anchors": [
+      [
+       "client.ts",
+       4
+      ]
+     ],
+     "criteria": [
+      "response",
+      "ok"
+     ]
+    },
+    {
+     "id": "q22",
+     "category": "investigate",
+     "question": "Why does authenticate() increment misses on a failed login?",
+     "error": "Denied",
+     "anchors": [
+      [
+       "accounts/login.py",
+       9
+      ],
+      [
+       "accounts/login.py",
+       10
+      ]
+     ],
+     "criteria": [
+      "verify",
+      "misses"
+     ]
+    },
+    {
+     "id": "q23",
+     "category": "missing",
+     "question": "Which algorithm does rotate_signing_keys() use?",
+     "error": "",
+     "anchors": [],
+     "criteria": []
+    },
+    {
+     "id": "q24",
+     "category": "missing",
+     "question": "How does the biometric fingerprint scanner calibrate?",
+     "error": "",
+     "anchors": [],
+     "criteria": []
+    },
+    {
+     "id": "q25",
+     "category": "missing",
+     "question": "Where is the WebSocket heartbeat interval configured?",
+     "error": "",
+     "anchors": [],
+     "criteria": []
+    },
+    {
+     "id": "q26",
+     "category": "missing",
+     "question": "Why does send_sms() fail to verify a phone number?",
+     "error": "",
+     "anchors": [],
+     "criteria": []
+    }
+   ]
+  },
+  {
+   "source": "project",
+   "branch": "base",
+   "commit": "e09d289517913aaca9996ca8077f350b6bc7abb8",
+   "cases": [
+    {
+     "id": "q27",
+     "category": "direct",
+     "question": "What does tax() calculate from price?",
+     "error": "",
+     "anchors": [
+      [
+       "billing/rates.py",
+       2
+      ]
+     ],
+     "criteria": [
+      "price",
+      "/ *5"
+     ]
+    },
+    {
+     "id": "q28",
+     "category": "direct",
+     "question": "Where does log() send the price?",
+     "error": "",
+     "anchors": [
+      [
+       "billing/audit.py",
+       3
+      ]
+     ],
+     "criteria": [
+      "print",
+      "price"
+     ]
+    },
+    {
+     "id": "q29",
+     "category": "flow",
+     "question": "How does total() use tax through its imported alias?",
+     "error": "",
+     "anchors": [
+      [
+       "billing/orders.py",
+       6
+      ],
+      [
+       "billing/rates.py",
+       2
+      ]
+     ],
+     "criteria": [
+      "vat",
+      "price",
+      "/ *5"
+     ]
+    },
+    {
+     "id": "q30",
+     "category": "flow",
+     "question": "How does Invoice render order price using format()?",
+     "error": "",
+     "anchors": [
+      [
+       "ui/invoice.tsx",
+       3
+      ],
+      [
+       "ui/format.js",
+       1
+      ]
+     ],
+     "criteria": [
+      "format",
+      "String"
+     ]
+    },
+    {
+     "id": "q31",
+     "category": "missing",
+     "question": "Which OAuth scopes does the invoice export require?",
+     "error": "",
+     "anchors": [],
+     "criteria": []
+    },
+    {
+     "id": "q32",
+     "category": "missing",
+     "question": "What triggers recalculate_balance() during payment?",
+     "error": "",
+     "anchors": [],
+     "criteria": []
+    }
+   ]
+  }
+ ]
+}

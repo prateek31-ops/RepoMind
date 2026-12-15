@@ -1,5 +1,11 @@
 # Implementation progress
 
+## Phase 6.5 — Focused quality work
+
+The [brief](docs/phases/PHASE_06_5.md) and [32 frozen cases](evals/quality-v1.json) cover the approved correction milestone. All 34 manifest tests passed. An in-memory public reader and screening run on pallets/click at `656c391b60c93f2cb052967f7e9c66a8d678900d` used five requests, verified 171 distinct bulk objects and included 172 files (16 src/click Python modules, 1,124,124 total bytes). No checkout or execution. The local reader is unchanged.
+
+Removed only eight exited Phase 5 and upgrade5 containers and 29 unused test tags from Phase 1 through 5. Docker image accounting dropped from 6.841 to 5.671 GB, writable layers from 32.44 to 21.73 MB. All 13 volumes and 5.616 GB of build cache remained. Shared layers and cache prevent equating this with host disk space freed. Reuse repomind-p6 for regression.
+
 ## Phase 6 — Completed locally · 2026-12-15
 
 The [verification report](docs/phases/PHASE_06_VERIFICATION.md) maps all 17 local criteria to the implementation, 199 passing suite cases, quality checks, measurements and known limits. See [the workflow](docs/ASSISTANT.md), [decision 0010](docs/decisions/0010-assistant.md) and [claim review](docs/AGENT_RESULTS.md). The generated issue diagnoses remain unreliable. No independent human evaluation, hosted CI, live external generation or production load test was performed. Phase 7 requires separate authorization and has not started.

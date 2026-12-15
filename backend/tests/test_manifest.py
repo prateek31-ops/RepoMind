@@ -178,6 +178,38 @@ def test_git_delta_bounds() -> None:
         apply_delta(b"abc", b"\x03\x04\x90\x03\x01d", 3)
 
 
+def test_bulk_tree_binding(monkeypatch: pytest.MonkeyPatch) -> None:
+    import gzip
+    import io
+    import tarfile
+    from unittest.mock import MagicMock
+
+    reader = GitHub("demo/source", Budget(Settings()))
+    buffer = io.BytesIO()
+    wanted = {str(i): git_hash("blob", str(i).encode()) for i in range(65)}
+    with tarfile.open(fileobj=buffer, mode="w:gz") as archive:
+        for name in [*wanted, "../escape"]:
+            body = (name if name != "0" else "substituted").encode()
+            info = tarfile.TarInfo("prefix/" + name)
+            info.size = len(body)
+            archive.addfile(info, io.BytesIO(body))
+    fetch = MagicMock(return_value=buffer.getvalue())
+    monkeypatch.setattr(reader, "download", fetch)
+    reader.prefetch("1" * 40, wanted)
+    fetch.assert_called_once_with(
+        "codeload.github.com",
+        "/demo/source/tar.gz/" + "1" * 40,
+        "archive_missing",
+        8 << 20,
+    )
+    assert len(reader.bulk) == 64 and wanted["0"] not in reader.bulk
+    assert reader.blob(Entry("3", "100644", wanted["3"])) == b"3"
+    reader.budget.remaining = 1024
+    fetch.return_value = gzip.compress(b"x" * 2048)
+    with pytest.raises(Failure, match="acquisition_limit"):
+        reader.prefetch("1" * 40, wanted)
+
+
 def test_github_public_and_integrity(monkeypatch: pytest.MonkeyPatch) -> None:
     reader = GitHub("demo/source", Budget(Settings()))
     blob = git_hash("blob", b"hi")

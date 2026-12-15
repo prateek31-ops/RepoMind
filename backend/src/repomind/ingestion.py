@@ -301,6 +301,22 @@ def acquire(engine: Engine, cfg: Settings, job: Job, repo: Repository) -> None:
             }
     stage = time.monotonic()
     entries = list(reader.entries(commit))
+    if isinstance(reader, GitHub):
+        from repomind.manifest import path_rule
+
+        known = (
+            {a.oid for a in old.values()}
+            if previous and previous.policy == profile
+            else set()
+        )
+        reader.prefetch(
+            commit,
+            {
+                e.path: e.oid
+                for e in entries
+                if e.oid not in known and not path_rule(e, cfg)
+            },
+        )
     timings["scan"] = (time.monotonic() - stage) * 1000
     with transaction(engine, job.id, job.attempt) as (_, work, _repo):
         work.state = "processing"
