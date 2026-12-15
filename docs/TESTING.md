@@ -1,5 +1,9 @@
 # Verification and evaluation
 
+## Phase 6.5 comparison
+
+Use the isolated PowerShell setup below. The [quality runner](../evals/runners/quality.py) takes one of `before` (worker at 8d126a1), `single` or `agent` (evidence-v3 workers). Run sequentially on a copy with fresh output paths. The runner refuses to overwrite saved receipts. The original and revised agent use the same 32 frozen cases. The standard-library suite replays labels, source hashes, observations, coordinate results and summaries offline. No new models or infrastructure are required.
+
 ## Phase 6 verification
 
 See the [local verification report](phases/PHASE_06_VERIFICATION.md) for the acceptance evidence, separate repeat checks and unresolved quality risks.

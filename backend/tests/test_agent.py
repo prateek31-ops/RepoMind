@@ -116,34 +116,89 @@ def test_issue_branches_only_use_selected_context() -> None:
     assert not agent.failure_branches(refs, {"E1": "if x:\n    pass\nraise X()"}, "")
 
 
-def test_path_follows_import_direction() -> None:
+def test_objective_driven_gathering() -> None:
     from typing import cast
 
-    importer, imported = uuid4(), uuid4()
+    node = uuid4()
     state = cast(
         agent.State,
         dict(
-            question="Why does this operation fail?",
+            question="What does ship() return?",
             settings=dict(mode="vector", strategy="agent", prefix=""),
-            objective="investigate",
+            objective="ask",
+            reason="",
             events=[
                 dict(stage="tool", name=n, outcome="ok")
-                for n in (
-                    "inspect_snapshot",
-                    "search_code",
-                    "search_code",
-                    "read_source_range",
-                    "get_dependencies",
-                    "get_reverse_dependencies",
-                    "read_file",
-                )
+                for n in ("inspect_snapshot", "search_code")
             ],
-            refs=[dict(node=str(imported))],
-            neighbors=[dict(node=str(importer), incoming=True)],
+            refs=[dict(node=str(node), file_id="1", symbol="ship", id="E1")],
+            context={"E1": "def ship(): return True"},
+            neighbors=[],
         ),
     )
-    call = agent.choose(state)
-    assert call == Call(name="find_dependency_path", node=importer, target=imported)
+    assert agent.choose(state) is None
+    state["context"]["E1"] = "def ship(): return permitted()"
+    assert agent.choose(state) == Call(name="get_dependencies", node=node)
+    state["events"].append(dict(stage="tool", name="get_dependencies", outcome="ok"))
+    assert agent.choose(state) == Call(name="find_symbol", query="permitted")
+    state["refs"].append(dict(file_id="2", symbol="permitted", id="E2"))
+    state["context"]["E2"] = "def permitted(): return True"
+    state["draft"] = json.dumps(
+        dict(evidence="E1", summary="ship returns permitted().")
+    )
+    answer = agent.grounded(state, [])
+    assert answer["citations"] == ["E1", "E2"]
+    assert "True" in answer["summary"]
+    assert agent.choose(state) is None
+
+
+def test_audited_failures() -> None:
+    from typing import cast
+
+    access = "def can_ship(role):\n    return role in {'owner', 'dispatcher'}"
+    with pytest.raises(Failure, match="unsupported_relationship"):
+        validate(
+            json.dumps(
+                dict(
+                    evidence="E1",
+                    summary="The can_ship method belongs to the ParcelStore class.",
+                )
+            ),
+            {"E1": access},
+            False,
+        )
+    body = "def checkout(role):\n    if not can_ship(role):\n        raise PermissionError('shipment denied')"
+    draft = json.dumps(
+        dict(
+            evidence="E1",
+            summary="checkout never checks permissions.",
+            fix="Add a check for the role.",
+            test="Test the wrong function.",
+        )
+    )
+    ctx = {"E1": body, "E2": access}
+    with pytest.raises(Failure, match="existing_guard"):
+        validate(draft, ctx, True)
+    refs = [
+        dict(id="E1", symbol="checkout", path="orders.py", start_line=4),
+        dict(id="E2", symbol="can_ship", path="access.py", start_line=1),
+    ]
+    state = cast(
+        agent.State,
+        dict(
+            context=ctx,
+            refs=refs,
+            draft=draft,
+            objective="investigate",
+            question="Why does checkout() fail?",
+            events=[{}],
+        ),
+    )
+    result = agent.grounded(state, agent.failure_branches(refs, ctx, "shipment denied"))
+    assert "if not can_ship" in result["summary"] and "dispatcher" in result["summary"]
+    assert "Add a check" not in result["fix"] and "never" not in result["summary"]
+    with pytest.raises(Failure, match="conflicting_error"):
+        agent.grounded(state, agent.failure_branches(refs, ctx, "unrelated error"))
 
 
 def prepare(c: TestClient, semantic: bool = False) -> tuple[str, str, str]:
@@ -285,9 +340,10 @@ def test_conversation_stream_and_private_evidence(
                 and "event: fragment" in events
                 and "event: terminal" in events
             )
+            resumed = c.get(url + "/stream", headers={"Last-Event-ID": "1"}).text
+            assert "id: 1\n" not in resumed and "event: terminal" in resumed
             assert (
-                "event: fragment"
-                not in c.get(url + "/stream", headers={"Last-Event-ID": "1"}).text
+                resumed.count("event: fragment") == events.count("event: fragment") - 1
             )
             execute(engine(c), Settings(), key)
             assert c.get(url).json()["attempt"] == 1

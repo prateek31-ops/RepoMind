@@ -2,6 +2,10 @@
 
 The application reads committed Git data only. A snapshot contains a complete screened manifest of one commit. The status dashboard remains independent of ingestion. [ADR 0007](decisions/0007-ingestion.md) records the decisions and references.
 
+## Phase 6.5 bulk acquisition
+
+The [reader](../backend/src/repomind/sources.py) uses the API tree as its manifest and skips known object IDs. Above 20 eligible new object IDs or the remaining request budget, it fetches one commit-pinned gzip tar from codeload.github.com. Only regular members matching tree paths and blob hashes populate an in-memory cache. No archive path is opened on disk. Missing or substituted members use normal bounded blob reads. Existing authorization, ignore handling, screening and the 55-request ceiling remain. Both compressed (8 MiB) and expanded (20 MiB) sizes count against the shared acquisition budget. Oversized archives can fail even if the final screened manifest would fit. The local Git format scope is frozen.
+
 ## Service boundaries
 
 ```mermaid
@@ -48,7 +52,7 @@ sequenceDiagram
 
 ## Acquisition and filtering
 
-- [Sources](../backend/src/repomind/sources.py) accepts canonical GitHub owner/name only. Requests use a fixed host, TLS hostname verification, validated public IPv4 addresses, no redirects, no supplied credentials and no proxy settings. Confirm public visibility, resolve the selected or default branch and fetch its exact commit. A truncated recursive tree falls back to bounded nonrecursive traversal. A truncated individual tree fails. HTTP and provider failures produce controlled codes.
+- [Sources](../backend/src/repomind/sources.py) accepts canonical GitHub owner/name only. Requests use two fixed GitHub hosts, TLS hostname verification, validated public IPv4 addresses, no redirects, no supplied credentials and no proxy settings. Confirm public visibility, resolve the selected or default branch and fetch its exact commit. A truncated recursive tree falls back to bounded nonrecursive traversal. A truncated individual tree fails. HTTP and provider failures produce controlled codes.
 - [Local reader](../backend/src/repomind/localgit.py) starts at a read-only Git metadata mount. Directory-relative opens refuse symlinks and special files. Only HEAD, heads, packed refs, object indexes and objects are used. The reader rejects alternates on resolution, ignores configuration, validates object hashes and bounds inflate and delta expansion. No shell, checkout, hooks, submodule fetch, LFS downloads, prompt, dependency installation or repository execution.
 - [Manifest construction](../backend/src/repomind/manifest.py) validates relative, printable UTF-8 paths and rejects traversal, device separators, ambiguous normalized names, excessive depth and long paths. A malformed tree fails the job. Regular empty files are valid. Unicode names and internal spaces survive. Nonregular modes, dependency and build paths, generated and minified files, known media types, credential paths, oversized blobs, binary data, non-UTF-8 and LFS pointers are excluded.
 - Evaluate nested .gitignore controls with pathspec and an independent operator exclusion list. A negation cannot undo a hard exclusion or reinclude a child through an excluded directory. Ignore controls are re-read each scan. The supported subset bounds each file to 64 KiB, 512 lines, 512 characters and 12 stars per line, with at most 64 control files. Invalid controls can fail the scan.

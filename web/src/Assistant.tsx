@@ -50,12 +50,17 @@ type Run = Progress & {
     answer: {
       summary?: string;
       evidence?: string;
+      origin?: string;
+      citations?: string[];
+      observations?: { evidence: string; text: string }[];
       fix?: string;
       test?: string;
     };
     context: string[];
     candidates: string[];
+    missing?: string[];
     branches?: {
+      assessment?: string;
       evidence: string;
       guard_line: number;
       exception_line: number;
@@ -305,7 +310,10 @@ function Execution({
               className="ai-branch"
               key={branch.evidence + ":" + branch.guard_line}
             >
-              <strong>Failure branch to check</strong>
+              <strong>
+                Failure branch to check{" "}
+                {branch.assessment && " · " + branch.assessment}
+              </strong>
               <p>
                 A condition on L{branch.guard_line} precedes an exception on L
                 {branch.exception_line}. Check whether the reported input takes
@@ -357,9 +365,16 @@ function Execution({
           <strong>
             {issue
               ? "Possible cause · unconfirmed"
-              : "Generated interpretation"}
+              : answer.origin === "source only"
+                ? "Source observation"
+                : "Generated interpretation"}
           </strong>
-          <p>{answer.summary}</p>
+          <p>
+            {answer.observations?.length
+              ? answer.summary.split("\n")[0]
+              : answer.summary}
+          </p>
+          {issue && answer.origin && <small>{answer.origin}</small>}
           {issue && (
             <small>
               Inspect first ·{" "}
@@ -370,14 +385,31 @@ function Execution({
             </small>
           )}
           <b>Observed source</b>
-          <Evidence
-            user={user}
-            endpoint={endpoint}
-            refRow={cited}
-            snapshot={data.snapshot_id}
-            jump={jump}
-            expanded={!result?.branches?.some((b) => b.evidence === cited.id)}
-          />
+          {(answer.citations ?? [cited.id]).map((key) => {
+            const ref = data.evidence.find((r) => r.id === key);
+            return (
+              ref && (
+                <div key={key}>
+                  {answer.observations
+                    ?.filter((o) => o.evidence === key)
+                    .map((o, i) => (
+                      <pre key={i}>{o.text}</pre>
+                    ))}
+                  <Evidence
+                    user={user}
+                    endpoint={endpoint}
+                    refRow={ref}
+                    snapshot={data.snapshot_id}
+                    jump={jump}
+                    expanded={
+                      !answer.observations?.length &&
+                      !result?.branches?.some((b) => b.evidence === key)
+                    }
+                  />
+                </div>
+              )
+            );
+          })}
           {issue && (
             <>
               <b>Suggested correction</b>
@@ -388,6 +420,9 @@ function Execution({
           )}
           <small>{result?.uncertainty}</small>
         </div>
+      )}
+      {!!result?.missing?.length && (
+        <p>Missing declarations · {result.missing.join(", ")}</p>
       )}
       {result && data.evidence.length > 0 && (
         <details>

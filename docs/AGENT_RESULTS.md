@@ -1,5 +1,27 @@
 # Local assistant evaluation and benchmark
 
+## Phase 6.5 comparison
+
+[Cases frozen in 4824f83](../evals/quality-v1.json) cover 12 direct, eight cross-module, six issue and six absent questions on portal and project. Both synthetic repositories were used for retrieval work. These questions were separate from agentlab development and are now regression cases. One sequential pass per arm in repomind-p6 used the same local 0.5B Q4_K_M, snapshots and questions. The first arm used the old worker. The last two share generation and validation. See [replay](TESTING.md).
+
+| Measure | [v2 agent](../evals/quality-before.json) | [v3 single](../evals/quality-single.json) | [v3 agent](../evals/quality-agent.json) |
+| --- | ---: | ---: | ---: |
+| Completed / answered of 32 | 32 / 20 | 32 / 21 | 32 / 21 |
+| Automatic criteria / 26 | 4 | 18 | 20 |
+| Issue proxy / 6 | 0 | 3 | 4 |
+| AI factual review / 26 | 5 | 15 | 17 |
+| Required locations in context / cited of 38 | 37 / 21 | 36 / 27 | 38 / 28 |
+| Citations covering a label / resolved | 19 / 20 | 27 / 29 | 28 / 30 |
+| Correct abstentions / all abstentions | 6 / 12 | 6 / 11 | 6 / 11 |
+| Tool calls / mean per case | 234 / 7.31 | 64 / 2.00 | 89 / 2.78 |
+| End-to-end p50 / p95 seconds | 5.26 / 10.74 | 3.97 / 6.56 | 3.98 / 6.22 |
+
+I reviewed the displayed answers as the implementing AI, without independent human validation. Credit requires an answer to the question with no material false statement. Exact expressions count. For issues require the relevant rejection condition, exception and plausible action and test. Pass IDs for v2 are 3, 4, 6, 9, 27. Single passes 1, 3-9, 12-14, 18-20, 27. Agent adds 17 and 30. For q4 the expression supplies the status range. For q30 the agent explains conversion but cites only the formatter. I rejected q2 (case folding described as lowercasing), q11 (conflates pre-discount amount with subtraction), q15 (items per page versus page count) and q29 (missing tax formula). q16 and q21 miss fetchProfile. q22 withholds on conflicting error evidence.
+
+All citations resolved. Label overlap cannot prove entailment. Automatic matching includes quoted observations, so it can credit misleading prose. Each revised arm kept model prose on only 14 answers. Three were source only and four were static issue hypotheses with templated advice. All arms abstained on all six negatives. Five answerable cases still lost in v3.
+
+Counting each required path and line once per question gives 0.16, 0.56 and 0.43 locations per call respectively. The v3 agent retained three locations absent from its first search (v2 lacks initial IDs), two more overall than single at 25 extra calls. Single is cheaper. Small fixed-order samples, warm caches and concurrent host load preclude general latency or model accuracy claims. Historical dashboard data below is unchanged.
+
 Original comparison measured on 2026-12-14. [Frozen cases](../evals/agent-held.json) · [raw comparison](../evals/phase6-held.json) · [resources](../evals/phase6-resources.json) · [recovery](../evals/phase6-recovery.json) · [commands](TESTING.md).
 
 ## Resumed agent replay · 2026-12-15

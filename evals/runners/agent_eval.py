@@ -130,7 +130,7 @@ def wait(c: Client, path: str) -> Row:
 
 def prepare(c: Client, dataset: Row) -> tuple[str, str]:
     repo = c.create(dataset["source"])
-    source = c.run(repo, "main")
+    source = c.run(repo, dataset.get("branch", "main"))
     if source["commit_oid"] != dataset["commit"]:
         raise ValueError("Changed corpus")
     snap = repo + "/snapshots/" + c.call(repo + "/snapshots")["items"][0]["id"]
@@ -158,24 +158,32 @@ def evaluate(c: Client, root: str, conv: str, case: Row, strategy: str) -> Row:
     result = run["result"] or {}
     answer = result.get("answer")
     valid = None
-    if answer:
-        ref = c.call(path + "/evidence/" + answer["evidence"])
+    coordinates: dict[str, bool] = {}
+    for key in answer.get("citations", [answer["evidence"]]) if answer else []:
+        ref = c.call(path + "/evidence/" + key)
         source = c.call(
             root.removesuffix("/assistant") + "/files/" + ref["file_id"] + "/content"
         )
         raw = "\n".join(
             source["text"].split("\n")[ref["start_line"] - 1 : ref["end_line"]]
         )
-        valid = bool(
+        coordinates[key] = bool(
             source["path"] == ref["path"]
             and source["commit_oid"] == ref["commit"] == run["commit"]
             and source["snapshot_id"] == run["snapshot_id"]
             and raw == ref["text"]
             and hashlib.sha256(raw.encode()).hexdigest() == ref["digest"]
         )
+    if answer:
+        valid = bool(
+            coordinates
+            and answer["evidence"] in coordinates
+            and all(coordinates.values())
+        )
     return {
         "id": case["id"],
         "strategy": strategy,
+        "coordinates": coordinates,
         "policy": run["settings"]["policy"],
         "branches": result.get("branches", []),
         "grade": grade(case, run, valid),

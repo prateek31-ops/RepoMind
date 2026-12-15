@@ -234,6 +234,7 @@ def perform(
                 dict(
                     node=str(n),
                     file=str(row["file_id"]),
+                    path=paths.get(n, ""),
                     incoming=call.name == "get_reverse_dependencies",
                 )
                 for n, row in nodes.items()

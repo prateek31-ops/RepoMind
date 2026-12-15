@@ -2,6 +2,14 @@
 
 See [model selection](decisions/0010-assistant.md), [API](API_CONTRACTS.md), [measurements](AGENT_RESULTS.md), [setup](DEPLOYMENT.md) and [verification](TESTING.md). The [original brief](phases/PHASE_06.md) defines the gate. There is no GitHub issue synchronization or automated review here.
 
+## Phase 6.5 changes (evidence-v3)
+
+This section supersedes the v1/v2 planner and output details below. The same StateGraph and eight capabilities remain. Search already supplies verified excerpts. The planner skips redundant range reads, checks missing named symbols, reformulates weak retrieval once and follows imports for unresolved free calls or investigation context. Incoming requests favor callers. New file reads exclude represented files and rank remaining paths against the objective. The path and range tools remain available without scheduled filler calls.
+
+Answers can include up to three context IDs. A primary excerpt can be supplemented by a matching named definition containing a return or assignment. Name matches are static leads and can be misleading with aliases and shadowing. Each displayed observation is screened, tied to an excerpt and distinguished from model interpretation. If validation rejects unsupported detail, class ownership language or a suggested duplicate check, the service can return bounded source observations instead. Foreign IDs and unsafe drafts do not qualify. The validation is heuristic. A model can still misread a valid excerpt.
+
+For issues, the service ranks nearby conditions and exceptions including inline JS throws, labels message matches and conflicts, and reports missing lookups separately. It withholds a diagnosis without a suitable branch. Suggestions use the observed condition to check caller inputs and test both sides. These are static recommendations. The model is still called and its summary must quote the guard and exception to survive. Screened selected lines can appear in the private terminal answer. Partial model transcripts stay out of checkpoints.
+
 ## Components and authority
 
 ```mermaid

@@ -397,7 +397,8 @@ test("private assistant, grounded issue, evidence and durable abstention", async
   await panel.getByText(/Execution timeline/).click();
   await expect(panel.locator("ol")).toContainText("get_dependencies");
   await fits(page);
-  await panel.locator(".ai-card .accent").click();
+  await expect(panel.locator(".ai-card .accent")).toHaveCount(2);
+  await panel.locator(".ai-card .accent").first().click();
   await expect(page).toHaveURL(/#evidence=/);
   await page.reload();
   await panel

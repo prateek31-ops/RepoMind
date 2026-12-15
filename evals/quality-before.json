@@ -1,0 +1,4523 @@
+{
+ "sha256": "535ca3798ae7790abd3bdb0bd077b4983eb1c11c5fc083889d2dd69377a159a0",
+ "rows": [
+  {
+   "id": "q1",
+   "strategy": "agent",
+   "policy": "evidence-v2",
+   "branches": [],
+   "grade": {
+    "answerable": true,
+    "coverage": 1.0,
+    "answered": true,
+    "abstained": false,
+    "coordinate": true,
+    "anchor_support": true,
+    "criteria": [
+     false,
+     false
+    ],
+    "correct": false,
+    "investigation": null
+   },
+   "status": "answered",
+   "reason": "",
+   "answer": {
+    "summary": "may_edit() accepts a string role.",
+    "evidence": "E1"
+   },
+   "events": [
+    {
+     "ms": 24.34,
+     "name": "inspect_snapshot",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "documents": 53
+    },
+    {
+     "ms": 95.54,
+     "mode": "vector",
+     "name": "search_code",
+     "count": 6,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 37.41,
+     "name": "find_symbol",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 19.89,
+     "name": "read_source_range",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 27.52,
+     "name": "get_dependencies",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 26.67,
+     "name": "get_reverse_dependencies",
+     "count": 4,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 26.43,
+     "name": "read_file",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 34.62,
+     "name": "find_dependency_path",
+     "count": 4,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 7815.11,
+     "name": "generate",
+     "stage": "model",
+     "attempt": 1,
+     "outcome": "validated",
+     "input_tokens": 204,
+     "output_tokens": 25,
+     "first_token_ms": 5128.17,
+     "tokens_per_second": 9.06
+    }
+   ],
+   "evidence": [
+    {
+     "id": "E1",
+     "path": "accounts/policy.py",
+     "start_line": 5,
+     "end_line": 6,
+     "digest": "1f081579c7d69ccbbb6169e54b67d2936f8fc6bfbe13e19893c1bff4e1759eac"
+    },
+    {
+     "id": "E2",
+     "path": "tests/test_policy.py",
+     "start_line": 2,
+     "end_line": 3,
+     "digest": "a601e3f02d3db0acce4b98b39db051121e6525b847a293bd50b0c682ffb7cab2"
+    },
+    {
+     "id": "E3",
+     "path": "tests/test_policy.py",
+     "start_line": 1,
+     "end_line": 1,
+     "digest": "387e81246154cd5923664ab23f1b2ec52fde6255a77639fcab735a9376835488"
+    },
+    {
+     "id": "E5",
+     "path": "accounts/login.py",
+     "start_line": 15,
+     "end_line": 16,
+     "digest": "ac9487b264f7c6d39ecbaf66f8c33dd810a509387e2787dac632ca665f2a63ae"
+    },
+    {
+     "id": "E6",
+     "path": "accounts/profile.py",
+     "start_line": 4,
+     "end_line": 6,
+     "digest": "ef1ed07e4c583d9d50dce30cfd6b1d4267d7c0361cfc3d4154654a920d2e1eb0"
+    }
+   ],
+   "state": "completed",
+   "error": null,
+   "attempt": 1,
+   "elapsed_ms": 14816.42
+  },
+  {
+   "id": "q2",
+   "strategy": "agent",
+   "policy": "evidence-v2",
+   "branches": [],
+   "grade": {
+    "answerable": true,
+    "coverage": 1.0,
+    "answered": false,
+    "abstained": true,
+    "coordinate": null,
+    "anchor_support": null,
+    "criteria": [
+     false,
+     false
+    ],
+    "correct": false,
+    "investigation": null
+   },
+   "status": "abstained",
+   "reason": "unsupported_detail",
+   "answer": {},
+   "events": [
+    {
+     "ms": 61.05,
+     "name": "inspect_snapshot",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "documents": 53
+    },
+    {
+     "ms": 178.46,
+     "mode": "vector",
+     "name": "search_code",
+     "count": 6,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 51.26,
+     "name": "find_symbol",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 35.23,
+     "name": "read_source_range",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 26.96,
+     "name": "get_dependencies",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 28.39,
+     "name": "get_reverse_dependencies",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 3003.01,
+     "name": "generate",
+     "stage": "model",
+     "attempt": 1,
+     "outcome": "unsupported_detail",
+     "input_tokens": 214,
+     "output_tokens": 32,
+     "first_token_ms": 1494.2,
+     "tokens_per_second": 20.59
+    }
+   ],
+   "evidence": [
+    {
+     "id": "E1",
+     "path": "accounts/profile.py",
+     "start_line": 8,
+     "end_line": 9,
+     "digest": "e040d8474db4a6e22d8766c597042e489eddc670ea683796b21304968926c7ff"
+    },
+    {
+     "id": "E2",
+     "path": "accounts/profile.py",
+     "start_line": 4,
+     "end_line": 6,
+     "digest": "ef1ed07e4c583d9d50dce30cfd6b1d4267d7c0361cfc3d4154654a920d2e1eb0"
+    },
+    {
+     "id": "E3",
+     "path": "accounts/profile.py",
+     "start_line": 1,
+     "end_line": 2,
+     "digest": "209ee04f6890c3ec5f89d5352d117eb1a6ca3db54b1082778a77cb52ae7405ad"
+    },
+    {
+     "id": "E4",
+     "path": "accounts/reset.py",
+     "start_line": 3,
+     "end_line": 4,
+     "digest": "6e8ff63cadbc0d5668241b0dd27abd2ae1132b900d905b12f9b9b9a2fb4ac390"
+    },
+    {
+     "id": "E5",
+     "path": "accounts/login.py",
+     "start_line": 15,
+     "end_line": 16,
+     "digest": "ac9487b264f7c6d39ecbaf66f8c33dd810a509387e2787dac632ca665f2a63ae"
+    }
+   ],
+   "state": "completed",
+   "error": null,
+   "attempt": 1,
+   "elapsed_ms": 4924.8
+  },
+  {
+   "id": "q3",
+   "strategy": "agent",
+   "policy": "evidence-v2",
+   "branches": [],
+   "grade": {
+    "answerable": true,
+    "coverage": 1.0,
+    "answered": true,
+    "abstained": false,
+    "coordinate": true,
+    "anchor_support": true,
+    "criteria": [
+     true,
+     true
+    ],
+    "correct": true,
+    "investigation": null
+   },
+   "status": "answered",
+   "reason": "",
+   "answer": {
+    "summary": "display_name() uses profile.alias or profile.email.split('@')[0] for an empty alias.",
+    "evidence": "E1"
+   },
+   "events": [
+    {
+     "ms": 336.0,
+     "name": "inspect_snapshot",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "documents": 53
+    },
+    {
+     "ms": 91.47,
+     "mode": "vector",
+     "name": "search_code",
+     "count": 6,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 27.54,
+     "name": "find_symbol",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 16.97,
+     "name": "read_source_range",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 28.93,
+     "name": "get_dependencies",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 29.32,
+     "name": "get_reverse_dependencies",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 2843.99,
+     "name": "generate",
+     "stage": "model",
+     "attempt": 1,
+     "outcome": "validated",
+     "input_tokens": 223,
+     "output_tokens": 36,
+     "first_token_ms": 1600.66,
+     "tokens_per_second": 28.22
+    }
+   ],
+   "evidence": [
+    {
+     "id": "E1",
+     "path": "accounts/profile.py",
+     "start_line": 1,
+     "end_line": 2,
+     "digest": "209ee04f6890c3ec5f89d5352d117eb1a6ca3db54b1082778a77cb52ae7405ad"
+    },
+    {
+     "id": "E2",
+     "path": "accounts/profile.py",
+     "start_line": 4,
+     "end_line": 6,
+     "digest": "ef1ed07e4c583d9d50dce30cfd6b1d4267d7c0361cfc3d4154654a920d2e1eb0"
+    },
+    {
+     "id": "E3",
+     "path": "ui/Member.tsx",
+     "start_line": 2,
+     "end_line": 2,
+     "digest": "3d978625ac6495aacd17bd64539f051bffba5bf8a0385e668fd49ec429050eb4"
+    },
+    {
+     "id": "E4",
+     "path": "accounts/sessions.py",
+     "start_line": 12,
+     "end_line": 13,
+     "digest": "967122c6c6db41e3b68b46c0d83fedb157a694600edc9641decf40f3e7a31b7b"
+    },
+    {
+     "id": "E5",
+     "path": "accounts/sessions.py",
+     "start_line": 4,
+     "end_line": 5,
+     "digest": "7609428cd17ecbef96757eb9f88d612262582f3961e4e430e577f1ef72cafca3"
+    }
+   ],
+   "state": "completed",
+   "error": null,
+   "attempt": 1,
+   "elapsed_ms": 5500.06
+  },
+  {
+   "id": "q4",
+   "strategy": "agent",
+   "policy": "evidence-v2",
+   "branches": [],
+   "grade": {
+    "answerable": true,
+    "coverage": 1.0,
+    "answered": true,
+    "abstained": false,
+    "coordinate": true,
+    "anchor_support": true,
+    "criteria": [
+     true,
+     true,
+     true
+    ],
+    "correct": true,
+    "investigation": null
+   },
+   "status": "answered",
+   "reason": "",
+   "answer": {
+    "summary": "recoverable() returns 429 or 500 <= status < 600",
+    "evidence": "E1"
+   },
+   "events": [
+    {
+     "ms": 21.94,
+     "name": "inspect_snapshot",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "documents": 53
+    },
+    {
+     "ms": 125.38,
+     "mode": "vector",
+     "name": "search_code",
+     "count": 6,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 32.58,
+     "name": "find_symbol",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 30.38,
+     "name": "read_source_range",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 27.26,
+     "name": "get_dependencies",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 27.34,
+     "name": "get_reverse_dependencies",
+     "count": 2,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 34.9,
+     "name": "read_file",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 41.14,
+     "name": "find_dependency_path",
+     "count": 2,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 3676.24,
+     "name": "generate",
+     "stage": "model",
+     "attempt": 1,
+     "outcome": "validated",
+     "input_tokens": 287,
+     "output_tokens": 38,
+     "first_token_ms": 1946.48,
+     "tokens_per_second": 21.44
+    }
+   ],
+   "evidence": [
+    {
+     "id": "E1",
+     "path": "queue/retry.py",
+     "start_line": 7,
+     "end_line": 8,
+     "digest": "324278f8958420f9c8fe2435d51dc245ae7a234067cd40065756f9e0833f574f"
+    },
+    {
+     "id": "E3",
+     "path": "queue/send.py",
+     "start_line": 3,
+     "end_line": 7,
+     "digest": "9e5b8d4e156b99a11ccd3d34fc1828b5df8970ded420c1a582dfba7add76867d"
+    },
+    {
+     "id": "E2",
+     "path": "accounts/reset.py",
+     "start_line": 6,
+     "end_line": 11,
+     "digest": "1880ce1a1e3202c37819a60b0428f728a7088d0d40cb8598627c9b147e4da69c"
+    },
+    {
+     "id": "E4",
+     "path": "accounts/reset.py",
+     "start_line": 3,
+     "end_line": 4,
+     "digest": "6e8ff63cadbc0d5668241b0dd27abd2ae1132b900d905b12f9b9b9a2fb4ac390"
+    },
+    {
+     "id": "E6",
+     "path": "accounts/policy.py",
+     "start_line": 8,
+     "end_line": 9,
+     "digest": "e2f6389c34f9f8f79cb9dfd84a12be4fe6784f078d142dfb735aa135d0f38868"
+    }
+   ],
+   "state": "completed",
+   "error": null,
+   "attempt": 1,
+   "elapsed_ms": 7228.51
+  },
+  {
+   "id": "q5",
+   "strategy": "agent",
+   "policy": "evidence-v2",
+   "branches": [],
+   "grade": {
+    "answerable": true,
+    "coverage": 1.0,
+    "answered": false,
+    "abstained": true,
+    "coordinate": null,
+    "anchor_support": null,
+    "criteria": [
+     false,
+     false
+    ],
+    "correct": false,
+    "investigation": null
+   },
+   "status": "abstained",
+   "reason": "unsupported_detail",
+   "answer": {},
+   "events": [
+    {
+     "ms": 27.32,
+     "name": "inspect_snapshot",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "documents": 53
+    },
+    {
+     "ms": 84.99,
+     "mode": "vector",
+     "name": "search_code",
+     "count": 6,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 42.4,
+     "name": "find_symbol",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 34.85,
+     "name": "read_source_range",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 34.91,
+     "name": "get_dependencies",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 38.03,
+     "name": "get_reverse_dependencies",
+     "count": 2,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 38.52,
+     "name": "read_file",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 52.24,
+     "name": "find_dependency_path",
+     "count": 2,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 3902.78,
+     "name": "generate",
+     "stage": "model",
+     "attempt": 1,
+     "outcome": "unsupported_detail",
+     "input_tokens": 232,
+     "output_tokens": 42,
+     "first_token_ms": 1909.32,
+     "tokens_per_second": 20.61
+    }
+   ],
+   "evidence": [
+    {
+     "id": "E1",
+     "path": "queue/retry.py",
+     "start_line": 3,
+     "end_line": 5,
+     "digest": "2d8824bcf9c8bd72aa4b9b382d191362c342dfdba3de2e09770c182d58c0aab9"
+    },
+    {
+     "id": "E3",
+     "path": "queue/send.py",
+     "start_line": 1,
+     "end_line": 2,
+     "digest": "a3dccf36fa62cc19fcbb7b6936c77d55115c6cccc488139f34dce22a9d53d8f2"
+    },
+    {
+     "id": "E5",
+     "path": "queue/send.py",
+     "start_line": 3,
+     "end_line": 7,
+     "digest": "9e5b8d4e156b99a11ccd3d34fc1828b5df8970ded420c1a582dfba7add76867d"
+    },
+    {
+     "id": "E6",
+     "path": "accounts/policy.py",
+     "start_line": 2,
+     "end_line": 2,
+     "digest": "9f4de972bbd01e89400c76f4fe2c6eb2a41288849f2f4b6bca4e95891a9127a7"
+    },
+    {
+     "id": "E2",
+     "path": "queue/retry.py",
+     "start_line": 1,
+     "end_line": 1,
+     "digest": "f36d8748cd69b34ca3d9607c8befceb2eff40d7728097276d6aad94681e07acb"
+    }
+   ],
+   "state": "completed",
+   "error": null,
+   "attempt": 1,
+   "elapsed_ms": 5748.59
+  },
+  {
+   "id": "q6",
+   "strategy": "agent",
+   "policy": "evidence-v2",
+   "branches": [],
+   "grade": {
+    "answerable": true,
+    "coverage": 1.0,
+    "answered": true,
+    "abstained": false,
+    "coordinate": true,
+    "anchor_support": true,
+    "criteria": [
+     true,
+     true
+    ],
+    "correct": true,
+    "investigation": null
+   },
+   "status": "answered",
+   "reason": "",
+   "answer": {
+    "summary": "The `export_rows` function writes the header with the columns 'sku' and 'quantity'.",
+    "evidence": "E1"
+   },
+   "events": [
+    {
+     "ms": 25.94,
+     "name": "inspect_snapshot",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "documents": 53
+    },
+    {
+     "ms": 122.51,
+     "mode": "vector",
+     "name": "search_code",
+     "count": 6,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 36.73,
+     "name": "find_symbol",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 33.24,
+     "name": "read_source_range",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 40.56,
+     "name": "get_dependencies",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 18.41,
+     "name": "get_reverse_dependencies",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 3158.48,
+     "name": "generate",
+     "stage": "model",
+     "attempt": 1,
+     "outcome": "validated",
+     "input_tokens": 240,
+     "output_tokens": 37,
+     "first_token_ms": 1663.13,
+     "tokens_per_second": 24.14
+    }
+   ],
+   "evidence": [
+    {
+     "id": "E1",
+     "path": "data/export.py",
+     "start_line": 3,
+     "end_line": 7,
+     "digest": "ef70642df1fd2f7e5260e6fb93e4d44cbd0b802b4aab665dd34e479aa1ded766"
+    },
+    {
+     "id": "E2",
+     "path": "data/export.py",
+     "start_line": 1,
+     "end_line": 2,
+     "digest": "ac580dadffeea2191ae6e8a139f2d83a843a2bba10383db992ac08c7091b9843"
+    },
+    {
+     "id": "E3",
+     "path": "data/export.py",
+     "start_line": 9,
+     "end_line": 10,
+     "digest": "4897d64019d1c199e0968376f729687d0f4e0b780d83e2a40a4f16c0da2b8e4f"
+    },
+    {
+     "id": "E4",
+     "path": "ui/pager.js",
+     "start_line": 2,
+     "end_line": 4,
+     "digest": "9e858ae8dfa86687506d2217face061336eb3bbda7697b113c5b36fc3034e45e"
+    },
+    {
+     "id": "E5",
+     "path": "settings.ts",
+     "start_line": 1,
+     "end_line": 1,
+     "digest": "3993e9d0e6d05769383fda62ea7e08cc5765445537f40d8bd19496a7b8f865c6"
+    }
+   ],
+   "state": "completed",
+   "error": null,
+   "attempt": 1,
+   "elapsed_ms": 4560.96
+  },
+  {
+   "id": "q7",
+   "strategy": "agent",
+   "policy": "evidence-v2",
+   "branches": [],
+   "grade": {
+    "answerable": true,
+    "coverage": 1.0,
+    "answered": true,
+    "abstained": false,
+    "coordinate": true,
+    "anchor_support": true,
+    "criteria": [
+     true,
+     false
+    ],
+    "correct": false,
+    "investigation": null
+   },
+   "status": "answered",
+   "reason": "",
+   "answer": {
+    "summary": "The `trim_history()` function filters records based on the `created_at` attribute, ensuring that only records created after a specified cutoff are retained.",
+    "evidence": "E1"
+   },
+   "events": [
+    {
+     "ms": 18.87,
+     "name": "inspect_snapshot",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "documents": 53
+    },
+    {
+     "ms": 75.51,
+     "mode": "vector",
+     "name": "search_code",
+     "count": 6,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 30.06,
+     "name": "find_symbol",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 22.61,
+     "name": "read_source_range",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 28.49,
+     "name": "get_dependencies",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 30.26,
+     "name": "get_reverse_dependencies",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 4701.79,
+     "name": "generate",
+     "stage": "model",
+     "attempt": 1,
+     "outcome": "validated",
+     "input_tokens": 285,
+     "output_tokens": 46,
+     "first_token_ms": 1960.77,
+     "tokens_per_second": 16.45
+    }
+   ],
+   "evidence": [
+    {
+     "id": "E1",
+     "path": "data/export.py",
+     "start_line": 9,
+     "end_line": 10,
+     "digest": "4897d64019d1c199e0968376f729687d0f4e0b780d83e2a40a4f16c0da2b8e4f"
+    },
+    {
+     "id": "E2",
+     "path": "accounts/sessions.py",
+     "start_line": 7,
+     "end_line": 10,
+     "digest": "560444488c7dfe64a042cb93811a79ec08749b7d7674be15679d37c406e6d617"
+    },
+    {
+     "id": "E3",
+     "path": "accounts/profile.py",
+     "start_line": 4,
+     "end_line": 6,
+     "digest": "ef1ed07e4c583d9d50dce30cfd6b1d4267d7c0361cfc3d4154654a920d2e1eb0"
+    },
+    {
+     "id": "E4",
+     "path": "accounts/policy.py",
+     "start_line": 8,
+     "end_line": 9,
+     "digest": "e2f6389c34f9f8f79cb9dfd84a12be4fe6784f078d142dfb735aa135d0f38868"
+    },
+    {
+     "id": "E5",
+     "path": "data/catalog.py",
+     "start_line": 1,
+     "end_line": 8,
+     "digest": "30ef94ae42ebd65e0265b41171140d3673af9292c047afa28302a9a6d4696920"
+    }
+   ],
+   "state": "completed",
+   "error": null,
+   "attempt": 1,
+   "elapsed_ms": 7238.46
+  },
+  {
+   "id": "q8",
+   "strategy": "agent",
+   "policy": "evidence-v2",
+   "branches": [],
+   "grade": {
+    "answerable": true,
+    "coverage": 1.0,
+    "answered": false,
+    "abstained": true,
+    "coordinate": null,
+    "anchor_support": null,
+    "criteria": [
+     false
+    ],
+    "correct": false,
+    "investigation": null
+   },
+   "status": "abstained",
+   "reason": "unsupported_detail",
+   "answer": {},
+   "events": [
+    {
+     "ms": 16.59,
+     "name": "inspect_snapshot",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "documents": 53
+    },
+    {
+     "ms": 70.18,
+     "mode": "vector",
+     "name": "search_code",
+     "count": 6,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 51.14,
+     "name": "find_symbol",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 20.31,
+     "name": "read_source_range",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 27.11,
+     "name": "get_dependencies",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 22.17,
+     "name": "get_reverse_dependencies",
+     "count": 2,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 15.99,
+     "name": "read_file",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 17.47,
+     "name": "find_dependency_path",
+     "count": 3,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 3882.38,
+     "name": "generate",
+     "stage": "model",
+     "attempt": 1,
+     "outcome": "unsupported_detail",
+     "input_tokens": 290,
+     "output_tokens": 38,
+     "first_token_ms": 1989.29,
+     "tokens_per_second": 19.6
+    }
+   ],
+   "evidence": [
+    {
+     "id": "E1",
+     "path": "billing/charges.py",
+     "start_line": 4,
+     "end_line": 5,
+     "digest": "918e94fc47b7be37a3401758a254c14497fe1ab1b12789bc0d1f9df78b3a383a"
+    },
+    {
+     "id": "E2",
+     "path": "billing/checkout.py",
+     "start_line": 4,
+     "end_line": 7,
+     "digest": "b3d93fad6c8e4b13187c2881115627ac3854cb86a722bee5dac0e46c7e9649c2"
+    },
+    {
+     "id": "E3",
+     "path": "billing/checkout.py",
+     "start_line": 1,
+     "end_line": 3,
+     "digest": "4dd0f691b1d4a70c6ff04faf976c79f44710eff1b6b0ccd3546156a6f91dbf3f"
+    },
+    {
+     "id": "E6",
+     "path": "accounts/reset.py",
+     "start_line": 6,
+     "end_line": 11,
+     "digest": "1880ce1a1e3202c37819a60b0428f728a7088d0d40cb8598627c9b147e4da69c"
+    },
+    {
+     "id": "E4",
+     "path": "billing/charges.py",
+     "start_line": 7,
+     "end_line": 10,
+     "digest": "1cf658bbeeb53f86350db9393192967b1f282326141624d35a896cf6823a231d"
+    }
+   ],
+   "state": "completed",
+   "error": null,
+   "attempt": 1,
+   "elapsed_ms": 5262.97
+  },
+  {
+   "id": "q9",
+   "strategy": "agent",
+   "policy": "evidence-v2",
+   "branches": [],
+   "grade": {
+    "answerable": true,
+    "coverage": 1.0,
+    "answered": true,
+    "abstained": false,
+    "coordinate": true,
+    "anchor_support": true,
+    "criteria": [
+     true,
+     false
+    ],
+    "correct": false,
+    "investigation": null
+   },
+   "status": "answered",
+   "reason": "",
+   "answer": {
+    "summary": "The `memberLink` function encodes the identifier by using `encodeURIComponent` to safely encode the input string.",
+    "evidence": "E1"
+   },
+   "events": [
+    {
+     "ms": 53.44,
+     "name": "inspect_snapshot",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "documents": 53
+    },
+    {
+     "ms": 128.69,
+     "mode": "vector",
+     "name": "search_code",
+     "count": 5,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 32.07,
+     "name": "find_symbol",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 23.04,
+     "name": "read_source_range",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 27.44,
+     "name": "get_dependencies",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 36.66,
+     "name": "read_file",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 49.32,
+     "name": "find_dependency_path",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 3699.56,
+     "name": "generate",
+     "stage": "model",
+     "attempt": 1,
+     "outcome": "validated",
+     "input_tokens": 282,
+     "output_tokens": 39,
+     "first_token_ms": 2412.26,
+     "tokens_per_second": 29.63
+    }
+   ],
+   "evidence": [
+    {
+     "id": "E1",
+     "path": "client.ts",
+     "start_line": 7,
+     "end_line": 7,
+     "digest": "96ee70bce5d75e53ac8b8d835f19c6e092d52f895aff445a7737cc6ed97479b9"
+    },
+    {
+     "id": "E2",
+     "path": "ui/Member.tsx",
+     "start_line": 3,
+     "end_line": 5,
+     "digest": "baa99c2c8432c52e3e306516da5f67af1691eebdf446f334b61859d5656adfe1"
+    },
+    {
+     "id": "E4",
+     "path": "accounts/reset.py",
+     "start_line": 6,
+     "end_line": 11,
+     "digest": "1880ce1a1e3202c37819a60b0428f728a7088d0d40cb8598627c9b147e4da69c"
+    },
+    {
+     "id": "E3",
+     "path": "ui/Member.tsx",
+     "start_line": 2,
+     "end_line": 2,
+     "digest": "3d978625ac6495aacd17bd64539f051bffba5bf8a0385e668fd49ec429050eb4"
+    },
+    {
+     "id": "E6",
+     "path": "settings.ts",
+     "start_line": 1,
+     "end_line": 3,
+     "digest": "b78205d664efb390ac37085c4430648a45dcec21b810c13bdba3bb86f7cd088a"
+    }
+   ],
+   "state": "completed",
+   "error": null,
+   "attempt": 1,
+   "elapsed_ms": 6073.66
+  },
+  {
+   "id": "q10",
+   "strategy": "agent",
+   "policy": "evidence-v2",
+   "branches": [],
+   "grade": {
+    "answerable": true,
+    "coverage": 1.0,
+    "answered": true,
+    "abstained": false,
+    "coordinate": true,
+    "anchor_support": true,
+    "criteria": [
+     true,
+     true
+    ],
+    "correct": true,
+    "investigation": null
+   },
+   "status": "answered",
+   "reason": "",
+   "answer": {
+    "summary": "The `anonymize()` method overwrites the `email` and `alias` properties, with `email` set to `None` and `alias` set to 'Former member'.",
+    "evidence": "E1"
+   },
+   "events": [
+    {
+     "ms": 16.68,
+     "name": "inspect_snapshot",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "documents": 53
+    },
+    {
+     "ms": 94.09,
+     "mode": "vector",
+     "name": "search_code",
+     "count": 6,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 33.46,
+     "name": "find_symbol",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 22.91,
+     "name": "read_source_range",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 26.81,
+     "name": "get_dependencies",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 21.31,
+     "name": "get_reverse_dependencies",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 3649.47,
+     "name": "generate",
+     "stage": "model",
+     "attempt": 1,
+     "outcome": "validated",
+     "input_tokens": 211,
+     "output_tokens": 56,
+     "first_token_ms": 1425.53,
+     "tokens_per_second": 24.75
+    }
+   ],
+   "evidence": [
+    {
+     "id": "E1",
+     "path": "accounts/profile.py",
+     "start_line": 4,
+     "end_line": 6,
+     "digest": "ef1ed07e4c583d9d50dce30cfd6b1d4267d7c0361cfc3d4154654a920d2e1eb0"
+    },
+    {
+     "id": "E2",
+     "path": "accounts/profile.py",
+     "start_line": 8,
+     "end_line": 9,
+     "digest": "e040d8474db4a6e22d8766c597042e489eddc670ea683796b21304968926c7ff"
+    },
+    {
+     "id": "E3",
+     "path": "accounts/profile.py",
+     "start_line": 1,
+     "end_line": 2,
+     "digest": "209ee04f6890c3ec5f89d5352d117eb1a6ca3db54b1082778a77cb52ae7405ad"
+    },
+    {
+     "id": "E4",
+     "path": "ui/Member.tsx",
+     "start_line": 2,
+     "end_line": 2,
+     "digest": "3d978625ac6495aacd17bd64539f051bffba5bf8a0385e668fd49ec429050eb4"
+    },
+    {
+     "id": "E5",
+     "path": "accounts/login.py",
+     "start_line": 15,
+     "end_line": 16,
+     "digest": "ac9487b264f7c6d39ecbaf66f8c33dd810a509387e2787dac632ca665f2a63ae"
+    }
+   ],
+   "state": "completed",
+   "error": null,
+   "attempt": 1,
+   "elapsed_ms": 4942.44
+  },
+  {
+   "id": "q11",
+   "strategy": "agent",
+   "policy": "evidence-v2",
+   "branches": [],
+   "grade": {
+    "answerable": true,
+    "coverage": 1.0,
+    "answered": true,
+    "abstained": false,
+    "coordinate": true,
+    "anchor_support": true,
+    "criteria": [
+     true,
+     false,
+     false
+    ],
+    "correct": false,
+    "investigation": null
+   },
+   "status": "answered",
+   "reason": "",
+   "answer": {
+    "summary": "Purchase() computes the amount before discount by first calculating the subtotal and then subtracting the rebate.",
+    "evidence": "E1"
+   },
+   "events": [
+    {
+     "ms": 29.97,
+     "name": "inspect_snapshot",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "documents": 53
+    },
+    {
+     "ms": 92.81,
+     "mode": "vector",
+     "name": "search_code",
+     "count": 6,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 31.07,
+     "name": "find_symbol",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 22.51,
+     "name": "read_source_range",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 33.39,
+     "name": "get_dependencies",
+     "count": 3,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 30.49,
+     "name": "read_file",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 30.63,
+     "name": "find_dependency_path",
+     "count": 3,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 2697.65,
+     "name": "generate",
+     "stage": "model",
+     "attempt": 1,
+     "outcome": "validated",
+     "input_tokens": 254,
+     "output_tokens": 36,
+     "first_token_ms": 1543.09,
+     "tokens_per_second": 30.36
+    }
+   ],
+   "evidence": [
+    {
+     "id": "E1",
+     "path": "billing/checkout.py",
+     "start_line": 4,
+     "end_line": 7,
+     "digest": "b3d93fad6c8e4b13187c2881115627ac3854cb86a722bee5dac0e46c7e9649c2"
+    },
+    {
+     "id": "E2",
+     "path": "billing/charges.py",
+     "start_line": 1,
+     "end_line": 2,
+     "digest": "7daa60dec0cc2f312bfb51d0ca0d654ef371f8fbbccd91b807d76cefd852eada"
+    },
+    {
+     "id": "E3",
+     "path": "billing/charges.py",
+     "start_line": 4,
+     "end_line": 5,
+     "digest": "918e94fc47b7be37a3401758a254c14497fe1ab1b12789bc0d1f9df78b3a383a"
+    },
+    {
+     "id": "E4",
+     "path": "billing/checkout.py",
+     "start_line": 1,
+     "end_line": 3,
+     "digest": "4dd0f691b1d4a70c6ff04faf976c79f44710eff1b6b0ccd3546156a6f91dbf3f"
+    },
+    {
+     "id": "E6",
+     "path": "billing/charges.py",
+     "start_line": 7,
+     "end_line": 10,
+     "digest": "1cf658bbeeb53f86350db9393192967b1f282326141624d35a896cf6823a231d"
+    }
+   ],
+   "state": "completed",
+   "error": null,
+   "attempt": 1,
+   "elapsed_ms": 4967.37
+  },
+  {
+   "id": "q12",
+   "strategy": "agent",
+   "policy": "evidence-v2",
+   "branches": [],
+   "grade": {
+    "answerable": true,
+    "coverage": 1.0,
+    "answered": true,
+    "abstained": false,
+    "coordinate": true,
+    "anchor_support": true,
+    "criteria": [
+     true,
+     false,
+     false
+    ],
+    "correct": false,
+    "investigation": null
+   },
+   "status": "answered",
+   "reason": "",
+   "answer": {
+    "summary": "Dispatch() uses next_delay() to determine the delay based on the status of the message.",
+    "evidence": "E1"
+   },
+   "events": [
+    {
+     "ms": 20.2,
+     "name": "inspect_snapshot",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "documents": 53
+    },
+    {
+     "ms": 110.1,
+     "mode": "vector",
+     "name": "search_code",
+     "count": 6,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 70.08,
+     "name": "find_symbol",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 24.64,
+     "name": "read_source_range",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 31.54,
+     "name": "get_dependencies",
+     "count": 2,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 25.1,
+     "name": "read_file",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 67.53,
+     "name": "find_dependency_path",
+     "count": 2,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 3678.95,
+     "name": "generate",
+     "stage": "model",
+     "attempt": 1,
+     "outcome": "validated",
+     "input_tokens": 264,
+     "output_tokens": 35,
+     "first_token_ms": 2391.86,
+     "tokens_per_second": 26.44
+    }
+   ],
+   "evidence": [
+    {
+     "id": "E1",
+     "path": "queue/send.py",
+     "start_line": 3,
+     "end_line": 7,
+     "digest": "9e5b8d4e156b99a11ccd3d34fc1828b5df8970ded420c1a582dfba7add76867d"
+    },
+    {
+     "id": "E2",
+     "path": "queue/send.py",
+     "start_line": 1,
+     "end_line": 2,
+     "digest": "a3dccf36fa62cc19fcbb7b6936c77d55115c6cccc488139f34dce22a9d53d8f2"
+    },
+    {
+     "id": "E3",
+     "path": "queue/retry.py",
+     "start_line": 3,
+     "end_line": 5,
+     "digest": "2d8824bcf9c8bd72aa4b9b382d191362c342dfdba3de2e09770c182d58c0aab9"
+    },
+    {
+     "id": "E5",
+     "path": "queue/retry.py",
+     "start_line": 7,
+     "end_line": 8,
+     "digest": "324278f8958420f9c8fe2435d51dc245ae7a234067cd40065756f9e0833f574f"
+    },
+    {
+     "id": "E6",
+     "path": "accounts/reset.py",
+     "start_line": 3,
+     "end_line": 4,
+     "digest": "6e8ff63cadbc0d5668241b0dd27abd2ae1132b900d905b12f9b9b9a2fb4ac390"
+    }
+   ],
+   "state": "completed",
+   "error": null,
+   "attempt": 1,
+   "elapsed_ms": 7115.42
+  },
+  {
+   "id": "q13",
+   "strategy": "agent",
+   "policy": "evidence-v2",
+   "branches": [],
+   "grade": {
+    "answerable": true,
+    "coverage": 1.0,
+    "answered": true,
+    "abstained": false,
+    "coordinate": true,
+    "anchor_support": true,
+    "criteria": [
+     false,
+     false
+    ],
+    "correct": false,
+    "investigation": null
+   },
+   "status": "answered",
+   "reason": "",
+   "answer": {
+    "summary": "Issue() calculates expiry and adds a session duration based on the current time.",
+    "evidence": "E2"
+   },
+   "events": [
+    {
+     "ms": 18.59,
+     "name": "inspect_snapshot",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "documents": 53
+    },
+    {
+     "ms": 70.91,
+     "mode": "vector",
+     "name": "search_code",
+     "count": 6,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 23.19,
+     "name": "find_symbol",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 18.3,
+     "name": "read_source_range",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 27.11,
+     "name": "get_dependencies",
+     "count": 2,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 29.61,
+     "name": "read_file",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 27.9,
+     "name": "find_dependency_path",
+     "count": 2,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 2884.22,
+     "name": "generate",
+     "stage": "model",
+     "attempt": 1,
+     "outcome": "validated",
+     "input_tokens": 245,
+     "output_tokens": 32,
+     "first_token_ms": 1764.94,
+     "tokens_per_second": 27.73
+    }
+   ],
+   "evidence": [
+    {
+     "id": "E2",
+     "path": "accounts/sessions.py",
+     "start_line": 4,
+     "end_line": 5,
+     "digest": "7609428cd17ecbef96757eb9f88d612262582f3961e4e430e577f1ef72cafca3"
+    },
+    {
+     "id": "E3",
+     "path": "accounts/policy.py",
+     "start_line": 2,
+     "end_line": 2,
+     "digest": "9f4de972bbd01e89400c76f4fe2c6eb2a41288849f2f4b6bca4e95891a9127a7"
+    },
+    {
+     "id": "E4",
+     "path": "queue/retry.py",
+     "start_line": 3,
+     "end_line": 5,
+     "digest": "2d8824bcf9c8bd72aa4b9b382d191362c342dfdba3de2e09770c182d58c0aab9"
+    },
+    {
+     "id": "E1",
+     "path": "accounts/reset.py",
+     "start_line": 3,
+     "end_line": 4,
+     "digest": "6e8ff63cadbc0d5668241b0dd27abd2ae1132b900d905b12f9b9b9a2fb4ac390"
+    },
+    {
+     "id": "E6",
+     "path": "accounts/sessions.py",
+     "start_line": 7,
+     "end_line": 10,
+     "digest": "560444488c7dfe64a042cb93811a79ec08749b7d7674be15679d37c406e6d617"
+    }
+   ],
+   "state": "completed",
+   "error": null,
+   "attempt": 1,
+   "elapsed_ms": 4390.71
+  },
+  {
+   "id": "q14",
+   "strategy": "agent",
+   "policy": "evidence-v2",
+   "branches": [],
+   "grade": {
+    "answerable": true,
+    "coverage": 1.0,
+    "answered": false,
+    "abstained": true,
+    "coordinate": null,
+    "anchor_support": null,
+    "criteria": [
+     false,
+     false,
+     false
+    ],
+    "correct": false,
+    "investigation": null
+   },
+   "status": "abstained",
+   "reason": "unsupported_detail",
+   "answer": {},
+   "events": [
+    {
+     "ms": 17.63,
+     "name": "inspect_snapshot",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "documents": 53
+    },
+    {
+     "ms": 74.06,
+     "mode": "vector",
+     "name": "search_code",
+     "count": 6,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 27.81,
+     "name": "find_symbol",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 20.18,
+     "name": "read_source_range",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 26.95,
+     "name": "get_dependencies",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 16.82,
+     "name": "read_file",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 19.15,
+     "name": "find_dependency_path",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 3637.39,
+     "name": "generate",
+     "stage": "model",
+     "attempt": 1,
+     "outcome": "unsupported_detail",
+     "input_tokens": 233,
+     "output_tokens": 46,
+     "first_token_ms": 1524.59,
+     "tokens_per_second": 21.31
+    }
+   ],
+   "evidence": [
+    {
+     "id": "E1",
+     "path": "accounts/reset.py",
+     "start_line": 3,
+     "end_line": 4,
+     "digest": "6e8ff63cadbc0d5668241b0dd27abd2ae1132b900d905b12f9b9b9a2fb4ac390"
+    },
+    {
+     "id": "E2",
+     "path": "accounts/policy.py",
+     "start_line": 3,
+     "end_line": 3,
+     "digest": "97e8be850cc11be8e5efddd137f04ab8f132358268231444722434498b10cfe0"
+    },
+    {
+     "id": "E4",
+     "path": "accounts/reset.py",
+     "start_line": 6,
+     "end_line": 11,
+     "digest": "1880ce1a1e3202c37819a60b0428f728a7088d0d40cb8598627c9b147e4da69c"
+    },
+    {
+     "id": "E5",
+     "path": "accounts/reset.py",
+     "start_line": 1,
+     "end_line": 2,
+     "digest": "b84631aa95ad04b40e34fb2c48e646959c694d3a8e6c5039033dd52967cc3ad4"
+    },
+    {
+     "id": "E6",
+     "path": "accounts/policy.py",
+     "start_line": 2,
+     "end_line": 2,
+     "digest": "9f4de972bbd01e89400c76f4fe2c6eb2a41288849f2f4b6bca4e95891a9127a7"
+    }
+   ],
+   "state": "completed",
+   "error": null,
+   "attempt": 1,
+   "elapsed_ms": 4552.21
+  },
+  {
+   "id": "q15",
+   "strategy": "agent",
+   "policy": "evidence-v2",
+   "branches": [],
+   "grade": {
+    "answerable": true,
+    "coverage": 1.0,
+    "answered": true,
+    "abstained": false,
+    "coordinate": true,
+    "anchor_support": true,
+    "criteria": [
+     false,
+     false
+    ],
+    "correct": false,
+    "investigation": null
+   },
+   "status": "answered",
+   "reason": "",
+   "answer": {
+    "summary": "pageCount() uses the configured page size by calculating the number of items to display per page.",
+    "evidence": "E1"
+   },
+   "events": [
+    {
+     "ms": 19.71,
+     "name": "inspect_snapshot",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "documents": 53
+    },
+    {
+     "ms": 124.78,
+     "mode": "vector",
+     "name": "search_code",
+     "count": 5,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 34.54,
+     "name": "find_symbol",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 22.9,
+     "name": "read_source_range",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 28.33,
+     "name": "get_dependencies",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 21.08,
+     "name": "read_file",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 33.43,
+     "name": "find_dependency_path",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 2973.37,
+     "name": "generate",
+     "stage": "model",
+     "attempt": 1,
+     "outcome": "validated",
+     "input_tokens": 169,
+     "output_tokens": 35,
+     "first_token_ms": 1580.77,
+     "tokens_per_second": 24.43
+    }
+   ],
+   "evidence": [
+    {
+     "id": "E1",
+     "path": "ui/pager.js",
+     "start_line": 5,
+     "end_line": 5,
+     "digest": "411aa5869666c65072df3bf03cccabfb2830a41887c3aabd53f7cf17dd50c279"
+    },
+    {
+     "id": "E3",
+     "path": "ui/pager.js",
+     "start_line": 2,
+     "end_line": 4,
+     "digest": "9e858ae8dfa86687506d2217face061336eb3bbda7697b113c5b36fc3034e45e"
+    },
+    {
+     "id": "E2",
+     "path": "settings.ts",
+     "start_line": 1,
+     "end_line": 1,
+     "digest": "3993e9d0e6d05769383fda62ea7e08cc5765445537f40d8bd19496a7b8f865c6"
+    }
+   ],
+   "state": "completed",
+   "error": null,
+   "attempt": 1,
+   "elapsed_ms": 5401.56
+  },
+  {
+   "id": "q16",
+   "strategy": "agent",
+   "policy": "evidence-v2",
+   "branches": [],
+   "grade": {
+    "answerable": true,
+    "coverage": 1.0,
+    "answered": false,
+    "abstained": true,
+    "coordinate": null,
+    "anchor_support": null,
+    "criteria": [
+     false,
+     false
+    ],
+    "correct": false,
+    "investigation": null
+   },
+   "status": "abstained",
+   "reason": "tool_limit",
+   "answer": {},
+   "events": [
+    {
+     "ms": 13.75,
+     "name": "inspect_snapshot",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "documents": 53
+    },
+    {
+     "ms": 64.7,
+     "mode": "vector",
+     "name": "search_code",
+     "count": 5,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 22.3,
+     "name": "find_symbol",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 15.6,
+     "name": "find_symbol",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 36.89,
+     "mode": "keyword",
+     "name": "search_code",
+     "count": 6,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 14.85,
+     "name": "read_source_range",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 24.76,
+     "name": "get_dependencies",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 31.92,
+     "name": "read_file",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    }
+   ],
+   "evidence": [
+    {
+     "id": "E1",
+     "path": "client.ts",
+     "start_line": 2,
+     "end_line": 6,
+     "digest": "cc5370bdbbbb7b79d618b01dcc232c23ae3cd52e9d78a7afa5f2242539ad3a9f"
+    },
+    {
+     "id": "E2",
+     "path": "client.ts",
+     "start_line": 1,
+     "end_line": 1,
+     "digest": "0b05a90086f13358b53120533764bf90ad5ddee3c6d5b27a2079a88a6e795695"
+    },
+    {
+     "id": "E3",
+     "path": "settings.ts",
+     "start_line": 3,
+     "end_line": 3,
+     "digest": "ba9c55544871f0fea942cfb1ade2006e8254310019515a306d37d01bb65ebd39"
+    },
+    {
+     "id": "E6",
+     "path": "accounts/profile.py",
+     "start_line": 4,
+     "end_line": 6,
+     "digest": "ef1ed07e4c583d9d50dce30cfd6b1d4267d7c0361cfc3d4154654a920d2e1eb0"
+    },
+    {
+     "id": "E7",
+     "path": "accounts/profile.py",
+     "start_line": 1,
+     "end_line": 2,
+     "digest": "209ee04f6890c3ec5f89d5352d117eb1a6ca3db54b1082778a77cb52ae7405ad"
+    }
+   ],
+   "state": "completed",
+   "error": null,
+   "attempt": 1,
+   "elapsed_ms": 2651.93
+  },
+  {
+   "id": "q17",
+   "strategy": "agent",
+   "policy": "evidence-v2",
+   "branches": [
+    {
+     "related": [],
+     "evidence": "E1",
+     "guard_line": 7,
+     "error_match": true,
+     "exception_line": 8
+    },
+    {
+     "related": [],
+     "evidence": "E6",
+     "guard_line": 8,
+     "error_match": false,
+     "exception_line": 9
+    }
+   ],
+   "grade": {
+    "answerable": true,
+    "coverage": 0.5,
+    "answered": true,
+    "abstained": false,
+    "coordinate": true,
+    "anchor_support": true,
+    "criteria": [
+     false,
+     false,
+     false
+    ],
+    "correct": false,
+    "investigation": false
+   },
+   "status": "investigated",
+   "reason": "",
+   "answer": {
+    "fix": "Add a check to ensure the member is not suspended before proceeding with the authentication process.",
+    "test": "Add a test case to verify that the `authenticate()` function raises a `Locked` exception when the member is suspended.",
+    "summary": "The `authenticate()` function rejects a member before checking proof due to a `Locked` exception.",
+    "evidence": "E1"
+   },
+   "events": [
+    {
+     "ms": 22.73,
+     "name": "inspect_snapshot",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "documents": 53
+    },
+    {
+     "ms": 136.27,
+     "mode": "vector",
+     "name": "search_code",
+     "count": 6,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 34.22,
+     "name": "find_symbol",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 71.72,
+     "mode": "keyword",
+     "name": "search_code",
+     "count": 5,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 16.68,
+     "name": "read_source_range",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 24.83,
+     "name": "get_dependencies",
+     "count": 4,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 23.9,
+     "name": "get_reverse_dependencies",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 30.21,
+     "name": "read_file",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 5432.65,
+     "name": "generate",
+     "stage": "model",
+     "attempt": 1,
+     "outcome": "validated",
+     "input_tokens": 337,
+     "output_tokens": 87,
+     "first_token_ms": 2068.74,
+     "tokens_per_second": 25.61
+    }
+   ],
+   "evidence": [
+    {
+     "id": "E1",
+     "path": "accounts/login.py",
+     "start_line": 5,
+     "end_line": 13,
+     "digest": "d899a1d9ee42078bd03052e86c14b90fddb6cd017f7b9251e596dee563b91cc1"
+    },
+    {
+     "id": "E2",
+     "path": "accounts/errors.py",
+     "start_line": 1,
+     "end_line": 2,
+     "digest": "22849e156ddb9383aa5d0749d44b334863e505d5a55c7503151b8270a37fcc33"
+    },
+    {
+     "id": "E3",
+     "path": "accounts/errors.py",
+     "start_line": 4,
+     "end_line": 5,
+     "digest": "66fff924109950c942e8168125f8dcb03950a40fb7d767894065457d571d0d28"
+    },
+    {
+     "id": "E4",
+     "path": "accounts/login.py",
+     "start_line": 1,
+     "end_line": 4,
+     "digest": "a549d7a5e01361aacbd6791324f62dc37fcd528d0a60f3cd9f4368c6063e1744"
+    },
+    {
+     "id": "E6",
+     "path": "accounts/reset.py",
+     "start_line": 6,
+     "end_line": 11,
+     "digest": "1880ce1a1e3202c37819a60b0428f728a7088d0d40cb8598627c9b147e4da69c"
+    }
+   ],
+   "state": "completed",
+   "error": null,
+   "attempt": 1,
+   "elapsed_ms": 8802.67
+  },
+  {
+   "id": "q18",
+   "strategy": "agent",
+   "policy": "evidence-v2",
+   "branches": [
+    {
+     "related": [],
+     "evidence": "E1",
+     "guard_line": 8,
+     "error_match": true,
+     "exception_line": 9
+    },
+    {
+     "related": [],
+     "evidence": "E6",
+     "guard_line": 8,
+     "error_match": false,
+     "exception_line": 9
+    }
+   ],
+   "grade": {
+    "answerable": true,
+    "coverage": 1.0,
+    "answered": true,
+    "abstained": false,
+    "coordinate": true,
+    "anchor_support": true,
+    "criteria": [
+     false,
+     false
+    ],
+    "correct": false,
+    "investigation": false
+   },
+   "status": "investigated",
+   "reason": "",
+   "answer": {
+    "fix": "Add a check to ensure the link has not been used before attempting to redeem it.",
+    "test": "Add a test to verify that the link has not been used before attempting to redeem it.",
+    "summary": "The `consume()` function rejects a link even when it has never been used.",
+    "evidence": "E1"
+   },
+   "events": [
+    {
+     "ms": 18.52,
+     "name": "inspect_snapshot",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "documents": 53
+    },
+    {
+     "ms": 84.36,
+     "mode": "vector",
+     "name": "search_code",
+     "count": 5,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 28.76,
+     "name": "find_symbol",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 32.83,
+     "mode": "keyword",
+     "name": "search_code",
+     "count": 4,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 16.93,
+     "name": "read_source_range",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 25.83,
+     "name": "get_dependencies",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 24.46,
+     "name": "get_reverse_dependencies",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 17.3,
+     "name": "read_file",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 6439.98,
+     "name": "generate",
+     "stage": "model",
+     "attempt": 1,
+     "outcome": "validated",
+     "input_tokens": 357,
+     "output_tokens": 78,
+     "first_token_ms": 3281.88,
+     "tokens_per_second": 24.4
+    }
+   ],
+   "evidence": [
+    {
+     "id": "E1",
+     "path": "accounts/reset.py",
+     "start_line": 6,
+     "end_line": 11,
+     "digest": "1880ce1a1e3202c37819a60b0428f728a7088d0d40cb8598627c9b147e4da69c"
+    },
+    {
+     "id": "E3",
+     "path": "client.ts",
+     "start_line": 7,
+     "end_line": 7,
+     "digest": "96ee70bce5d75e53ac8b8d835f19c6e092d52f895aff445a7737cc6ed97479b9"
+    },
+    {
+     "id": "E5",
+     "path": "ui/Member.tsx",
+     "start_line": 3,
+     "end_line": 5,
+     "digest": "baa99c2c8432c52e3e306516da5f67af1691eebdf446f334b61859d5656adfe1"
+    },
+    {
+     "id": "E6",
+     "path": "billing/charges.py",
+     "start_line": 7,
+     "end_line": 10,
+     "digest": "1cf658bbeeb53f86350db9393192967b1f282326141624d35a896cf6823a231d"
+    },
+    {
+     "id": "E7",
+     "path": "accounts/policy.py",
+     "start_line": 1,
+     "end_line": 9,
+     "digest": "f75d3dcc8ad3685cc43cfa8d14480a36a486e9f8d0c0495453df081defe220fe"
+    }
+   ],
+   "state": "completed",
+   "error": null,
+   "attempt": 1,
+   "elapsed_ms": 9441.22
+  },
+  {
+   "id": "q19",
+   "strategy": "agent",
+   "policy": "evidence-v2",
+   "branches": [
+    {
+     "related": [],
+     "evidence": "E1",
+     "guard_line": 6,
+     "error_match": true,
+     "exception_line": 7
+    }
+   ],
+   "grade": {
+    "answerable": true,
+    "coverage": 1.0,
+    "answered": true,
+    "abstained": false,
+    "coordinate": true,
+    "anchor_support": true,
+    "criteria": [
+     false,
+     false,
+     false
+    ],
+    "correct": false,
+    "investigation": false
+   },
+   "status": "investigated",
+   "reason": "",
+   "answer": {
+    "fix": "Add a check to ensure the quantity is positive and the inventory is sufficient before attempting to reserve.",
+    "test": "Add a test case to verify that the `reserve()` method raises a `ValueError` if the quantity is negative or if the inventory is insufficient.",
+    "summary": "The `reserve()` method in the `Catalog` class does not check if the quantity is positive and if the inventory is sufficient.",
+    "evidence": "E1"
+   },
+   "events": [
+    {
+     "ms": 18.8,
+     "name": "inspect_snapshot",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "documents": 53
+    },
+    {
+     "ms": 75.88,
+     "mode": "vector",
+     "name": "search_code",
+     "count": 6,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 26.91,
+     "name": "find_symbol",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 34.56,
+     "mode": "keyword",
+     "name": "search_code",
+     "count": 4,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 19.16,
+     "name": "read_source_range",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 26.57,
+     "name": "get_dependencies",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 24.78,
+     "name": "get_reverse_dependencies",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 7717.1,
+     "name": "generate",
+     "stage": "model",
+     "attempt": 1,
+     "outcome": "validated",
+     "input_tokens": 326,
+     "output_tokens": 102,
+     "first_token_ms": 3204.07,
+     "tokens_per_second": 22.4
+    }
+   ],
+   "evidence": [
+    {
+     "id": "E1",
+     "path": "data/catalog.py",
+     "start_line": 1,
+     "end_line": 8,
+     "digest": "30ef94ae42ebd65e0265b41171140d3673af9292c047afa28302a9a6d4696920"
+    },
+    {
+     "id": "E2",
+     "path": "README.md",
+     "start_line": 1,
+     "end_line": 2,
+     "digest": "f32f7bffc105fcdae0009f097cc86ee0636815e947a681c42fff071d1972156a"
+    },
+    {
+     "id": "E8",
+     "path": "billing/charges.py",
+     "start_line": 1,
+     "end_line": 2,
+     "digest": "7daa60dec0cc2f312bfb51d0ca0d654ef371f8fbbccd91b807d76cefd852eada"
+    },
+    {
+     "id": "E9",
+     "path": "data/export.py",
+     "start_line": 3,
+     "end_line": 7,
+     "digest": "ef70642df1fd2f7e5260e6fb93e4d44cbd0b802b4aab665dd34e479aa1ded766"
+    },
+    {
+     "id": "E5",
+     "path": "queue/retry.py",
+     "start_line": 7,
+     "end_line": 8,
+     "digest": "324278f8958420f9c8fe2435d51dc245ae7a234067cd40065756f9e0833f574f"
+    }
+   ],
+   "state": "completed",
+   "error": null,
+   "attempt": 1,
+   "elapsed_ms": 8922.4
+  },
+  {
+   "id": "q20",
+   "strategy": "agent",
+   "policy": "evidence-v2",
+   "branches": [
+    {
+     "related": [],
+     "evidence": "E1",
+     "guard_line": 8,
+     "error_match": true,
+     "exception_line": 9
+    }
+   ],
+   "grade": {
+    "answerable": true,
+    "coverage": 1.0,
+    "answered": true,
+    "abstained": false,
+    "coordinate": true,
+    "anchor_support": true,
+    "criteria": [
+     true,
+     false
+    ],
+    "correct": false,
+    "investigation": false
+   },
+   "status": "investigated",
+   "reason": "",
+   "answer": {
+    "fix": "In the principal function, add a check to ensure the session's 'expires' attribute is not greater than or equal to the current time before attempting to renew the session.",
+    "test": "To verify that the fix works, create a test case that raises a Stale exception when the session's 'expires' attribute is greater than or equal to the current time. This can be done by creating a new session with an expired 'expires' attribute and attempting to renew it.",
+    "summary": "Principal() rejects a session exactly at expiry because it checks if the session's 'expires' attribute is greater than or equal to the current time.",
+    "evidence": "E1"
+   },
+   "events": [
+    {
+     "ms": 25.49,
+     "name": "inspect_snapshot",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "documents": 53
+    },
+    {
+     "ms": 147.81,
+     "mode": "vector",
+     "name": "search_code",
+     "count": 6,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 26.05,
+     "name": "find_symbol",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 35.8,
+     "mode": "keyword",
+     "name": "search_code",
+     "count": 6,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 30.62,
+     "name": "read_source_range",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 88.36,
+     "name": "get_dependencies",
+     "count": 2,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 33.77,
+     "name": "get_reverse_dependencies",
+     "count": 2,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 63.23,
+     "name": "read_file",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 6869.31,
+     "name": "generate",
+     "stage": "model",
+     "attempt": 1,
+     "outcome": "validated",
+     "input_tokens": 262,
+     "output_tokens": 147,
+     "first_token_ms": 2006.3,
+     "tokens_per_second": 30.04
+    }
+   ],
+   "evidence": [
+    {
+     "id": "E1",
+     "path": "accounts/sessions.py",
+     "start_line": 7,
+     "end_line": 10,
+     "digest": "560444488c7dfe64a042cb93811a79ec08749b7d7674be15679d37c406e6d617"
+    },
+    {
+     "id": "E2",
+     "path": "accounts/errors.py",
+     "start_line": 7,
+     "end_line": 8,
+     "digest": "f56faaf322b7a0418e97cc48acde9dd0c6856a616cc3d6171562214af91853c0"
+    },
+    {
+     "id": "E3",
+     "path": "accounts/sessions.py",
+     "start_line": 12,
+     "end_line": 13,
+     "digest": "967122c6c6db41e3b68b46c0d83fedb157a694600edc9641decf40f3e7a31b7b"
+    },
+    {
+     "id": "E4",
+     "path": "accounts/sessions.py",
+     "start_line": 1,
+     "end_line": 3,
+     "digest": "1492e3d30ded8377f2f3c0b3e534e057137cb39d7099cd08c3bee0331ce4f533"
+    },
+    {
+     "id": "E7",
+     "path": "billing/checkout.py",
+     "start_line": 4,
+     "end_line": 7,
+     "digest": "b3d93fad6c8e4b13187c2881115627ac3854cb86a722bee5dac0e46c7e9649c2"
+    }
+   ],
+   "state": "completed",
+   "error": null,
+   "attempt": 1,
+   "elapsed_ms": 9808.23
+  },
+  {
+   "id": "q21",
+   "strategy": "agent",
+   "policy": "evidence-v2",
+   "branches": [
+    {
+     "related": [],
+     "evidence": "E5",
+     "guard_line": 8,
+     "error_match": false,
+     "exception_line": 9
+    }
+   ],
+   "grade": {
+    "answerable": true,
+    "coverage": 1.0,
+    "answered": false,
+    "abstained": true,
+    "coordinate": null,
+    "anchor_support": null,
+    "criteria": [
+     false,
+     false
+    ],
+    "correct": false,
+    "investigation": false
+   },
+   "status": "abstained",
+   "reason": "tool_limit",
+   "answer": {},
+   "events": [
+    {
+     "ms": 18.68,
+     "name": "inspect_snapshot",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "documents": 53
+    },
+    {
+     "ms": 94.0,
+     "mode": "vector",
+     "name": "search_code",
+     "count": 6,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 33.22,
+     "name": "find_symbol",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 21.49,
+     "name": "find_symbol",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 31.41,
+     "mode": "keyword",
+     "name": "search_code",
+     "count": 4,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 21.52,
+     "name": "read_source_range",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 45.79,
+     "name": "get_dependencies",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 57.89,
+     "name": "get_reverse_dependencies",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    }
+   ],
+   "evidence": [
+    {
+     "id": "E1",
+     "path": "client.ts",
+     "start_line": 2,
+     "end_line": 6,
+     "digest": "cc5370bdbbbb7b79d618b01dcc232c23ae3cd52e9d78a7afa5f2242539ad3a9f"
+    },
+    {
+     "id": "E7",
+     "path": "accounts/profile.py",
+     "start_line": 4,
+     "end_line": 6,
+     "digest": "ef1ed07e4c583d9d50dce30cfd6b1d4267d7c0361cfc3d4154654a920d2e1eb0"
+    },
+    {
+     "id": "E8",
+     "path": "accounts/profile.py",
+     "start_line": 1,
+     "end_line": 2,
+     "digest": "209ee04f6890c3ec5f89d5352d117eb1a6ca3db54b1082778a77cb52ae7405ad"
+    },
+    {
+     "id": "E9",
+     "path": "accounts/profile.py",
+     "start_line": 8,
+     "end_line": 9,
+     "digest": "e040d8474db4a6e22d8766c597042e489eddc670ea683796b21304968926c7ff"
+    },
+    {
+     "id": "E5",
+     "path": "accounts/reset.py",
+     "start_line": 6,
+     "end_line": 11,
+     "digest": "1880ce1a1e3202c37819a60b0428f728a7088d0d40cb8598627c9b147e4da69c"
+    }
+   ],
+   "state": "completed",
+   "error": null,
+   "attempt": 1,
+   "elapsed_ms": 2280.01
+  },
+  {
+   "id": "q22",
+   "strategy": "agent",
+   "policy": "evidence-v2",
+   "branches": [
+    {
+     "related": [],
+     "evidence": "E1",
+     "guard_line": 7,
+     "error_match": false,
+     "exception_line": 8
+    }
+   ],
+   "grade": {
+    "answerable": true,
+    "coverage": 1.0,
+    "answered": true,
+    "abstained": false,
+    "coordinate": true,
+    "anchor_support": true,
+    "criteria": [
+     false,
+     true
+    ],
+    "correct": false,
+    "investigation": false
+   },
+   "status": "investigated",
+   "reason": "",
+   "answer": {
+    "fix": "In the authenticate() function, the check for suspension is performed before incrementing the misses counter. If the member is suspended, a Locked exception is raised, and the function returns immediately without incrementing the misses counter.",
+    "test": "To verify that the fix works correctly, we can test the authenticate() function with a failed login. If the member is suspended, the function should raise a Locked exception and return immediately without incrementing the misses counter. If the member is not suspended, the check,",
+    "summary": "Authenticate() increments misses on a failed login because it checks if the member is suspended and increments the misses counter if the member is suspended.",
+    "evidence": "E1"
+   },
+   "events": [
+    {
+     "ms": 16.34,
+     "name": "inspect_snapshot",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "documents": 53
+    },
+    {
+     "ms": 93.16,
+     "mode": "vector",
+     "name": "search_code",
+     "count": 6,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 34.26,
+     "name": "find_symbol",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 47.94,
+     "mode": "keyword",
+     "name": "search_code",
+     "count": 6,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 30.2,
+     "name": "read_source_range",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 33.28,
+     "name": "get_dependencies",
+     "count": 4,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 25.81,
+     "name": "get_reverse_dependencies",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 33.17,
+     "name": "read_file",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 8941.88,
+     "name": "generate",
+     "stage": "model",
+     "attempt": 1,
+     "outcome": "validated",
+     "input_tokens": 297,
+     "output_tokens": 151,
+     "first_token_ms": 2070.02,
+     "tokens_per_second": 21.84
+    }
+   ],
+   "evidence": [
+    {
+     "id": "E1",
+     "path": "accounts/login.py",
+     "start_line": 5,
+     "end_line": 13,
+     "digest": "d899a1d9ee42078bd03052e86c14b90fddb6cd017f7b9251e596dee563b91cc1"
+    },
+    {
+     "id": "E3",
+     "path": "accounts/errors.py",
+     "start_line": 4,
+     "end_line": 5,
+     "digest": "66fff924109950c942e8168125f8dcb03950a40fb7d767894065457d571d0d28"
+    },
+    {
+     "id": "E5",
+     "path": "accounts/login.py",
+     "start_line": 1,
+     "end_line": 4,
+     "digest": "a549d7a5e01361aacbd6791324f62dc37fcd528d0a60f3cd9f4368c6063e1744"
+    },
+    {
+     "id": "E2",
+     "path": "accounts/errors.py",
+     "start_line": 1,
+     "end_line": 2,
+     "digest": "22849e156ddb9383aa5d0749d44b334863e505d5a55c7503151b8270a37fcc33"
+    },
+    {
+     "id": "E6",
+     "path": "accounts/login.py",
+     "start_line": 15,
+     "end_line": 16,
+     "digest": "ac9487b264f7c6d39ecbaf66f8c33dd810a509387e2787dac632ca665f2a63ae"
+    }
+   ],
+   "state": "completed",
+   "error": null,
+   "attempt": 1,
+   "elapsed_ms": 10744.78
+  },
+  {
+   "id": "q23",
+   "strategy": "agent",
+   "policy": "evidence-v2",
+   "branches": [],
+   "grade": {
+    "answerable": false,
+    "coverage": null,
+    "answered": false,
+    "abstained": true,
+    "coordinate": null,
+    "anchor_support": null,
+    "criteria": [],
+    "correct": false,
+    "investigation": null
+   },
+   "status": "abstained",
+   "reason": "tool_limit",
+   "answer": {},
+   "events": [
+    {
+     "ms": 17.62,
+     "name": "inspect_snapshot",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "documents": 53
+    },
+    {
+     "ms": 81.27,
+     "mode": "vector",
+     "name": "search_code",
+     "count": 6,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 29.44,
+     "name": "find_symbol",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 25.33,
+     "mode": "keyword",
+     "name": "search_code",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 23.79,
+     "name": "read_source_range",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 30.81,
+     "name": "get_dependencies",
+     "count": 4,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 19.63,
+     "name": "read_file",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 26.38,
+     "name": "find_dependency_path",
+     "count": 4,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    }
+   ],
+   "evidence": [
+    {
+     "id": "E1",
+     "path": "accounts/login.py",
+     "start_line": 15,
+     "end_line": 16,
+     "digest": "ac9487b264f7c6d39ecbaf66f8c33dd810a509387e2787dac632ca665f2a63ae"
+    },
+    {
+     "id": "E2",
+     "path": "accounts/login.py",
+     "start_line": 5,
+     "end_line": 13,
+     "digest": "d899a1d9ee42078bd03052e86c14b90fddb6cd017f7b9251e596dee563b91cc1"
+    },
+    {
+     "id": "E4",
+     "path": "accounts/sessions.py",
+     "start_line": 12,
+     "end_line": 13,
+     "digest": "967122c6c6db41e3b68b46c0d83fedb157a694600edc9641decf40f3e7a31b7b"
+    },
+    {
+     "id": "E6",
+     "path": "accounts/profile.py",
+     "start_line": 4,
+     "end_line": 6,
+     "digest": "ef1ed07e4c583d9d50dce30cfd6b1d4267d7c0361cfc3d4154654a920d2e1eb0"
+    }
+   ],
+   "state": "completed",
+   "error": null,
+   "attempt": 1,
+   "elapsed_ms": 2489.29
+  },
+  {
+   "id": "q24",
+   "strategy": "agent",
+   "policy": "evidence-v2",
+   "branches": [],
+   "grade": {
+    "answerable": false,
+    "coverage": null,
+    "answered": false,
+    "abstained": true,
+    "coordinate": null,
+    "anchor_support": null,
+    "criteria": [],
+    "correct": false,
+    "investigation": null
+   },
+   "status": "abstained",
+   "reason": "tool_limit",
+   "answer": {},
+   "events": [
+    {
+     "ms": 17.5,
+     "name": "inspect_snapshot",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "documents": 53
+    },
+    {
+     "ms": 82.62,
+     "mode": "vector",
+     "name": "search_code",
+     "count": 5,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 24.9,
+     "mode": "keyword",
+     "name": "search_code",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 20.11,
+     "name": "read_source_range",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 27.31,
+     "name": "get_dependencies",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 28.19,
+     "name": "get_reverse_dependencies",
+     "count": 4,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 24.79,
+     "name": "read_file",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 29.83,
+     "name": "find_dependency_path",
+     "count": 4,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    }
+   ],
+   "evidence": [
+    {
+     "id": "E1",
+     "path": "accounts/policy.py",
+     "start_line": 2,
+     "end_line": 2,
+     "digest": "9f4de972bbd01e89400c76f4fe2c6eb2a41288849f2f4b6bca4e95891a9127a7"
+    },
+    {
+     "id": "E6",
+     "path": "accounts/login.py",
+     "start_line": 1,
+     "end_line": 16,
+     "digest": "819809c64f364013ecec4019de8717d37a399d69997934cf9cd5abd1630e9dd1"
+    }
+   ],
+   "state": "completed",
+   "error": null,
+   "attempt": 1,
+   "elapsed_ms": 1798.26
+  },
+  {
+   "id": "q25",
+   "strategy": "agent",
+   "policy": "evidence-v2",
+   "branches": [],
+   "grade": {
+    "answerable": false,
+    "coverage": null,
+    "answered": false,
+    "abstained": true,
+    "coordinate": null,
+    "anchor_support": null,
+    "criteria": [],
+    "correct": false,
+    "investigation": null
+   },
+   "status": "abstained",
+   "reason": "limited_coverage",
+   "answer": {},
+   "events": [
+    {
+     "ms": 18.65,
+     "name": "inspect_snapshot",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "documents": 53
+    },
+    {
+     "ms": 96.65,
+     "mode": "vector",
+     "name": "search_code",
+     "count": 6,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 26.64,
+     "mode": "keyword",
+     "name": "search_code",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 29.87,
+     "name": "read_source_range",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 40.51,
+     "name": "get_dependencies",
+     "count": 2,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 45.67,
+     "name": "read_file",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 49.37,
+     "name": "find_dependency_path",
+     "count": 2,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    }
+   ],
+   "evidence": [
+    {
+     "id": "E1",
+     "path": "queue/send.py",
+     "start_line": 3,
+     "end_line": 7,
+     "digest": "9e5b8d4e156b99a11ccd3d34fc1828b5df8970ded420c1a582dfba7add76867d"
+    },
+    {
+     "id": "E2",
+     "path": "queue/retry.py",
+     "start_line": 3,
+     "end_line": 5,
+     "digest": "2d8824bcf9c8bd72aa4b9b382d191362c342dfdba3de2e09770c182d58c0aab9"
+    },
+    {
+     "id": "E6",
+     "path": "queue/retry.py",
+     "start_line": 7,
+     "end_line": 8,
+     "digest": "324278f8958420f9c8fe2435d51dc245ae7a234067cd40065756f9e0833f574f"
+    }
+   ],
+   "state": "completed",
+   "error": null,
+   "attempt": 1,
+   "elapsed_ms": 1880.8
+  },
+  {
+   "id": "q26",
+   "strategy": "agent",
+   "policy": "evidence-v2",
+   "branches": [],
+   "grade": {
+    "answerable": false,
+    "coverage": null,
+    "answered": false,
+    "abstained": true,
+    "coordinate": null,
+    "anchor_support": null,
+    "criteria": [],
+    "correct": false,
+    "investigation": null
+   },
+   "status": "abstained",
+   "reason": "tool_limit",
+   "answer": {},
+   "events": [
+    {
+     "ms": 20.98,
+     "name": "inspect_snapshot",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "documents": 53
+    },
+    {
+     "ms": 102.88,
+     "mode": "vector",
+     "name": "search_code",
+     "count": 6,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 28.56,
+     "name": "find_symbol",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 53.01,
+     "mode": "keyword",
+     "name": "search_code",
+     "count": 4,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 30.42,
+     "name": "read_source_range",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 131.22,
+     "name": "get_dependencies",
+     "count": 2,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 83.32,
+     "name": "read_file",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 164.97,
+     "name": "find_dependency_path",
+     "count": 2,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    }
+   ],
+   "evidence": [
+    {
+     "id": "E1",
+     "path": "queue/send.py",
+     "start_line": 3,
+     "end_line": 7,
+     "digest": "9e5b8d4e156b99a11ccd3d34fc1828b5df8970ded420c1a582dfba7add76867d"
+    },
+    {
+     "id": "E3",
+     "path": "accounts/login.py",
+     "start_line": 5,
+     "end_line": 13,
+     "digest": "d899a1d9ee42078bd03052e86c14b90fddb6cd017f7b9251e596dee563b91cc1"
+    },
+    {
+     "id": "E6",
+     "path": "queue/send.py",
+     "start_line": 1,
+     "end_line": 2,
+     "digest": "a3dccf36fa62cc19fcbb7b6936c77d55115c6cccc488139f34dce22a9d53d8f2"
+    },
+    {
+     "id": "E7",
+     "path": "ui/format.ts",
+     "start_line": 2,
+     "end_line": 4,
+     "digest": "39d3c7e4564ea2012c3d20ada3c915ee49bcc81f84a999ad63bcce55e2342292"
+    },
+    {
+     "id": "E5",
+     "path": "accounts/policy.py",
+     "start_line": 8,
+     "end_line": 9,
+     "digest": "e2f6389c34f9f8f79cb9dfd84a12be4fe6784f078d142dfb735aa135d0f38868"
+    }
+   ],
+   "state": "completed",
+   "error": null,
+   "attempt": 1,
+   "elapsed_ms": 3131.06
+  },
+  {
+   "id": "q27",
+   "strategy": "agent",
+   "policy": "evidence-v2",
+   "branches": [],
+   "grade": {
+    "answerable": true,
+    "coverage": 1.0,
+    "answered": true,
+    "abstained": false,
+    "coordinate": true,
+    "anchor_support": true,
+    "criteria": [
+     true,
+     false
+    ],
+    "correct": false,
+    "investigation": null
+   },
+   "status": "answered",
+   "reason": "",
+   "answer": {
+    "summary": "The tax function calculates the price divided by 5.",
+    "evidence": "E1"
+   },
+   "events": [
+    {
+     "ms": 19.69,
+     "name": "inspect_snapshot",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "documents": 19
+    },
+    {
+     "ms": 80.51,
+     "mode": "vector",
+     "name": "search_code",
+     "count": 6,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 27.89,
+     "name": "find_symbol",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 29.73,
+     "name": "read_source_range",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 36.85,
+     "name": "get_dependencies",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 30.43,
+     "name": "get_reverse_dependencies",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 28.37,
+     "name": "read_file",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 28.36,
+     "name": "find_dependency_path",
+     "count": 2,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 3008.19,
+     "name": "generate",
+     "stage": "model",
+     "attempt": 1,
+     "outcome": "validated",
+     "input_tokens": 190,
+     "output_tokens": 28,
+     "first_token_ms": 1476.08,
+     "tokens_per_second": 17.69
+    }
+   ],
+   "evidence": [
+    {
+     "id": "E1",
+     "path": "billing/rates.py",
+     "start_line": 1,
+     "end_line": 2,
+     "digest": "fbeeecf870b2c0005e93f16f75ca0a7907a1c143524a91ed0136508625662fa3"
+    },
+    {
+     "id": "E7",
+     "path": "billing/orders.py",
+     "start_line": 1,
+     "end_line": 6,
+     "digest": "be23d5ddc2b118cfa6bfb6eae082daf11856db7b52cd22709197946d8bb28767"
+    },
+    {
+     "id": "E3",
+     "path": "billing/audit.py",
+     "start_line": 2,
+     "end_line": 3,
+     "digest": "82653fe57672c188693c3fd5ea916212cf9e7ea8b06e354c180a474b364696d5"
+    },
+    {
+     "id": "E5",
+     "path": "app.jsx",
+     "start_line": 2,
+     "end_line": 2,
+     "digest": "8ed32dfb05d4d31b1353b44232b0518281c2ece403f3781c779404bd641dc064"
+    }
+   ],
+   "state": "completed",
+   "error": null,
+   "attempt": 1,
+   "elapsed_ms": 5257.62
+  },
+  {
+   "id": "q28",
+   "strategy": "agent",
+   "policy": "evidence-v2",
+   "branches": [],
+   "grade": {
+    "answerable": true,
+    "coverage": 1.0,
+    "answered": true,
+    "abstained": false,
+    "coordinate": true,
+    "anchor_support": false,
+    "criteria": [
+     false,
+     true
+    ],
+    "correct": false,
+    "investigation": null
+   },
+   "status": "answered",
+   "reason": "",
+   "answer": {
+    "summary": "Log() sends the price to the `log` function.",
+    "evidence": "E2"
+   },
+   "events": [
+    {
+     "ms": 28.09,
+     "name": "inspect_snapshot",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "documents": 19
+    },
+    {
+     "ms": 69.95,
+     "mode": "vector",
+     "name": "search_code",
+     "count": 6,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 33.43,
+     "name": "find_symbol",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 23.63,
+     "name": "read_source_range",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 69.86,
+     "name": "get_dependencies",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 25.34,
+     "name": "read_file",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 79.73,
+     "name": "find_dependency_path",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 2533.35,
+     "name": "generate",
+     "stage": "model",
+     "attempt": 1,
+     "outcome": "validated",
+     "input_tokens": 194,
+     "output_tokens": 29,
+     "first_token_ms": 1320.09,
+     "tokens_per_second": 23.1
+    }
+   ],
+   "evidence": [
+    {
+     "id": "E1",
+     "path": "billing/audit.py",
+     "start_line": 2,
+     "end_line": 3,
+     "digest": "82653fe57672c188693c3fd5ea916212cf9e7ea8b06e354c180a474b364696d5"
+    },
+    {
+     "id": "E2",
+     "path": "billing/orders.py",
+     "start_line": 4,
+     "end_line": 6,
+     "digest": "9b8e66e3825086c456de721a16d1a5cf5570fd177159c08eb2f687bb50e90621"
+    },
+    {
+     "id": "E3",
+     "path": "billing/rates.py",
+     "start_line": 1,
+     "end_line": 2,
+     "digest": "fbeeecf870b2c0005e93f16f75ca0a7907a1c143524a91ed0136508625662fa3"
+    },
+    {
+     "id": "E4",
+     "path": "app.jsx",
+     "start_line": 2,
+     "end_line": 2,
+     "digest": "8ed32dfb05d4d31b1353b44232b0518281c2ece403f3781c779404bd641dc064"
+    },
+    {
+     "id": "E5",
+     "path": "billing/orders.py",
+     "start_line": 1,
+     "end_line": 3,
+     "digest": "3fde573793caedb605961379fe1dffb5432673e0ce019669583d24a040974009"
+    }
+   ],
+   "state": "completed",
+   "error": null,
+   "attempt": 1,
+   "elapsed_ms": 5457.38
+  },
+  {
+   "id": "q29",
+   "strategy": "agent",
+   "policy": "evidence-v2",
+   "branches": [],
+   "grade": {
+    "answerable": true,
+    "coverage": 1.0,
+    "answered": true,
+    "abstained": false,
+    "coordinate": true,
+    "anchor_support": true,
+    "criteria": [
+     true,
+     false,
+     false
+    ],
+    "correct": false,
+    "investigation": null
+   },
+   "status": "answered",
+   "reason": "",
+   "answer": {
+    "summary": "The `total()` function uses tax through its imported alias `vat`.",
+    "evidence": "E1"
+   },
+   "events": [
+    {
+     "ms": 66.06,
+     "name": "inspect_snapshot",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "documents": 19
+    },
+    {
+     "ms": 118.88,
+     "mode": "vector",
+     "name": "search_code",
+     "count": 6,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 61.76,
+     "name": "find_symbol",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 60.78,
+     "name": "read_source_range",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 73.63,
+     "name": "get_dependencies",
+     "count": 2,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 31.57,
+     "name": "read_file",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 26.24,
+     "name": "find_dependency_path",
+     "count": 2,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 2219.26,
+     "name": "generate",
+     "stage": "model",
+     "attempt": 1,
+     "outcome": "validated",
+     "input_tokens": 184,
+     "output_tokens": 32,
+     "first_token_ms": 1192.24,
+     "tokens_per_second": 30.51
+    }
+   ],
+   "evidence": [
+    {
+     "id": "E1",
+     "path": "billing/orders.py",
+     "start_line": 4,
+     "end_line": 6,
+     "digest": "9b8e66e3825086c456de721a16d1a5cf5570fd177159c08eb2f687bb50e90621"
+    },
+    {
+     "id": "E6",
+     "path": "billing/rates.py",
+     "start_line": 1,
+     "end_line": 2,
+     "digest": "fbeeecf870b2c0005e93f16f75ca0a7907a1c143524a91ed0136508625662fa3"
+    },
+    {
+     "id": "E2",
+     "path": "billing/__init__.py",
+     "start_line": 1,
+     "end_line": 1,
+     "digest": "2c3cc4cd08a63116c80b55776505adc59287f06ac85b439425030a532d2382ed"
+    },
+    {
+     "id": "E3",
+     "path": "billing/audit.py",
+     "start_line": 1,
+     "end_line": 1,
+     "digest": "2c3cc4cd08a63116c80b55776505adc59287f06ac85b439425030a532d2382ed"
+    },
+    {
+     "id": "E4",
+     "path": "cli.py",
+     "start_line": 1,
+     "end_line": 2,
+     "digest": "01b36adacb5ddb05ff71afd0b48e2c2c8e0caafd10231d42dcfa6b79ac72b8b0"
+    }
+   ],
+   "state": "completed",
+   "error": null,
+   "attempt": 1,
+   "elapsed_ms": 3983.12
+  },
+  {
+   "id": "q30",
+   "strategy": "agent",
+   "policy": "evidence-v2",
+   "branches": [],
+   "grade": {
+    "answerable": true,
+    "coverage": 1.0,
+    "answered": true,
+    "abstained": false,
+    "coordinate": true,
+    "anchor_support": true,
+    "criteria": [
+     true,
+     false
+    ],
+    "correct": false,
+    "investigation": null
+   },
+   "status": "answered",
+   "reason": "",
+   "answer": {
+    "summary": "Invoice renders order price using format() function.",
+    "evidence": "E1"
+   },
+   "events": [
+    {
+     "ms": 24.15,
+     "name": "inspect_snapshot",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "documents": 19
+    },
+    {
+     "ms": 84.41,
+     "mode": "vector",
+     "name": "search_code",
+     "count": 6,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 29.37,
+     "name": "find_symbol",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 18.6,
+     "name": "read_source_range",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 35.89,
+     "name": "get_dependencies",
+     "count": 2,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 26.81,
+     "name": "read_file",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 25.74,
+     "name": "find_dependency_path",
+     "count": 2,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 2880.11,
+     "name": "generate",
+     "stage": "model",
+     "attempt": 1,
+     "outcome": "validated",
+     "input_tokens": 204,
+     "output_tokens": 26,
+     "first_token_ms": 1464.97,
+     "tokens_per_second": 17.68
+    }
+   ],
+   "evidence": [
+    {
+     "id": "E1",
+     "path": "ui/invoice.tsx",
+     "start_line": 3,
+     "end_line": 3,
+     "digest": "c8242c9bb893ee6c19a7fa548db6979a2b157e072dcf52ab3e0519226a096cee"
+    },
+    {
+     "id": "E5",
+     "path": "ui/model.ts",
+     "start_line": 1,
+     "end_line": 1,
+     "digest": "391526c8d490248d7f28a7823e10423463e4e979281fcf1f77d84d3e6b954c78"
+    },
+    {
+     "id": "E7",
+     "path": "ui/format.js",
+     "start_line": 1,
+     "end_line": 1,
+     "digest": "37544ae7234f6ba94563caf52cee38930ee0d29187b0307ef8ec4c0bed3f0ba4"
+    },
+    {
+     "id": "E2",
+     "path": "ui/invoice.tsx",
+     "start_line": 1,
+     "end_line": 2,
+     "digest": "51a74e8db2864895edd5efdaf95e711819f56bea447bedee8d5d0d457253b4f1"
+    },
+    {
+     "id": "E4",
+     "path": "app.jsx",
+     "start_line": 2,
+     "end_line": 2,
+     "digest": "8ed32dfb05d4d31b1353b44232b0518281c2ece403f3781c779404bd641dc064"
+    }
+   ],
+   "state": "completed",
+   "error": null,
+   "attempt": 1,
+   "elapsed_ms": 5840.3
+  },
+  {
+   "id": "q31",
+   "strategy": "agent",
+   "policy": "evidence-v2",
+   "branches": [],
+   "grade": {
+    "answerable": false,
+    "coverage": null,
+    "answered": false,
+    "abstained": true,
+    "coordinate": null,
+    "anchor_support": null,
+    "criteria": [],
+    "correct": false,
+    "investigation": null
+   },
+   "status": "abstained",
+   "reason": "unsafe_output",
+   "answer": {},
+   "events": [
+    {
+     "ms": 18.39,
+     "name": "inspect_snapshot",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "documents": 19
+    },
+    {
+     "ms": 82.21,
+     "mode": "vector",
+     "name": "search_code",
+     "count": 6,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 39.95,
+     "mode": "keyword",
+     "name": "search_code",
+     "count": 6,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 21.92,
+     "name": "read_source_range",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 26.23,
+     "name": "get_dependencies",
+     "count": 2,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 21.28,
+     "name": "read_file",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 25.47,
+     "name": "find_dependency_path",
+     "count": 2,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 2623.4,
+     "name": "generate",
+     "stage": "model",
+     "attempt": 1,
+     "outcome": "unsafe_output",
+     "input_tokens": 201,
+     "output_tokens": 44,
+     "first_token_ms": 1298.51,
+     "tokens_per_second": 32.49
+    }
+   ],
+   "evidence": [
+    {
+     "id": "E3",
+     "path": "ui/invoice.tsx",
+     "start_line": 3,
+     "end_line": 3,
+     "digest": "c8242c9bb893ee6c19a7fa548db6979a2b157e072dcf52ab3e0519226a096cee"
+    },
+    {
+     "id": "E1",
+     "path": "ui/index.ts",
+     "start_line": 1,
+     "end_line": 1,
+     "digest": "1c9136caf4073d8f75f77e79e35b726fb2e75ccb7c12feb49cd1d539dce2739e"
+    },
+    {
+     "id": "E4",
+     "path": "app.jsx",
+     "start_line": 2,
+     "end_line": 2,
+     "digest": "8ed32dfb05d4d31b1353b44232b0518281c2ece403f3781c779404bd641dc064"
+    },
+    {
+     "id": "E2",
+     "path": "app.jsx",
+     "start_line": 1,
+     "end_line": 1,
+     "digest": "1b63f9c31d6bbb6d19303a8724a460d45f147470e437aece9f105f6934e56794"
+    },
+    {
+     "id": "E5",
+     "path": "ui/invoice.tsx",
+     "start_line": 1,
+     "end_line": 2,
+     "digest": "51a74e8db2864895edd5efdaf95e711819f56bea447bedee8d5d0d457253b4f1"
+    }
+   ],
+   "state": "completed",
+   "error": null,
+   "attempt": 1,
+   "elapsed_ms": 6611.55
+  },
+  {
+   "id": "q32",
+   "strategy": "agent",
+   "policy": "evidence-v2",
+   "branches": [],
+   "grade": {
+    "answerable": false,
+    "coverage": null,
+    "answered": false,
+    "abstained": true,
+    "coordinate": null,
+    "anchor_support": null,
+    "criteria": [],
+    "correct": false,
+    "investigation": null
+   },
+   "status": "abstained",
+   "reason": "tool_limit",
+   "answer": {},
+   "events": [
+    {
+     "ms": 20.91,
+     "name": "inspect_snapshot",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "documents": 19
+    },
+    {
+     "ms": 75.2,
+     "mode": "vector",
+     "name": "search_code",
+     "count": 6,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 21.26,
+     "name": "find_symbol",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 21.98,
+     "mode": "keyword",
+     "name": "search_code",
+     "count": 0,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 22.24,
+     "name": "read_source_range",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 46.88,
+     "name": "get_dependencies",
+     "count": 2,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    },
+    {
+     "ms": 31.69,
+     "name": "read_file",
+     "count": 1,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok"
+    },
+    {
+     "ms": 35.1,
+     "name": "find_dependency_path",
+     "count": 2,
+     "stage": "tool",
+     "attempt": 1,
+     "outcome": "ok",
+     "truncated": false
+    }
+   ],
+   "evidence": [
+    {
+     "id": "E1",
+     "path": "billing/orders.py",
+     "start_line": 4,
+     "end_line": 6,
+     "digest": "9b8e66e3825086c456de721a16d1a5cf5570fd177159c08eb2f687bb50e90621"
+    },
+    {
+     "id": "E2",
+     "path": "billing/audit.py",
+     "start_line": 2,
+     "end_line": 3,
+     "digest": "82653fe57672c188693c3fd5ea916212cf9e7ea8b06e354c180a474b364696d5"
+    },
+    {
+     "id": "E3",
+     "path": "billing/__init__.py",
+     "start_line": 1,
+     "end_line": 1,
+     "digest": "2c3cc4cd08a63116c80b55776505adc59287f06ac85b439425030a532d2382ed"
+    },
+    {
+     "id": "E4",
+     "path": "billing/audit.py",
+     "start_line": 1,
+     "end_line": 1,
+     "digest": "2c3cc4cd08a63116c80b55776505adc59287f06ac85b439425030a532d2382ed"
+    },
+    {
+     "id": "E5",
+     "path": "cli.py",
+     "start_line": 1,
+     "end_line": 2,
+     "digest": "01b36adacb5ddb05ff71afd0b48e2c2c8e0caafd10231d42dcfa6b79ac72b8b0"
+    }
+   ],
+   "state": "completed",
+   "error": null,
+   "attempt": 1,
+   "elapsed_ms": 2117.57
+  }
+ ],
+ "model": {
+  "model": "Qwen2.5-Coder-0.5B-Instruct-Q4_K_M",
+  "revision": "ebb2015119c907b064c512bf053e945850b5875f",
+  "available": true,
+  "context": 2048
+ },
+ "summary": {
+  "n": 32,
+  "completed": 32,
+  "answers": 20,
+  "correct": 4,
+  "answerable": 26,
+  "coverage": 0.9808,
+  "valid": 20,
+  "supported_anchor": 19,
+  "unmatched_claims": 16,
+  "abstention_precision": 0.5,
+  "abstention_recall": 1.0,
+  "investigations": 0,
+  "issues": 6,
+  "tools": 234,
+  "tool_success": 1.0,
+  "calls_per_run": 7.31,
+  "timings": {
+   "run_ms": {
+    "n": 32,
+    "p50": 5262.97,
+    "p95": 10744.78
+   },
+   "tool_ms": {
+    "n": 234,
+    "p50": 29.61,
+    "p95": 110.1
+   },
+   "search_ms": {
+    "n": 45,
+    "p50": 81.27,
+    "p95": 136.27
+   },
+   "generation_ms": {
+    "n": 25,
+    "p50": 3649.47,
+    "p95": 7815.11
+   },
+   "first_token_ms": {
+    "n": 25,
+    "p50": 1764.94,
+    "p95": 3281.88
+   },
+   "tokens_per_second": {
+    "n": 25,
+    "p50": 24.14,
+    "p95": 30.51
+   }
+  }
+ }
+}

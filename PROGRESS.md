@@ -1,6 +1,14 @@
 # Implementation progress
 
-## Phase 6.5 — Focused quality work
+## Phase 6.5 — Completed locally · 2026-12-15
+
+202 passing tests (157 backend, three native, 17 offline, nine web unit and 16 desktop/mobile). Ruff checks and formatting, strict mypy, web lint, formatting, TypeScript and production build passed. Both live revocation checks closed without answers (404 and 401). Both stacks passed smoke checks. The revised stack was tested in repomind-p6 and stopped with no open jobs. The seven healthy main services retain their original images. Phase 7 has not started and requires separate authorization.
+
+The [v3 assistant](docs/ASSISTANT.md) selects tools for evidence gaps, displays linked observations separately from interpretation and limits investigation to static hypotheses. External runs record provider and approved endpoint/model fingerprint. No external inference was used. [Comparison and failures](docs/AGENT_RESULTS.md) cover 96 runs. AI review credited 5, 15 and 17 of 26 answerable cases for old agent, revised single and revised agent. The revised agent needed 89 calls versus 234 previously. No independent human judgment.
+
+[Model assessment](docs/decisions/0010-assistant.md) retained 0.5B. The 1.5B Q4_K_M is compatible in format and license. At 1,066 MiB of weights plus about 211 MiB overhead observed on 0.5B, allow roughly 1.25 to 1.6 GiB total. Docker had 3.76 GiB allocated and disk had 222 GiB free, but Windows had only 809 MiB free initially and 379 MiB during regression. After browser tests Windows had 782 MiB free and Docker had 1.31 GiB available. Conditional trial deferred. No download, memory limit change or measured comparison.
+
+Local Git differential checks agreed with trusted Git for modes, paths and object IDs on base and main of both sample and packed fixtures (21 entries per revision).
 
 The [brief](docs/phases/PHASE_06_5.md) and [32 frozen cases](evals/quality-v1.json) cover the approved correction milestone. All 34 manifest tests passed. An in-memory public reader and screening run on pallets/click at `656c391b60c93f2cb052967f7e9c66a8d678900d` used five requests, verified 171 distinct bulk objects and included 172 files (16 src/click Python modules, 1,124,124 total bytes). No checkout or execution. The local reader is unchanged.
 

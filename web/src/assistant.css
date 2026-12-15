@@ -64,7 +64,8 @@
   text-align: left;
   max-width: 100%;
 }
-.ai-reference pre {
+.ai-reference pre,
+.ai-card pre {
   width: 100%;
   overflow: auto;
   background: #191f20;
