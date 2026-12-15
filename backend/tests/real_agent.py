@@ -41,6 +41,13 @@ def test_live_conversation_and_issue() -> None:
             assert bool(answer.get("test") and answer.get("fix")) == (
                 task == "investigate"
             )
+            if task == "investigate":
+                lead = record["result"]["branches"][0]
+                assert lead["guard_line"] == 5 and lead["exception_line"] == 6
+                assert lead["evidence"] in record["result"]["context"]
+                assert lead["related"]
+                related = c.get(url + "/evidence/" + lead["related"][0]).json()
+                assert related["symbol"] == "can_ship"
             ref = c.get(url + "/evidence/" + answer["evidence"]).json()
             assert ref["commit"] == record["commit"] and ref["text"]
         assert len(c.get(root + "/conversations/" + conv).json()["items"]) == 2

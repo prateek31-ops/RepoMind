@@ -1,6 +1,12 @@
 # Implementation progress
 
-## Phase 6 — In progress · 2026-12-14
+## Phase 6 — Resumed · 2026-12-15
+
+Recovered the saved brief and the work in `c318ea2`, `e99fb23` and `2fb6c82` plus the uncommitted frontend and guides. Both main and Phase 6 databases were stopped with no unfinished jobs. Verified all three cached artifact hashes, the isolated schema at 0008 and the 384 MiB worker cap. Saved and read a fresh main backup at 0007 before upgrading.
+
+The evidence-v2 worker checks explicit ranges and whole identifiers, follows incoming imports in the correct direction and adds ranked guard and exception references independent of the model diagnosis. The focused suite passed 22 tests, the full default suite passed 155, and all three native CPU integrations passed including a cross-file guard check. Backend Ruff, formatting and strict mypy passed. The full browser run, replay and main upgrade remain pending.
+
+### Original checkpoint · 2026-12-14
 
 The [approved specification](docs/phases/PHASE_06.md) includes pasted issues and excludes PR review. Selected one 491,400,064-byte Qwen Coder 0.5B Q4_K_M artifact after checking the 3.76 GiB Docker VM. SHA-256 matched the upstream file. The locked backend image imports LangGraph 1.3.3. The first 16 focused tests passed with migrated PostgreSQL, including checkpoint fencing and private histories. A second development run retrieved the accepted refund expression correctly after an earlier miss. Guest checkout still drew a weak diagnosis. [Held results](docs/AGENT_RESULTS.md) cover 36 runs and two security denials. All eight agent citations resolved, 5/8 automated checks passed, and the agent abstained on 4/4 negatives. The two generated issue reports were unreliable on source review. The isolated provider outage, cancellation and restart checks passed. The default suite passed 150 tests and three separate live-model tests passed. Browser and main checks remain pending.
 

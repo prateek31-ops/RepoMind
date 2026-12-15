@@ -110,7 +110,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             broker.close()
             engine.dispose()
 
-    app = FastAPI(title="RepoMind", version="0.5.0", lifespan=lifespan)
+    app = FastAPI(title="RepoMind", version="0.6.0", lifespan=lifespan)
     app.include_router(browsing.router)
     app.include_router(intelligence.router)
     app.include_router(search.router)

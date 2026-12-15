@@ -227,7 +227,8 @@ def submit(
             external=approval,
             model=cfg.external_model if approval else MODEL,
             revision=REVISION,
-            policy="evidence-v1",
+            policy="evidence-v2",
+            error_length=len(body.error),
             tools=cfg.ai_tools,
             next_id=1,
         )

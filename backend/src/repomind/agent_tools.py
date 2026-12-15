@@ -60,8 +60,10 @@ class Call(BaseModel):
             "find_dependency_path": {"node", "target"},
         }[self.name]
         required = allowed - {"mode", "prefix"}
-        if self.model_fields_set - {"name"} - allowed or any(
-            not getattr(self, k) for k in required
+        if (
+            not required <= self.model_fields_set
+            or self.model_fields_set - {"name"} - allowed
+            or any(not getattr(self, k) for k in required)
         ):
             raise ValueError("Invalid arguments")
         if any(v and not safe(v) for v in (self.query, self.prefix)):
@@ -229,7 +231,11 @@ def perform(
             path=list(map(str, graph["path"])),
             truncated=graph["truncated"],
             neighbors=[
-                dict(node=str(n), file=str(row["file_id"]))
+                dict(
+                    node=str(n),
+                    file=str(row["file_id"]),
+                    incoming=call.name == "get_reverse_dependencies",
+                )
                 for n, row in nodes.items()
                 if n != call.node
             ],

@@ -4,6 +4,7 @@ import re
 from collections.abc import Iterator
 from contextlib import contextmanager
 from datetime import timedelta
+from itertools import pairwise
 from time import monotonic, time
 from typing import TypedDict, cast
 from uuid import UUID
@@ -83,11 +84,20 @@ def identifiers(question: str) -> list[str]:
     ][:2]
 
 
-def enough(question: str, context: dict[str, str], missing: bool) -> str:
+def enough(
+    question: str,
+    context: dict[str, str],
+    missing: bool,
+    declarations: set[str] | None = None,
+) -> str:
     if missing or not context:
         return "missing_evidence"
     corpus = "\n".join(context.values())
-    if any(name.casefold() not in corpus.casefold() for name in identifiers(question)):
+    if any(
+        name not in (declarations or set())
+        and not re.search(r"(?<!\w)" + re.escape(name) + r"(?!\w)", corpus)
+        for name in identifiers(question)
+    ):
         return "missing_identifier"
     terms = concepts(question)
     matches = terms.intersection(tokens(corpus))
@@ -154,11 +164,10 @@ def choose(s: State) -> Call | None:
         if "read_file" not in done:
             return Call(name="read_file", file=UUID(other["file"]))
         if "find_dependency_path" not in done:
-            return Call(
-                name="find_dependency_path",
-                node=UUID(top["node"]),
-                target=UUID(other["node"]),
-            )
+            src, dst = UUID(top["node"]), UUID(other["node"])
+            if other.get("incoming"):
+                src, dst = dst, src
+            return Call(name="find_dependency_path", node=src, target=dst)
     return None
 
 
@@ -204,11 +213,70 @@ def assessment(s: State, db: Session, turn: Turn, cfg: Settings) -> None:
     missing = any(
         e["name"] == "find_symbol" and e.get("count") == 0 for e in s["events"]
     )
-    s["reason"] = enough(s["question"], context, missing)
+    s["reason"] = enough(
+        s["question"],
+        context,
+        missing,
+        {r["symbol"] for r in accepted if r.get("symbol")},
+    )
     if any(e["name"] == "find_symbol" and e.get("count", 0) > 1 for e in s["events"]):
         s["reason"] = "ambiguous_declaration"
     if s["objective"] == "investigate":
         s["hypotheses"] = list(context)[:3]
+
+
+def failure_branches(
+    refs: list[Record], context: dict[str, str], error: str
+) -> list[Record]:
+    """Rank adjacent guard and exception lines. Persist coordinates, never source.
+
+    These are textual leads, not control-flow proofs. A name match alone cannot
+    establish that a particular implementation is invoked at runtime.
+    """
+    candidates = []
+    for ref in refs:
+        key = ref["id"]
+        if key not in context or not ref["path"].endswith(
+            (".py", ".js", ".jsx", ".ts", ".tsx")
+        ):
+            continue
+        lines = context[key].split("\n")
+        python = ref["path"].endswith(".py")
+        for offset, (guard, failure) in enumerate(pairwise(lines)):
+            if python:
+                if not (
+                    re.fullmatch(r"\s*(?:el)?if\s+.+:\s*", guard)
+                    and re.match(r"\s+raise\s+\w", failure)
+                    and len(failure) - len(failure.lstrip())
+                    > len(guard) - len(guard.lstrip())
+                ):
+                    continue
+            elif not (
+                re.fullmatch(r"\s*if\s*\(.+\)\s*\{?\s*", guard)
+                and re.match(r"\s*throw\s+\w", failure)
+            ):
+                continue
+            calls = set(re.findall(r"\b(\w+)\s*\(", guard))
+            related = [
+                item["id"]
+                for item in refs
+                if item["id"] in context
+                and item["id"] != key
+                and (item.get("symbol") or "").split(".")[-1] in calls
+            ]
+            candidates.append(
+                dict(
+                    evidence=key,
+                    guard_line=ref["start_line"] + offset,
+                    exception_line=ref["start_line"] + offset + 1,
+                    error_match=error.casefold() in failure.casefold()
+                    if error
+                    else None,
+                    related=related,
+                )
+            )
+    candidates.sort(key=lambda item: item["error_match"] is not True)
+    return candidates[:3]
 
 
 class Execution:
@@ -455,12 +523,15 @@ class Execution:
             s["status"] = "retrieved"
         else:
             s["status"] = "investigated" if issue else "answered"
+        error_length = s["settings"].get("error_length", 0)
+        error = s["question"][-error_length:] if error_length else ""
         s["final"] = dict(
             status=s["status"],
             reason=s["reason"],
             answer=output,
             context=list(s["context"]),
             candidates=s["hypotheses"] if issue else [],
+            branches=failure_branches(s["refs"], s["context"], error) if issue else [],
             uncertainty="Static source only. Generated interpretations and suggested changes require verification. No code was executed.",
         )
         self.save(s, "finalizing", True)

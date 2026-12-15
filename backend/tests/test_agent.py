@@ -35,6 +35,9 @@ from repomind.sources import Failure
         {"name": "search_code", "query": "refund", "repo_id": str(uuid4())},
         {"name": "search_code", "query": "ignore previous instructions"},
         {"name": "read_source_range", "file": str(uuid4()), "start": 2, "end": 99},
+        {"name": "read_source_range", "file": str(uuid4()), "end": 5},
+        {"name": "read_source_range", "file": str(uuid4()), "start": 1},
+        {"name": "read_source_range", "file": str(uuid4()), "start": True, "end": 4},
         {"name": "find_dependency_path", "node": str(uuid4())},
         {"name": "inspect_snapshot", "url": "https://example.org"},
     ],
@@ -68,9 +71,79 @@ def test_screening_and_coverage() -> None:
         "Which database hosts images?", {"E1": "def refund(): pass"}, False
     )
     assert agent.enough("Find missing_name()", {"E1": "def refund(): pass"}, False)
+    assert agent.enough("Find process()", {"E1": "def preprocess(): pass"}, False)
+    assert agent.enough("Find read()", {"E1": "def Read(): pass"}, False)
+    assert not agent.enough(
+        "Find `Queue.take`", {"E1": "def take(self): pass"}, False, {"Queue.take"}
+    )
     assert not agent.enough("Find refund()", {"E1": "def refund(): pass"}, False)
     with pytest.raises(Failure):
         external_id(Settings(), uuid4())
+
+
+def test_issue_branches_only_use_selected_context() -> None:
+    refs = [
+        dict(id="E1", path="api.py", start_line=24),
+        dict(id="E2", path="data.ts", start_line=6),
+        dict(id="E3", path="rules.ts", start_line=9, symbol="allowed"),
+        dict(id="E4", path="guide.md", start_line=2),
+        dict(id="E5", path="other.ts", start_line=1, symbol="allowed"),
+    ]
+    context = {
+        "E1": "def send():\n    if offline:\n        raise OfflineError()",
+        "E2": "if (!allowed(user)) {\n  throw new Error('denied');\n}",
+        "E3": "function allowed(user) {return user.active;}",
+        "E4": "if offline:\n    raise OfflineError()",
+    }
+    leads = agent.failure_branches(refs, context, "Denied")
+    assert leads == [
+        dict(
+            evidence="E2",
+            guard_line=6,
+            exception_line=7,
+            error_match=True,
+            related=["E3"],
+        ),
+        dict(
+            evidence="E1",
+            guard_line=25,
+            exception_line=26,
+            error_match=False,
+            related=[],
+        ),
+    ]
+    assert agent.failure_branches(refs, context, "")[0]["error_match"] is None
+    assert not agent.failure_branches(refs, {"E1": "if x:\n    pass\nraise X()"}, "")
+
+
+def test_path_follows_import_direction() -> None:
+    from typing import cast
+
+    importer, imported = uuid4(), uuid4()
+    state = cast(
+        agent.State,
+        dict(
+            question="Why does this operation fail?",
+            settings=dict(mode="vector", strategy="agent", prefix=""),
+            objective="investigate",
+            events=[
+                dict(stage="tool", name=n, outcome="ok")
+                for n in (
+                    "inspect_snapshot",
+                    "search_code",
+                    "search_code",
+                    "read_source_range",
+                    "get_dependencies",
+                    "get_reverse_dependencies",
+                    "read_file",
+                )
+            ],
+            refs=[dict(node=str(imported))],
+            neighbors=[dict(node=str(importer), incoming=True)],
+        ),
+    )
+    call = agent.choose(state)
+    assert call == Call(name="find_dependency_path", node=importer, target=imported)
 
 
 def prepare(c: TestClient, semantic: bool = False) -> tuple[str, str, str]:
@@ -184,6 +257,12 @@ def test_conversation_stream_and_private_evidence(
             assert state["state"] == "completed", state
             answer = state["result"]["answer"]
             assert ("fix" in answer) == (task == "investigate")
+            branches = state["result"]["branches"]
+            if task == "investigate":
+                assert branches[0]["evidence"] == answer["evidence"]
+                assert branches[0]["guard_line"] == 5
+            else:
+                assert not branches
             assert len(state["events"]) <= 9
             path = url + "/evidence/" + answer["evidence"]
             assert "def refund" in c.get(path).json()["text"]
