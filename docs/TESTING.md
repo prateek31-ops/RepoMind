@@ -1,5 +1,72 @@
 # Verification and evaluation
 
+## Phase 6 verification
+
+See the [local verification report](phases/PHASE_06_VERIFICATION.md) for the acceptance evidence, separate repeat checks and unresolved quality risks.
+
+Use a fresh PowerShell window in the repository root for this isolated project. Keep the regular stack in a separate shell. [Setup](DEPLOYMENT.md) covers the normal startup. Use the existing locked dependencies in web or first run `npm.cmd ci --ignore-scripts --strict-peer-deps` there if absent. Fixtures are self-authored Git data and never run as code.
+
+```powershell
+$env:COMPOSE_PROJECT_NAME="repomind-p6"
+$env:COMPOSE_FILE="compose.yaml;compose.fixtures.yaml"
+$env:RM_WEB_PORT="15176"
+$env:RM_API_PORT="18006"
+$env:WEB_URL="http://127.0.0.1:15176"
+$env:RM_TEST_MODEL="1"
+$env:BROWSER_CHANNEL="msedge"
+$env:COMPOSE_PARALLEL_LIMIT="2"
+$env:RM_TEST_GENERATOR="1"
+python infra/fixtures.py
+python backend/inference/model.py
+python infra/generator.py
+python infra/compose.py build api worker migrate web test inference
+python infra/compose.py --profile assistant --profile semantic up -d --wait --wait-timeout 150
+python infra/compose.py run --rm --no-deps migrate alembic current --check-heads
+python infra/compose.py run --rm --no-deps migrate alembic check
+python infra/compose.py run --rm --no-deps test pytest -q -p no:cacheprovider tests/test_agent.py
+python infra/compose.py run --rm --no-deps -v "${PWD}/infra:/tools:ro" -v "${PWD}/tests:/checks:ro" -v "${PWD}/evals/runners:/runners:ro" test sh -ec 'ruff check /tools /checks /runners && ruff format --check /tools /checks /runners && mypy --strict /tools /checks /runners'
+python infra/compose.py run --rm --no-deps test sh -ec 'ruff check . && ruff format --check . && mypy && pytest -p no:cacheprovider'
+python infra/compose.py run --rm --no-deps test pytest -p no:cacheprovider -q tests/real_model.py tests/real_agent.py
+python -m unittest discover -s tests -v
+python evals/runners/agent_stream.py
+python infra/smoke.py --outage
+Set-Location web
+npm.cmd run format:check
+npm.cmd run lint
+npm.cmd test
+npm.cmd run build
+npm.cmd run test:e2e
+Set-Location ..
+```
+
+The explicit native tests, live browser branch, stream runner and evaluation use the model profiles. CI without model profiles should leave both RM_TEST_MODEL and RM_TEST_GENERATOR unset and omit native and live runners. The deterministic suite uses injected providers, genuine SQL/RLS, authorization, checkpoint recovery and replay. The live test checks structured delivery and resolvable evidence. Semantic grading is separate. Run measurements sequentially on a quiet test stack. Choose fresh filenames to preserve previous measurements.
+
+```powershell
+python evals/runners/agent_eval.py dev --output .local/dev-replay.json
+python evals/runners/agent_eval.py held --output .local/held-replay.json
+python evals/runners/agent_eval.py held --agent-only --output .local/agent-only-replay.json
+docker stats --no-stream --format "{{.Name}} {{.MemUsage}}"
+docker exec repomind-p6-generator-1 cat /sys/fs/cgroup/memory.current /sys/fs/cgroup/memory.peak /sys/fs/cgroup/memory.events
+python evals/runners/agent_recovery.py --output .local/outage-replay.json
+python infra/compose.py --profile assistant --profile semantic stop
+```
+
+The outage runner explicitly stops and restarts the isolated generator. It checks cancellation while generating, a provider outage, bounded retries, no publication after cancellation and a successful new run. Never run interruption checks on a shared stack. [Results and limitations](AGENT_RESULTS.md) identify the grading method and show why a valid citation alone is insufficient.
+
+The [stream check](../evals/runners/agent_stream.py) grants a second synthetic user ownership of a fresh fixture repository. After observing progress it removes the submitting user's grant and verifies that the stream closes without returning an answer. The second test logs out the remaining owner. Allow any authorized work to settle before outage tests or shutdown. To check the model-free browser path at the end of the live run, use the same isolated variables and run the following before stopping the whole project.
+
+```powershell
+python infra/compose.py --profile assistant --profile semantic stop generator inference
+$env:RM_TEST_GENERATOR=""
+$env:RM_TEST_MODEL=""
+Set-Location web
+npm.cmd run test:e2e -- --project=desktop -g "private assistant"
+Set-Location ..
+python infra/compose.py --profile assistant --profile semantic stop
+```
+
+Use either the full held comparison or the agent-only replay when checking a policy change. The resumed run used only the latter. To reproduce the historical comparison exactly, use the version at `2fb6c82`. To reuse a current isolated environment, omit fixture creation and builds for unchanged inputs. Verify the model hashes and service health first. The recovery runner uses the Docker CLI directly. On a per-user Windows installation add its folder to the current PowerShell path with `$env:PATH="$env:LOCALAPPDATA\Programs\DockerDesktop\resources\bin;$env:PATH"`.
+
 ## Phase 5 verification and regression
 
 Start with [local setup](DEPLOYMENT.md). Use a separate PowerShell window in the project root for all commands below. The integration and browser tests leave synthetic accounts, audit rows and repositories. Isolate them in a separate Compose project with its own volume and ports. The tools profile activates when explicitly targeted. A new volume exercises initialization and migration from empty. Repeated startup must preserve prior rows. Never reset an existing volume to test a fresh database.

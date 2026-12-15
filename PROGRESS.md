@@ -1,6 +1,8 @@
 # Implementation progress
 
-## Phase 6 — Resumed · 2026-12-15
+## Phase 6 — Completed locally · 2026-12-15
+
+The [verification report](docs/phases/PHASE_06_VERIFICATION.md) maps all 17 local criteria to the implementation, 199 passing suite cases, quality checks, measurements and known limits. See [the workflow](docs/ASSISTANT.md), [decision 0010](docs/decisions/0010-assistant.md) and [claim review](docs/AGENT_RESULTS.md). The generated issue diagnoses remain unreliable. No independent human evaluation, hosted CI, live external generation or production load test was performed. Phase 7 requires separate authorization and has not started.
 
 Recovered the saved brief and the work in `c318ea2`, `e99fb23` and `2fb6c82` plus the uncommitted frontend and guides. Both main and Phase 6 databases were stopped with no unfinished jobs. Verified all three cached artifact hashes, the isolated schema at 0008 and the 384 MiB worker cap. Saved and read a fresh main backup at 0007 before upgrading.
 
@@ -28,7 +30,7 @@ The [retrieval guide](docs/RETRIEVAL.md), [ADR 0009](docs/decisions/0009-search.
 - [Benchmarks](docs/BENCHMARKS.md) include [unchanged inputs](evals/phase5-benchmark.json), [body edits](evals/phase5-edits.json) and [fault recovery](evals/phase5-recovery.json). All eight paired target fingerprints and vector digests matched. At 1,200 chunks the body edit trials reused 1,160 vectors, generated 40 and took 1.96–2.09 seconds of worker time compared with 16.93–17.20 seconds for clean builds.
 - Limits include heuristic screening, single-author judgments, one small public corpus, bounded exact scans, a shared CPU slot and retained historical data. Timings reflect local sequential workloads. Hosted CI, a full backup restore and larger multi-user workloads remain unverified. See [release risks](PLAN.md).
 
-**Next phase** is Phase 6, grounded assistance, pending explicit authorization. Work stopped at Phase 5.
+Phase 6 was subsequently authorized and is recorded above.
 
 ## Phase 4 — Syntax and dependencies · 2026-12-13
 

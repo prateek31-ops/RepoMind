@@ -1,5 +1,9 @@
 # Local benchmarks
 
+## Phase 6 assistant
+
+See [the measured comparison](AGENT_RESULTS.md) for context usage, CPU decoding, cold and warm memory observations, per-tool and end-to-end latency and interruption recovery. See [the replay commands](TESTING.md).
+
 ## Phase 5 search · 2026-12-13
 
 All runs used the local quantized CPU model and exact pgvector, with one user at a time per runner, Docker Desktop on the Windows development host, the existing worker and database limits and the default [search settings](RETRIEVAL.md). The [quality study](EVALUATION.md) is separate. No ANN timings are implied.

@@ -1,5 +1,13 @@
 # Security design and risk register
 
+## Phase 6 assistant
+
+Treat questions, errors, comments, code, paths and generated content as hostile. Screen inputs before saving a turn and again at tool and provider boundaries. Reject common credential formats, control tokens, instruction overrides, shell requests, URL patterns and requests for secrets. These heuristics have false positives and false negatives. The actual authority limit is the fixed read-only planner and validated [tool schemas](../backend/src/repomind/agent_tools.py). No model text is dispatched, rendered as HTML, executed as a command or used to choose an endpoint. Provider data contains screened question and bounded source, never session tokens or a tool handle. LangGraph tracing is disabled in the invocation. Do not enable body logging.
+
+Generation is local by default. The private service has no host port. The optional HTTPS adapter requires matching operator configuration, explicit repository allowlisting, an owner-only per-turn opt-in and an unchanged endpoint and model digest. It accepts no redirects. No automatic remote fallback. Treat an enabled endpoint as a data recipient and review the provider's retention and access policy before authorizing a turn. No live external transmission was tested.
+
+Private turns require active membership, the initiating account, the original repository and snapshot, and a fenced attempt for worker updates. Revocation cannot recall content already delivered to a browser or provider. Secret detection and the citation gate cannot guarantee correct statements. Suggestions can repeat adversarial text or propose unsafe changes. Inspect evidence before acting. See [observed failures](AGENT_RESULTS.md).
+
 ## Phase 5 search trust boundary
 
 Only the user-authorized snapshot and published index can supply occurrences, posting counts or graph candidates. Filters apply before cutoff. The API releases its connection during inference and rechecks the live session and repository membership before returning source. Worker transactions recheck role, attempt, lease and cancellation. Membership loss blocks future reads and publication. An already-running native call may finish. Runtime RLS is defense in depth and depends on correct trusted principal binding. Cache keys never deduplicate between repositories.
@@ -50,7 +58,7 @@ Run only on a trusted development machine. The browser and API ports bind to IPv
 
 Credentials are generated outside the repository. Keep that file private and preserve it with the volume. Environment variables are visible to privileged Docker users. Never share rendered Compose configuration, inspect output or raw environment dumps. Use `config --quiet` for validation. The application log formatter drops arbitrary message text, exception values, query strings and headers. HTTP exceptions omit inputs. Traces do not record automatic exception details. Docker engine logs and third-party startup banners are outside the formatter.
 
-The operator diagnostic accepts no browser input. Redis requires a password and Celery accepts only JSON. The status endpoint reveals only coarse checks and last probe state and timestamps. TLS termination, production secret management, generalized API quotas and model integration remain future work. Keep services and database backups private. A recognized secret excludes its entire file. Heuristic screening cannot guarantee secret-free storage.
+The operator diagnostic accepts no browser input. Redis requires a password and Celery accepts only JSON. The status endpoint reveals only coarse checks and last probe state and timestamps. TLS termination, production secret management, generalized API quotas and production model governance remain future work. Keep services and database backups private. A recognized secret excludes its entire file. Heuristic screening cannot guarantee secret-free storage.
 
 ## Required before enabling later workflows
 

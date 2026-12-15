@@ -1,5 +1,23 @@
 # Local setup and operations
 
+## Phase 6 optional CPU assistant
+
+In a normal project shell without test overrides, use the following commands after the backup step for existing installations. The fetchers verify cached artifacts. The generator file stays under the ignored .local/generator directory. Allow additional space for the pinned runtime image. Keep one worker and one generator slot for the 8 GB configuration. Avoid concurrent model workloads during builds.
+
+```powershell
+python backend/inference/model.py
+python infra/generator.py
+python infra/compose.py --profile semantic --profile assistant up -d --build --wait --wait-timeout 150
+python infra/smoke.py
+python infra/compose.py run --rm --no-deps migrate alembic current --check-heads
+python infra/compose.py run --rm --no-deps migrate alembic check
+python infra/compose.py --profile semantic --profile assistant ps -a
+```
+
+Stop with `python infra/compose.py --profile semantic --profile assistant stop`. Keep the database volume and credentials. Default startup requires neither model. Set RM_AI_SECONDS, RM_AI_TIMEOUT and RM_AI_TOOLS to adjust the bounded defaults 105, 35 and 8. [Troubleshooting and state transitions](ASSISTANT.md) include unavailable models and interrupted streams.
+
+External inference stays disabled in supplied Compose. For future authorized use an operator can explicitly inject RM_EXTERNAL_URL (complete HTTPS chat completions path), RM_EXTERNAL_MODEL, RM_EXTERNAL_KEY (secret) and RM_EXTERNAL_REPOSITORIES (JSON array of exact repository UUID strings) into both API and worker via a protected local override. No query parameters, embedded credentials, redirects or request-supplied URLs. Even then an owner must explicitly authorize each turn through the API. The supplied UI always uses local generation. Never commit those values.
+
 ## Requirements and startup
 
 Use Docker Desktop with the WSL 2 Linux engine or Docker Engine on Linux, a current Docker Compose with health dependencies and development watch support, and host Python 3.12+ for the standard-library helper. The tested Windows configuration used Docker CLI 29.10.1, Compose 5.8.1, host Python 3.14.0 and a 3.8 GiB Linux VM. The host does not need a Python virtual environment, local database, Redis, Node or an AI model to run the stack.
@@ -35,7 +53,7 @@ The model requires 23,513,036 bytes plus the inference image. Preserve the verif
 
 Open [registration](http://127.0.0.1:5173/register) and sign in through the same web origin. A fresh install has no default accounts. Use a unique passphrase of 15–128 characters with at least four distinct characters. Email is an unverified login name. To share a repository, privately confirm the recipient's account UUID from their signed-in workspace. See [permissions and limits](SECURITY.md).
 
-Before upgrading an existing installation, back up the PostgreSQL database outside the checkout. Upgrade through 0006_search and 0007_embedding_attempts with the bundled migrator. These changes keep earlier jobs and source snapshots. Verify the head and schema before processing jobs. Protect the dump and credentials separately. Archive hides metadata and source, revokes keys and retains database records.
+Before upgrading an existing installation, back up the PostgreSQL database outside the checkout. Upgrade through 0006_search, 0007_embedding_attempts and 0008_assistant with the bundled migrator. These changes keep earlier jobs and source snapshots. Verify the head and schema before processing jobs. Protect the dump and credentials separately. Archive hides metadata and source, revokes keys and retains database records.
 
 ## Syntax operations
 

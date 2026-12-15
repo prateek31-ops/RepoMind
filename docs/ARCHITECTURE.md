@@ -1,12 +1,16 @@
 # System architecture
 
+## Phase 6 assistant
+
+The [assistant architecture and sequence diagrams](ASSISTANT.md) describe the fourth durable command. [ADR 0010](decisions/0010-assistant.md) records the local runtime choice. Current limits and permissions in the assistant guide supersede earlier target values below. The [held comparison](AGENT_RESULTS.md) separates actual citation coordinates from answer quality.
+
 ## Phase 5 search
 
 [Retrieval diagrams and rationale](RETRIEVAL.md) describe the third durable command. The API and worker share one optional CPU encoder on an internal network. The worker publishes an immutable index and PostgreSQL stores the vectors, postings and associations. The [React workspace](../web/src/Search.tsx) reads pinned evidence through the same authorized API. [Evaluation runners](EVALUATION.md) replay authored queries through the web proxy and verify citations against separate content reads. Only the frozen public and synthetic report ships with the application.
 
 ## Phase 4 syntax and dependencies
 
-[Processing and sequence diagrams](SYNTAX.md) trace the second job stage from authorized snapshot selection through isolated parsing, normalization and graph publication. The worker reads screened database bytes, reuses repository-local units and recomputes resolution against the entire pinned path set. Job progress commits independently from the atomic artifact publication. The [API](../backend/src/repomind/intelligence.py) uses scoped SQL for filtering and bounded graph walks. The [React workspace](../web/src/Intelligence.tsx) pins reads to the completed run and source to the immutable file. [ADR 0008](decisions/0008-syntax.md) covers alternatives and performance tradeoffs. Search consumes the immutable analysis. Agent stages remain future work.
+[Processing and sequence diagrams](SYNTAX.md) trace the second job stage from authorized snapshot selection through isolated parsing, normalization and graph publication. The worker reads screened database bytes, reuses repository-local units and recomputes resolution against the entire pinned path set. Job progress commits independently from the atomic artifact publication. The [API](../backend/src/repomind/intelligence.py) uses scoped SQL for filtering and bounded graph walks. The [React workspace](../web/src/Intelligence.tsx) pins reads to the completed run and source to the immutable file. [ADR 0008](decisions/0008-syntax.md) covers alternatives and performance tradeoffs. Search consumes the immutable analysis. The assistant consumes both search and analysis projections.
 
 ## Phase 3 source ingestion
 
@@ -103,7 +107,7 @@ For dependencies, follow outbound edges. For change impact, walk inbound edges f
 5. In dependency-aware mode, use the top five fused seeds. Follow one hop to permitted declarations or import spans. Rank neighbor chunks by seed rank, exact before heuristic, then stable ID. Add a third RRF list at weight 0.5 and deduplicate overlapping spans. Cap candidates and final context by count and token budget. These are starting parameters for evaluation.
 6. Return evidence IDs mapped to snapshot, commit, normalized path, line range and digest. Resolve citations server-side from that set. Verify the quoted lines against stored text. Structural validation cannot establish that a claim follows from the lines. Assess support separately.
 
-## Bounded agent workflows
+## Bounded agent workflows in the original target design
 
 Use a single [LangGraph state machine](https://docs.langchain.com/oss/python/langgraph/persistence). Persist a versioned checkpoint at node boundaries with run ID, pinned scope, task kind, screened request, evidence IDs, tool outcomes, elapsed time, remaining budgets and stop reason. Store compact action summaries, never private reasoning or raw provider transcripts.
 

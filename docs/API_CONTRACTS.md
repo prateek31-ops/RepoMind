@@ -1,5 +1,32 @@
 # API contracts
 
+## Phase 6 assistant · API 0.6.0
+
+All paths below are relative to `/api/v1/repositories/{repo_id}/snapshots/{snapshot_id}/assistant`. Send the normal authenticated session and X-RepoMind header. POST requires a same-origin request and CSRF token. Owners and maintainers have private histories. Another member, including an owner, cannot open another actor's turn. See [routes](../backend/src/repomind/assistant.py).
+
+| Method and suffix | Contract |
+| --- | --- |
+| POST /conversations | Empty body or empty object. 201 with conversation and snapshot IDs. Up to 30 creations per actor and repository per hour |
+| GET /conversations | Up to 30 most recent private conversations on this snapshot |
+| GET /conversations/{id} | Up to 40 recent runs with question previews, objective, state and timestamps |
+| POST /runs/ask or /runs/investigate | Idempotency-Key required. Returns 202 with job ID, state and Location. Same request and key return the saved job. Conflicting key, missing index or busy repository returns 409. Up to 60 assistant jobs per repository per hour |
+| GET /runs/{id} | Pinned settings, question, commit, state, error, elapsed_ms, attempt, evidence, graph, events and optional result |
+| GET /runs/{id}/evidence/{evidence_id} | Re-read authorized source with file UUID, path, inclusive lines, hash, snapshot and commit. Unknown IDs give 404 |
+| POST /runs/{id}/cancel | Cancel the active turn. Repeated cancellation returns the cancelled state. A different terminal state gives 409 |
+| GET /runs/{id}/stream | Fetch SSE. Progress replaces previous events. Numbered validated summary fragments and terminal can resume with Last-Event-ID. Closed indicates lost access. Re-read the saved run after any interruption |
+| GET /model | Local availability, model name, revision and context budget |
+| GET /evaluation | Frozen synthetic comparison summary. No user answers |
+
+Example submission for a known conversation, with an illustrative UUID.
+
+```json
+{"conversation_id":"57ff317d-8bea-49a2-a4ed-a5844495e60b","question":"checkout() fails for a guest","error":"PermissionError","mode":"vector","strategy":"agent","prefix":"","authorize_external":false}
+```
+
+Question limit is 900 characters, error 250 for investigation only and prefix 256. The combined input is screened and limited to 128 distinct query tokens. Unknown fields are rejected. Mode accepts keyword, vector (default), hybrid and dependency_hybrid. Strategy accepts agent (default), single and retrieval. External use is separately gated. Completed results have status answered, investigated, abstained or retrieved, reason, answer, context IDs, candidate IDs and uncertainty. Generated answers have summary and one evidence ID. Investigations also return fix and test. Failed and cancelled jobs never publish an answer.
+
+New turns use `settings.policy = evidence-v2`. The optional result array `branches` gives up to three textual leads for investigations. Each entry has a context evidence ID, absolute `guard_line` and `exception_line`, a nullable `error_match` for a case-insensitive substring of the exception line, and `related` context IDs sharing a name used in the condition. A null match indicates no reported error. These are static observations even if generation abstains. Older turns remain readable without the array. The evaluation endpoint preserves the original evidence-v1 comparison.
+
 ## Phase 5 search · API 0.5.0
 
 Let R be `/api/v1/repositories/{repo_id}` and S be `R/snapshots/{snapshot_id}`. All routes require a current browser session, X-RepoMind and repository membership. Use same-origin requests with the session CSRF token on POST. Scoped metadata credentials cannot read search results. Search itself is a member read carried by POST to avoid putting query text in URLs. See [routes](../backend/src/repomind/search.py) and [ranking](RETRIEVAL.md).

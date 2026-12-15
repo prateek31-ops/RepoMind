@@ -1,5 +1,7 @@
 # Retrieval evaluation v1
 
+[Phase 6 generated answers and investigations](AGENT_RESULTS.md) have separate cases, automated checks and a qualitative source review. The Phase 5 rankings below remain frozen.
+
 On this corpus, exact vector search had the highest mean Recall@10 and MRR. Hybrid helped some error queries. Graph expansion recovered a few missing connections and displaced other relevant chunks. Treat these as results for three specific snapshots, with no implied answer-quality or production guarantee.
 
 ## Frozen design

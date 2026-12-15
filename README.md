@@ -1,6 +1,6 @@
 # RepoMind
 
-RepoMind is a code intelligence platform in development. Phase 5 adds commit-specific BM25, exact vector, hybrid and dependency-aware search, plus a saved evaluation dashboard. Explore Python, JavaScript, JSX, TypeScript and TSX declarations, navigate to commit-specific lines and inspect dependencies. The public service status page and worker diagnostic remain available.
+RepoMind is a code intelligence platform in development. Phase 6 adds a [local AI assistant](docs/ASSISTANT.md) for cited questions and pasted bug reports. It builds on commit-specific BM25, exact vector, hybrid and dependency-aware search, plus a saved evaluation dashboard. Explore Python, JavaScript, JSX, TypeScript and TSX declarations, navigate to commit-specific lines and inspect dependencies. The public service status page and worker diagnostic remain available.
 
 ## Run locally
 
@@ -20,6 +20,15 @@ python infra/compose.py --profile semantic up -d --build --wait --wait-timeout 1
 python infra/smoke.py
 ```
 
+For the full local assistant use the two private model services. Existing model files are verified and reused. See [hardware and model selection](docs/decisions/0010-assistant.md) and [measured limitations](docs/AGENT_RESULTS.md).
+
+```powershell
+python backend/inference/model.py
+python infra/generator.py
+python infra/compose.py --profile semantic --profile assistant up -d --build --wait --wait-timeout 150
+python infra/smoke.py
+```
+
 Open [System status](http://127.0.0.1:5173), [API docs](http://127.0.0.1:8000/docs) or [readiness](http://127.0.0.1:8000/health/ready). The smoke check requests a real Celery task. Refresh the page to see its result.
 
 ## Use your workspace
@@ -30,7 +39,8 @@ Open [System status](http://127.0.0.1:5173), [API docs](http://127.0.0.1:8000/do
 4. Review the job and its attempts. Choose a completed snapshot and navigate the file tree. Repeating the same commit and policy reuses the snapshot. Source is displayed as plain text. No imported code runs.
 5. Choose **Analyze snapshot**. Search symbols by name or kind, click a result to open the exact source line, or choose a file and open **File outline**. Inspect imports and diagnostics. Use **Graph** to select a file, direction, relationship and depth. An analysis failure leaves source available.
 6. In **Code search**, choose **Build hybrid index** with the encoder online or **Build lexical index** for BM25. Search for an identifier or behavior, choose a mode and narrow by path, declaration, language or test inclusion. **Allow BM25 fallback** lets a dense search return labeled keyword results when the encoder fails. **Source link** opens a pinned citation. **Evaluation** compares four modes on the saved reference corpus. Similarity measures ranking, never factual certainty.
-7. To share a record, ask the other user to copy their account ID from their workspace. Confirm it independently before granting a role. Every member can see retained source history. Only owners can grant access or archive the record.
+7. As owner or maintainer, open **Repository assistant** below the index. Ask a self-contained question or choose **Investigate an issue** and paste a symptom and optional error without credentials. Inspect the timeline, open the cited lines and review suggestions against the actual source. History is private to your account and snapshot. The small model can give incorrect answers even with valid citations.
+8. To share a record, ask the other user to copy their account ID from their workspace. Confirm it independently before granting a role. Every member can see retained source history. Only owners can grant access or archive the record.
 
 The local stack accepts loopback HTTP and registration. Do not expose it externally. For upgrades, preserve the credential file and volume and follow the [deployment guide](docs/DEPLOYMENT.md).
 
@@ -38,13 +48,14 @@ The local stack accepts loopback HTTP and registration. Do not expose it externa
 
 ```powershell
 python infra/compose.py ps -a
-python infra/compose.py --profile semantic stop
+python infra/compose.py --profile semantic --profile assistant stop
 ```
 
 Use the same up command to resume. The helper generates local credentials outside the checkout on first use. Preserve them with the database volume. No model, external account or paid service is required.
 
 ## Project guide
 
+- [Phase 6 verification report](docs/phases/PHASE_06_VERIFICATION.md) · [Assistant workflow](docs/ASSISTANT.md) · [Answer quality and benchmarks](docs/AGENT_RESULTS.md)
 - [Retrieval algorithms](docs/RETRIEVAL.md) · [Evaluation and failure analysis](docs/EVALUATION.md)
 - [Syntax and dependency guide](docs/SYNTAX.md) · [Ingestion and recovery](docs/INGESTION.md) · [Measured synthetic benchmarks](docs/BENCHMARKS.md)
 

@@ -1,5 +1,9 @@
 # Repository search and local embeddings
 
+## Assistant consumer
+
+The [Phase 6 workflow](ASSISTANT.md) pins one published index and reuses query vector fingerprint checks and ranked search. Initial vector retrieval follows the Phase 5 comparison. A separate bounded evidence gate applies to questions and investigations. See [answer and abstention results](AGENT_RESULTS.md).
+
 The unit of retrieval is a Phase 4 chunk occurrence on one screened snapshot. [ADR 0009](decisions/0009-search.md) records why the initial implementation shares PostgreSQL and uses an optional CPU service. See [API](API_CONTRACTS.md), [schema](DATABASE_DESIGN.md), [operator commands](DEPLOYMENT.md), [quality](EVALUATION.md) and [measurements](BENCHMARKS.md).
 
 ## Publication

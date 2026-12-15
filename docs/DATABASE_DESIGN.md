@@ -1,5 +1,13 @@
 # Database design
 
+## Phase 6 private turns
+
+The [upgrade rehearsal](../evals/phase6-migration.json) restored a custom-format dump of the retained Phase 5 test database into the new repomind-upgrade6 volume. All 222,271 rows in 24 application tables matched before backup, after restore and after upgrade using sorted digests of row JSONB excluding the added flag. All 373 historical jobs remained non-assistant. Alembic found no drift. Both isolated databases were stopped with volumes retained.
+
+[0008_assistant](../backend/migrations/versions/0008_assistant.py) adds a non-null assistant discriminator defaulting to false for every existing job. No existing source or index rows are rewritten by application code. [Conversation and turn mappings](../backend/src/repomind/ai_store.py) bind the creator to repository and snapshot. The turn ID references the shared job, with composite keys for the conversation and published search index. Created times, screened question and objective, versioned settings, JSONB checkpoint and terminal result live beside the job and attempt timing records. Index history excludes assistant IDs.
+
+Runtime RLS requires matching actor, bound repository and current owner or maintainer role. Inserts require a private conversation and a queued job for that actor. Only checkpoint and result can be updated, under a matching live job, epoch and unexpired lease with no prior result. Publication commits the result and terminal job together. The worker reconstructs source from immutable hash-checked references. Histories contain sensitive text. Protect backups, restrict the migrator and retain the existing archive semantics. No automatic purge or cross-user sharing is implemented.
+
 ## Phase 5 storage
 
 [0006_search](../backend/migrations/versions/0006_search_search.py) and [0007_embedding_attempts](../backend/migrations/versions/0007_embedding_attempts.py) upgrade the Phase 4 head in place. Existing jobs have nullable search fields. A check pairs analysis and kind and a composite foreign key binds a search job to its repository, snapshot and analysis. Job attempts gain optional JSONB counters and a column-specific update grant. See [ORM mappings](../backend/src/repomind/search_store.py).

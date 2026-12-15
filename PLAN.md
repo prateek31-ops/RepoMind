@@ -44,7 +44,7 @@ See [the implemented algorithms](docs/SYNTAX.md) and [ADR 0008](docs/decisions/0
 
 ## Phase 5 — Search and evaluation baseline
 
-See [the implementation](docs/RETRIEVAL.md), [ADR 0009](docs/decisions/0009-search.md) and [frozen comparisons](docs/EVALUATION.md). The next approval boundary is Phase 6.
+See [the implementation](docs/RETRIEVAL.md), [ADR 0009](docs/decisions/0009-search.md) and [frozen comparisons](docs/EVALUATION.md). Phase 5 was approved for its verified local scope.
 
 - Add versioned local embeddings, BM25 postings, exact vector search, filtered fusion and bounded graph expansion. Deliver search with source previews and deep links.
 - On a frozen labeled corpus run all four retrieval modes, store raw ranks, Recall@K, MRR and latency. Verify stable tie breaks, no out-of-scope candidates, explicit degradation, and valid line ranges. Do not assume hybrid wins.
@@ -57,9 +57,11 @@ The [approved specification](docs/phases/PHASE_06.md) brings pasted issue invest
 - Investigate pasted symptoms and optional errors, qualify possible causes against supporting and conflicting evidence and suggest fixes and tests. Record real local measurements and compare with a retrieval baseline.
 - Demonstrate multi-step evidence collection, abstention, checkpoint recovery, revoked access, prompt injection rejection, budget termination and provider timeouts. Verify local operation without paid credentials. Evaluate citation support and end-to-end latency.
 
-## Phase 7 — Issue investigation and impact
+See [implemented workflow](docs/ASSISTANT.md) and [evaluation](docs/AGENT_RESULTS.md). Stop at Phase 6 pending explicit approval.
 
-- Accept bug descriptions and public GitHub issues. Return ranked hypotheses, possible fixes, uncertainty and supporting code. Visualize dependency paths to affected files, functions, modules and tests with React Flow.
+## Phase 7 — Issue integration and impact
+
+- Extend pasted issue investigation to public GitHub issues. Return ranked hypotheses, possible fixes, uncertainty and supporting code. Visualize dependency paths to affected files, functions, modules and tests with React Flow.
 - Use labeled examples with cycles, absent tests and misleading issue instructions. Every impact item exposes a path or labeled heuristic. Unknown causes remain uncertain. Enforce traversal bounds and accessible list navigation.
 
 ## Phase 8 — Pull request review
