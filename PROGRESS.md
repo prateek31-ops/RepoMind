@@ -4,7 +4,9 @@
 
 Recovered the saved brief and the work in `c318ea2`, `e99fb23` and `2fb6c82` plus the uncommitted frontend and guides. Both main and Phase 6 databases were stopped with no unfinished jobs. Verified all three cached artifact hashes, the isolated schema at 0008 and the 384 MiB worker cap. Saved and read a fresh main backup at 0007 before upgrading.
 
-The evidence-v2 worker checks explicit ranges and whole identifiers, follows incoming imports in the correct direction and adds ranked guard and exception references independent of the model diagnosis. The focused suite passed 22 tests, the full default suite passed 155, and all three native CPU integrations passed including a cross-file guard check. Backend Ruff, formatting and strict mypy passed. The full browser run, replay and main upgrade remain pending.
+The evidence-v2 worker checks explicit ranges and whole identifiers, follows incoming imports in the correct direction and adds ranked guard and exception references independent of the model diagnosis. The focused suite passed 22 tests, the full default suite passed 155, and all three native CPU integrations passed including a cross-file guard check. Backend Ruff, formatting and strict mypy passed.
+
+The browser now shows private histories, progress and validated answer fragments, source navigation, issue leads, model status and the saved comparison. All nine web unit tests, sixteen live browser cases and a separate model-free check passed. The [agent replay](evals/phase6-agent-replay.json) matched the eight previous generated answers with 5/8 automated passes and 4/4 correct abstentions. Error matches ranked the expected branches first in both issues. [Live stream checks](evals/runners/agent_stream.py) closed access on logout and membership loss. The main upgrade retained all 14 probes and a new diagnostic passed. Seven main services are healthy. Isolated services are stopped with volumes intact.
 
 ### Original checkpoint · 2026-12-14
 

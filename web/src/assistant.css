@@ -1,0 +1,79 @@
+.ai-panel,
+.ai-run,
+.ai-branch,
+.ai-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.ai-panel {
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+  margin-top: 12px;
+}
+.ai-panel .fields {
+  gap: 10px;
+}
+.ai-panel textarea,
+.ai-card {
+  background: #111617;
+  color: inherit;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+}
+.ai-panel textarea {
+  font: inherit;
+  resize: vertical;
+  width: 100%;
+}
+.ai-panel .ingest-row > input {
+  flex: 1;
+  min-width: 140px;
+}
+.ai-panel strong {
+  margin-right: auto;
+}
+.ai-branch {
+  border-left: 2px solid var(--border);
+  padding-left: 14px;
+}
+.ai-panel select {
+  max-width: 100%;
+}
+.ai-branch small,
+.ai-card small,
+.ai-run li {
+  color: var(--soft);
+}
+.ai-run ol {
+  list-style: decimal inside;
+  font-size: 13px;
+  margin-top: 8px;
+}
+.ai-reference {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 6px 0;
+}
+.ai-reference button {
+  text-align: left;
+  max-width: 100%;
+}
+.ai-reference pre {
+  width: 100%;
+  overflow: auto;
+  background: #191f20;
+  padding: 10px;
+  font-size: 13px;
+}
+@media (max-width: 650px) {
+  .ai-panel .ingest-row > select,
+  .ai-panel .ingest-row > input {
+    min-width: 100%;
+  }
+}

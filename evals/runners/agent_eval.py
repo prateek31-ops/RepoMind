@@ -46,7 +46,12 @@ def grade(case: Row, run: Row, valid: bool | None) -> Row:
         "criteria": matches,
         "correct": bool(matches and all(matches) and primary and valid),
         "investigation": bool(
-            answer.get("fix") and answer.get("test") and primary and all(matches)
+            answer.get("fix")
+            and answer.get("test")
+            and valid
+            and primary
+            and matches
+            and all(matches)
         )
         if case["category"] == "investigate"
         else None,
@@ -171,6 +176,8 @@ def evaluate(c: Client, root: str, conv: str, case: Row, strategy: str) -> Row:
     return {
         "id": case["id"],
         "strategy": strategy,
+        "policy": run["settings"]["policy"],
+        "branches": result.get("branches", []),
         "grade": grade(case, run, valid),
         "status": result.get("status"),
         "reason": result.get("reason"),
@@ -194,6 +201,7 @@ def evaluate(c: Client, root: str, conv: str, case: Row, strategy: str) -> Row:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("split", choices=["dev", "held"])
+    parser.add_argument("--agent-only", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if (
@@ -243,7 +251,8 @@ def main() -> None:
             checks[case["id"]] = exc.code
         else:
             raise AssertionError("Expected rejection")
-    for strategy in STRATEGIES:
+    strategies = ("agent",) if args.agent_only else STRATEGIES
+    for strategy in strategies:
         for case in dataset["cases"]:
             if case["id"] in checks:
                 continue
@@ -262,7 +271,7 @@ def main() -> None:
                 json.dumps(report, indent=2) + "\n", encoding="utf8", newline="\n"
             )
     report["summary"] = {
-        s: summary([r for r in rows if r["strategy"] == s]) for s in STRATEGIES
+        s: summary([r for r in rows if r["strategy"] == s]) for s in strategies
     }
     args.output.write_text(
         json.dumps(report, indent=2) + "\n", encoding="utf8", newline="\n"

@@ -279,7 +279,7 @@ test("search pinned evidence and inspect measured retrieval results", async ({
   await panel.getByLabel("Search mode").selectOption("keyword");
   await panel.getByLabel("Include test files").uncheck();
   await expect(panel.getByLabel("Allow BM25 fallback")).toHaveCount(0);
-  const prefix = panel.getByLabel("Path prefix");
+  const prefix = panel.getByLabel("Path prefix", { exact: true });
   await prefix.fill("missing/");
   const request = page.waitForRequest((r) => r.url().endsWith("/search"));
   await button("Search").click();
@@ -342,4 +342,71 @@ test("search pinned evidence and inspect measured retrieval results", async ({
   });
   await page.reload();
   await expect(selected).toHaveText("4def total(price):", { timeout: 10000 });
+});
+
+test("private assistant, grounded issue, evidence and durable abstention", async ({
+  page,
+}) => {
+  test.setTimeout(150000);
+  await enroll(page);
+  await page.getByRole("link", { name: "Add repository" }).click();
+  await page.getByRole("combobox", { name: "Source" }).selectOption("local");
+  await page.getByLabel("Approved source ID").fill("agentlab");
+  await page.getByRole("button", { name: "Register repository" }).click();
+  await page.getByLabel("Branch to ingest").fill("main");
+  const click = async (name: string) =>
+    page.getByRole("button", { name, exact: true }).click({ timeout: 35000 });
+  await click("Start ingestion");
+  await click("Analyze snapshot");
+  await click(
+    process.env.RM_TEST_MODEL === "1"
+      ? "Build hybrid index"
+      : "Build lexical index",
+  );
+  const panel = page.getByRole("region", { name: "Repository assistant" });
+  await expect(panel).toBeVisible({ timeout: 35000 });
+  await click("AI evaluation");
+  await expect(panel).toContainText("criteria passes");
+  const field = panel.getByLabel("Question or issue");
+  await field.fill("What is nonexistent_thing()?");
+  await fits(page);
+  if (process.env.RM_TEST_GENERATOR !== "1") {
+    await expect(panel).toContainText("generator unavailable");
+    await expect(
+      panel.getByRole("button", { name: "Ask assistant" }),
+    ).toBeDisabled();
+    return;
+  }
+  const events = page.waitForResponse((r) => r.url().endsWith("/stream"));
+  await click("Ask assistant");
+  expect((await events).headers()["content-type"]).toContain(
+    "text/event-stream",
+  );
+  await expect(panel).toContainText("Insufficient verified evidence", {
+    timeout: 30000,
+  });
+  await panel.getByLabel("Assistant task").selectOption("investigate");
+  await field.fill("checkout() fails when role is a guest.");
+  await panel.getByLabel("Error message").fill("shipment denied");
+  await click("Investigate");
+  await expect(panel).toContainText("Suggested correction", { timeout: 60000 });
+  const branch = panel.locator(".ai-branch").first();
+  await expect(branch).toContainText("contains the reported error text");
+  await expect(branch.locator("pre")).toContainText("checkout");
+  await expect(branch).toContainText("access.py");
+  await panel.getByText(/Execution timeline/).click();
+  await expect(panel.locator("ol")).toContainText("get_dependencies");
+  await fits(page);
+  await panel.locator(".ai-card .accent").click();
+  await expect(page).toHaveURL(/#evidence=/);
+  await page.reload();
+  await panel
+    .getByLabel("Conversation", { exact: true })
+    .selectOption({ index: 1 });
+  await panel.getByLabel("Saved runs").selectOption({ index: 2 });
+  await expect(panel).toContainText("Insufficient verified evidence");
+  await field.fill("What does refund() return for an accepted refund?");
+  await click("Ask assistant");
+  await click("Cancel run");
+  await expect(panel.getByRole("status")).toHaveText("cancelled");
 });

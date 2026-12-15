@@ -3,6 +3,7 @@ import { useQuery, useMutation } from "@tanstack/react-query";
 import { Search as Magnifier, ChartColumn, ArrowUpRight } from "lucide-react";
 import { api, type Account } from "./client";
 import "./search.css";
+import { Assistant } from "./Assistant";
 
 type Props = {
   user: Account;
@@ -226,6 +227,15 @@ export function Search(props: Props) {
             index={index}
             online={available}
           />
+          {canWrite && (
+            <Assistant
+              key={"ai" + index.id}
+              user={user}
+              path={path}
+              semantic={index.stats.semantic}
+              jump={props.jump}
+            />
+          )}
         </>
       ) : (
         !active && (
