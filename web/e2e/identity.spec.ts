@@ -406,6 +406,11 @@ test("private assistant, grounded issue, evidence and durable abstention", async
   );
   const panel = page.getByRole("region", { name: "Repository assistant" });
   await expect(panel).toBeVisible({ timeout: 35000 });
+  await panel.getByText("MCP access", { exact: true }).click();
+  await expect(
+    panel.getByRole("button", { name: "Copy new MCP token" }),
+  ).toBeVisible();
+  await expect(panel.getByText("Import public GitHub issue")).toHaveCount(0);
   await click("AI evaluation");
   await expect(panel).toContainText("criteria passes");
   const field = panel.getByLabel("Question or issue");

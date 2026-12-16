@@ -3,6 +3,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { GitCompareArrows } from "lucide-react";
 import { api, ApiError, type Account } from "./client";
 import { Diagram } from "./Diagram";
+import { GitHubInput } from "./Integrations";
 import type { Graph } from "./Intelligence";
 import "./review.css";
 
@@ -274,6 +275,16 @@ export function Review({ user, path, jump }: Props) {
         comparing.
       </small>
       <fieldset disabled={review.isPending}>
+        <GitHubInput
+          user={user}
+          path={path}
+          kind="pull"
+          onLoadText={(v) => {
+            review.reset();
+            setMode("patch");
+            setPatch(v);
+          }}
+        />
         <div className="ingest-row">
           {["patch", "compare"].map((m) => (
             <button

@@ -78,7 +78,11 @@ export async function api<T>(
       credentials: "same-origin",
       cache: "no-store",
       signal: AbortSignal.timeout(
-        path.endsWith("/analysis/review") ? 35000 : 10000,
+        path.endsWith("/analysis/github")
+          ? 65000
+          : path.endsWith("/analysis/review")
+            ? 35000
+            : 10000,
       ),
     });
   } catch {

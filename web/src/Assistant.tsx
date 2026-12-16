@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { api, client, switchSession, type Account } from "./client";
 import "./assistant.css";
+import { GitHubInput, McpGrant } from "./Integrations";
 
 type Props = {
   user: Account;
@@ -575,6 +576,19 @@ export function Assistant({ user, path, semantic, jump }: Props) {
       {(history.isError || threads.isError) && (
         <p role="alert">History unavailable.</p>
       )}
+      <McpGrant user={user} path={path} />
+      <GitHubInput
+        user={user}
+        path={path}
+        kind="issues"
+        onLoadText={(v) => {
+          edit(v);
+          setTask("investigate");
+          describe("");
+          select("");
+          view("");
+        }}
+      />
       <form
         className="fields"
         onSubmit={(e) => {

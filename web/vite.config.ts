@@ -13,12 +13,18 @@ export default defineConfig({
       "Content-Security-Policy":
         "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'",
     },
-    proxy: Object.fromEntries(
-      ["/api/", "/health/", "/docs", "/openapi.json"].map((path) => [
-        path,
-        { target, timeout: 9000 },
-      ]),
-    ),
+    proxy: {
+      "^/api/v1/repositories/[^/]+/snapshots/[^/]+/analysis/(github|review)$": {
+        target,
+        timeout: 65000,
+      },
+      ...Object.fromEntries(
+        ["/api/", "/health/", "/docs", "/openapi.json"].map((path) => [
+          path,
+          { target, timeout: 9000 },
+        ]),
+      ),
+    },
   },
   test: { include: ["src/**/*.test.ts"], maxWorkers: 1 },
 });
