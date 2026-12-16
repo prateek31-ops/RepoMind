@@ -74,6 +74,17 @@ def create(c: TestClient) -> str:
     return REPOS + "/" + str(response.json()["id"])
 
 
+def test_optional_session_probe() -> None:
+    with browser() as c:
+        url = ME + "?optional=true"
+        response = c.get(url)
+        assert response.status_code == 200 and response.json() is None
+        assert c.get(ME).status_code == 401
+        assert c.get(url, headers={"Authorization": "invalid"}).status_code == 401
+        assert c.get(url, headers={"Cookie": f"{COOKIE}=bad"}).status_code == 401
+        assert enroll(c) == c.get(url).json()["id"]
+
+
 def test_registration_session_rotation_and_revocation() -> None:
     with browser() as c:
         data = new_login()

@@ -87,6 +87,9 @@ def test_rules_and_evidence() -> None:
         ("exception", 3),
     ]
     assert issues[0]["evidence"][1]["quote"].strip() == "if n < 0:"
+    stricter = inspect_change(b, a, symbols(b, a))
+    assert stricter[0]["explanation"] == issues[0]["explanation"]
+    assert "Different inputs" in stricter[0]["explanation"]
     c = doc("# eval(n)\n" + a.text)
     assert not symbols(a, c) and not inspect_change(a, c, [])
     with pytest.raises(Failure):

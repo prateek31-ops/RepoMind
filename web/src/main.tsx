@@ -17,6 +17,8 @@ import { Dashboard, Details, NewRepository } from "./Workspace";
 import "@fontsource-variable/inter";
 import "./style.css";
 import "./workspace.css";
+import "./polish.css";
+import { Results } from "./Results";
 
 function App() {
   const session = useQuery({
@@ -63,6 +65,7 @@ function App() {
               <BookMarked size={16} />
               Repositories
             </NavLink>
+            <NavLink to="/results">Results</NavLink>
             <a href="/docs" target="_blank" rel="noreferrer">
               API docs <ArrowUpRight size={15} />
             </a>
@@ -80,6 +83,7 @@ function App() {
       </header>
       <main className="wrap">
         <Routes>
+          <Route path="/results" element={<Results />} />
           <Route path="/" element={<StatusPage />} />
           <Route
             path="/login"

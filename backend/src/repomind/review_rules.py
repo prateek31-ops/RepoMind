@@ -113,7 +113,7 @@ RULES = {
     ),
     "validation": (
         "medium",
-        "A branch condition was changed or removed. Previously rejected inputs may now pass.",
+        "A branch condition changed or was removed. Different inputs may now reach this path.",
         "Compare accepted inputs on both sides of the boundary and preserve required checks.",
         "Changed condition text. Intent and reachability are unknown.",
     ),

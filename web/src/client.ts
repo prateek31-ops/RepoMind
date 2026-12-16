@@ -100,7 +100,7 @@ export async function api<T>(
 
 export async function me(): Promise<Account | null> {
   try {
-    return await api<Account>("/me");
+    return await api<Account | null>("/me?optional=true");
   } catch (e) {
     if (e instanceof ApiError && e.status === 401) return null;
     throw e;

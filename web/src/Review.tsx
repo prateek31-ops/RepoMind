@@ -143,9 +143,12 @@ function Results({ data, jump }: { data: Result; jump: Props["jump"] }) {
   return (
     <>
       <strong>
-        {data.changes.length} changed files ·{" "}
-        {data.changes.reduce((sum, c) => sum + c.symbols.length, 0)} changed
-        symbols · {data.findings.length} findings
+        {data.changes.length} changed file{data.changes.length === 1 ? "" : "s"}{" "}
+        ·{" "}
+        {data.changes.some((c) => c.incomplete)
+          ? "Partial symbol coverage"
+          : `${data.changes.reduce((sum, c) => sum + c.symbols.length, 0)} changed symbols`}{" "}
+        · {data.findings.length} finding{data.findings.length === 1 ? "" : "s"}
       </strong>
       <small>
         Static reachability suggests possible effects.{" "}
@@ -208,7 +211,7 @@ function Results({ data, jump }: { data: Result; jump: Props["jump"] }) {
                 {level.toUpperCase()} · {group.length}
               </strong>
               {group.map((f, i) => (
-                <article className="ai-card" key={i}>
+                <article className="ai-card" data-risk={level} key={i}>
                   <strong>
                     {f.category.replaceAll("_", " ")} · static check
                   </strong>
@@ -264,7 +267,7 @@ export function Review({ user, path, jump }: Props) {
   });
   const status = review.error instanceof ApiError ? review.error.status : 0;
   return (
-    <section className="ai-panel review" aria-label="Change review">
+    <section id="review" className="ai-panel review" aria-label="Change review">
       <div className="ingest-row">
         <GitCompareArrows size={19} className="accent" />
         <strong>Change review</strong>

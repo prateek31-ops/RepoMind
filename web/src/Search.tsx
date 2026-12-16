@@ -122,7 +122,7 @@ export function Search(props: Props) {
   });
   if (status.isError) return <p role="alert">{status.error.message}</p>;
   return (
-    <section className="code-search" aria-label="Code search">
+    <section id="code-search" className="code-search" aria-label="Code search">
       <div className="ingest-row">
         <Magnifier size={18} className="accent" />
         <strong>Code search</strong>

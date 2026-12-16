@@ -96,7 +96,11 @@ export function Intelligence(props: Scope & { canWrite: boolean }) {
   });
   if (status.isError) return <p role="alert">{status.error.message}</p>;
   return (
-    <section className="syntax job-section" aria-label="Code intelligence">
+    <section
+      id="analysis"
+      className="syntax job-section"
+      aria-label="Code intelligence"
+    >
       <div className="ingest-row">
         <Braces className="accent" size={19} />
         <strong>Code intelligence</strong>
@@ -192,7 +196,7 @@ function Workspace(props: Context) {
   if (outline) params.set("file_id", file);
   return (
     <>
-      <div className="ingest-row">
+      <div className="ingest-row tool-tabs">
         {["Symbols", "File outline", "Imports", "Graph", "Diagnostics"].map(
           (name) => (
             <button
@@ -467,7 +471,7 @@ function Dependencies({
           onChange={(e) => select(e.target.value)}
         >
           <option disabled value="">
-            Select file
+            {label(node) || "Select file"}
           </option>
           {list.data.items.map((f) => (
             <option key={f.id} value={f.id}>

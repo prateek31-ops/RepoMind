@@ -342,6 +342,15 @@ test("search pinned evidence and inspect measured retrieval results", async ({
     .getByLabel("Source code")
     .locator("[data-selected=true]");
   await expect(selected).toHaveText("4def total(price):");
+  await page.getByRole("button", { name: "Return to evidence" }).click();
+  await expect(hits.getByRole("link", { name: "Source link" })).toBeFocused();
+  const rail = page.getByRole("navigation", { name: "Workspace sections" });
+  if (info.project.name === "mobile") {
+    await rail.getByLabel("Jump to section").selectOption("analysis");
+  } else {
+    await rail.getByRole("button", { name: "Analysis" }).click();
+  }
+  await expect(page.locator("#analysis")).toBeFocused();
   if (semantic) {
     await prefix.clear();
     await panel.getByLabel("Search kind").selectOption("");

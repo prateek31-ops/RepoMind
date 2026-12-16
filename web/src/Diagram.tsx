@@ -89,7 +89,7 @@ export function Diagram({
             title={n.path}
             onClick={() => select(n.id)}
           >
-            {n.name ?? n.path}
+            {n.name ?? n.path.split("/").at(-1)}
             <small>
               {n.kind}
               {n.component ? " · ↻ Cycle " + n.component : ""}

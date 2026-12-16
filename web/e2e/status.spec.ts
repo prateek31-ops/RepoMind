@@ -1,5 +1,22 @@
 import { expect, test } from "@playwright/test";
 
+test("saved measurements remain readable without signing in", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Results", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "Evaluation results" }),
+  ).toBeVisible();
+  await expect(page.locator(".score-row strong")).toHaveCount(4);
+  await expect(page.getByText(/No independent human grading/)).toBeVisible();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+});
+
 test("shows live readiness and the persisted worker check", async ({
   page,
 }, info) => {

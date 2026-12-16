@@ -523,7 +523,11 @@ export function Assistant({ user, path, semantic, jump }: Props) {
     },
   });
   return (
-    <section className="ai-panel" aria-label="Repository assistant">
+    <section
+      id="assistant"
+      className="ai-panel"
+      aria-label="Repository assistant"
+    >
       <div className="ingest-row">
         <strong>Repository assistant</strong>
         <span className={status.data?.available ? "accent" : "muted"}>

@@ -14,6 +14,7 @@ import {
 import { api, ApiError, client, type Account, type Repository } from "./client";
 import { AccountId } from "./Identity";
 import { AccessPanel } from "./AccessPanel";
+import { Sections } from "./Sections";
 import { Ingestion } from "./Ingestion";
 
 type Props = { user: Account };
@@ -46,7 +47,9 @@ export function Dashboard({ user }: Props) {
       <div className="heading workspace-heading flex justify-between items-center gap-3">
         <div>
           <h1>Repositories</h1>
-          <p className="muted source-name">{user.email} · Email unverified</p>
+          <p className="muted source-name">
+            Select a project to explore its snapshots, dependencies and reviews.
+          </p>
         </div>
         <Link className="primary" to="/repositories/new">
           <Plus size={17} />
@@ -120,6 +123,12 @@ export function Dashboard({ user }: Props) {
                   {repo.source_locator}
                 </small>
               </div>
+              <small className="repo-status">
+                <GitBranch size={14} />
+                {repo.indexing_status === "ready"
+                  ? "Snapshot ready"
+                  : repo.indexing_status.replaceAll("_", " ")}
+              </small>
               <span className="pill">{repo.role}</span>
               <ChevronRight size={17} />
             </Link>
@@ -314,94 +323,103 @@ function RepositoryPage({
         {repo.source_kind === "github" ? "GitHub" : "Local"} ·{" "}
         {repo.source_locator}
       </p>
-      <Ingestion user={user} repo={repo} path={path} />
-      <div className="repo-grid">
-        <div className="column">
-          <section className="panel">
-            <h2>Repository details</h2>
-            <div className="form-body">
-              <p className="index-state">
-                <GitBranch size={16} />
-                {repo.indexing_status === "not_indexed"
-                  ? "Not indexed"
-                  : repo.indexing_status === "ready"
-                    ? "Snapshot ready"
-                    : repo.indexing_status.replaceAll("_", " ")}
-              </p>
-              {repo.role === "viewer" ? (
-                <p className="muted">
-                  Default branch · {repo.default_ref ?? "Source default"}
-                </p>
-              ) : (
-                <form
-                  className="fields"
-                  key={repo.display_name + repo.default_ref}
-                  onChange={() => save.reset()}
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    save.mutate(new FormData(e.currentTarget));
-                  }}
-                >
-                  <MetadataFields repo={repo} />
-                  {save.isError && (
-                    <p role="alert" className="warning">
-                      {save.error.message}
+      <div className="work-grid">
+        <Sections />
+        <div className="work-content">
+          <Ingestion user={user} repo={repo} path={path} />
+          <div className="repo-grid" id="settings">
+            <div className="column">
+              <section className="panel">
+                <h2>Repository details</h2>
+                <div className="form-body">
+                  <p className="index-state">
+                    <GitBranch size={16} />
+                    {repo.indexing_status === "not_indexed"
+                      ? "Not indexed"
+                      : repo.indexing_status === "ready"
+                        ? "Snapshot ready"
+                        : repo.indexing_status.replaceAll("_", " ")}
+                  </p>
+                  {repo.role === "viewer" ? (
+                    <p className="muted">
+                      Default branch · {repo.default_ref ?? "Source default"}
                     </p>
+                  ) : (
+                    <form
+                      className="fields"
+                      key={repo.display_name + repo.default_ref}
+                      onChange={() => save.reset()}
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        save.mutate(new FormData(e.currentTarget));
+                      }}
+                    >
+                      <MetadataFields repo={repo} />
+                      {save.isError && (
+                        <p role="alert" className="warning">
+                          {save.error.message}
+                        </p>
+                      )}
+                      {save.isSuccess && (
+                        <p role="status" className="accent">
+                          Changes saved
+                        </p>
+                      )}
+                      <button className="primary" disabled={save.isPending}>
+                        Save changes
+                      </button>
+                    </form>
                   )}
-                  {save.isSuccess && (
-                    <p role="status" className="accent">
-                      Changes saved
-                    </p>
+                </div>
+              </section>
+              {repo.role === "owner" && (
+                <section className="panel form-body">
+                  {confirm ? (
+                    <>
+                      <p>
+                        Archive this repository for all members? It will
+                        disappear from the workspace.
+                      </p>
+                      <div className="actions">
+                        <button
+                          className="danger"
+                          disabled={archive.isPending}
+                          onClick={() => archive.mutate()}
+                        >
+                          Confirm archive
+                        </button>
+                        <button onClick={() => setConfirm(false)}>
+                          Cancel
+                        </button>
+                      </div>
+                    </>
+                  ) : (
+                    <button className="danger" onClick={() => setConfirm(true)}>
+                      <Archive size={16} />
+                      Archive repository
+                    </button>
                   )}
-                  <button className="primary" disabled={save.isPending}>
-                    Save changes
-                  </button>
-                </form>
+                  {archive.isError && (
+                    <p role="alert">{archive.error.message}</p>
+                  )}
+                </section>
               )}
             </div>
-          </section>
-          {repo.role === "owner" && (
-            <section className="panel form-body">
-              {confirm ? (
-                <>
-                  <p>
-                    Archive this repository for all members? It will disappear
-                    from the workspace.
-                  </p>
-                  <div className="actions">
-                    <button
-                      className="danger"
-                      disabled={archive.isPending}
-                      onClick={() => archive.mutate()}
-                    >
-                      Confirm archive
-                    </button>
-                    <button onClick={() => setConfirm(false)}>Cancel</button>
-                  </div>
-                </>
-              ) : (
-                <button className="danger" onClick={() => setConfirm(true)}>
-                  <Archive size={16} />
-                  Archive repository
-                </button>
-              )}
-              {archive.isError && <p role="alert">{archive.error.message}</p>}
-            </section>
-          )}
+            {repo.role === "owner" ? (
+              <AccessPanel user={user} path={path} />
+            ) : (
+              <section className="panel">
+                <h2>Your access</h2>
+                <p className="form-body muted">
+                  {repo.role === "viewer"
+                    ? "You can view this repository."
+                    : "You can update metadata and manage ingestion jobs."}{" "}
+                  Only owners can manage membership and archive the repository.
+                </p>
+              </section>
+            )}
+          </div>
         </div>
-        {repo.role === "owner" ? (
-          <AccessPanel user={user} path={path} />
-        ) : (
-          <section className="panel">
-            <h2>Your access</h2>
-            <p className="form-body muted">
-              {repo.role === "viewer"
-                ? "You can view this repository."
-                : "You can update metadata and manage ingestion jobs."}{" "}
-              Only owners can manage membership and archive the repository.
-            </p>
-          </section>
-        )}
       </div>
       <AccountId user={user} />
     </>

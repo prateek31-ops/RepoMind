@@ -173,7 +173,11 @@ export function Ingestion({ user, repo, path }: Props) {
   const send = (action: string) =>
     command.mutate({ action, key: crypto.randomUUID() });
   return (
-    <section className="panel ingestion" aria-label="Source snapshots">
+    <section
+      id="snapshots"
+      className="panel ingestion"
+      aria-label="Source snapshots"
+    >
       <h2>Source snapshots</h2>
       <div className="ingestion-body">
         {canWrite && (
@@ -386,6 +390,7 @@ function Snapshot({
   info: Stats;
   canWrite: boolean;
 }) {
+  const [origin, remember] = useState<HTMLElement | null>(null);
   const [prefix, setPrefix] = useState("");
   const [file, setFile] = useState(() =>
     citation().snapshot === info.id ? citation().file : "",
@@ -445,6 +450,11 @@ function Snapshot({
         file={file}
         canWrite={canWrite}
         jump={(id, at) => {
+          remember(
+            document.activeElement instanceof HTMLElement
+              ? document.activeElement
+              : null,
+          );
           setFile(id);
           setLine(at);
           document
@@ -454,6 +464,17 @@ function Snapshot({
       />
       <div className="crumbs" id="pinned-source">
         <button onClick={() => open("")}>Files</button>
+        {origin?.isConnected && (
+          <button
+            className="refresh return-link"
+            onClick={() => {
+              origin.focus({ preventScroll: true });
+              origin.scrollIntoView({ block: "center" });
+            }}
+          >
+            Return to evidence
+          </button>
+        )}
         {prefix
           .split("/")
           .filter(Boolean)
@@ -481,7 +502,7 @@ function Snapshot({
                 key={node.name}
                 onClick={() =>
                   node.file_id
-                    ? (setLine(1), setFile(node.file_id))
+                    ? (remember(null), setLine(1), setFile(node.file_id))
                     : open(prefix + node.name + "/")
                 }
               >

@@ -1,0 +1,159 @@
+{
+  "search": {
+    "keyword": {
+      "mrr": 0.53692,
+      "recall1": 0.415584,
+      "precision1": 0.493506,
+      "hit1": 0.493506,
+      "ndcg1": 0.467532,
+      "file_recall1": 0.458874,
+      "recall5": 0.549784,
+      "precision5": 0.142857,
+      "hit5": 0.597403,
+      "ndcg5": 0.514459,
+      "file_recall5": 0.62987,
+      "recall10": 0.584416,
+      "precision10": 0.076623,
+      "hit10": 0.636364,
+      "ndcg10": 0.526769,
+      "file_recall10": 0.688312,
+      "answerable": 77,
+      "unanswerable": 7,
+      "no_result": 5,
+      "p50": 47.281,
+      "p95": 93.015,
+      "citations": 500,
+      "valid": 500
+    },
+    "vector": {
+      "mrr": 0.793831,
+      "recall1": 0.606061,
+      "precision1": 0.714286,
+      "hit1": 0.714286,
+      "ndcg1": 0.679654,
+      "file_recall1": 0.67316,
+      "recall5": 0.822511,
+      "precision5": 0.207792,
+      "hit5": 0.87013,
+      "ndcg5": 0.768959,
+      "file_recall5": 0.909091,
+      "recall10": 0.917749,
+      "precision10": 0.119481,
+      "hit10": 0.935065,
+      "ndcg10": 0.800941,
+      "file_recall10": 0.941558,
+      "answerable": 77,
+      "unanswerable": 7,
+      "no_result": 0,
+      "p50": 57.286,
+      "p95": 108.26,
+      "citations": 840,
+      "valid": 840
+    },
+    "hybrid": {
+      "mrr": 0.686539,
+      "recall1": 0.519481,
+      "precision1": 0.61039,
+      "hit1": 0.61039,
+      "ndcg1": 0.575758,
+      "file_recall1": 0.582251,
+      "recall5": 0.75974,
+      "precision5": 0.192208,
+      "hit5": 0.805195,
+      "ndcg5": 0.673065,
+      "file_recall5": 0.876623,
+      "recall10": 0.850649,
+      "precision10": 0.109091,
+      "hit10": 0.87013,
+      "ndcg10": 0.702995,
+      "file_recall10": 0.909091,
+      "answerable": 77,
+      "unanswerable": 7,
+      "no_result": 0,
+      "p50": 58.194,
+      "p95": 126.53,
+      "citations": 840,
+      "valid": 840
+    },
+    "dependency_hybrid": {
+      "mrr": 0.57784,
+      "recall1": 0.38961,
+      "precision1": 0.467532,
+      "hit1": 0.467532,
+      "ndcg1": 0.4329,
+      "file_recall1": 0.452381,
+      "recall5": 0.679654,
+      "precision5": 0.176623,
+      "hit5": 0.714286,
+      "ndcg5": 0.567175,
+      "file_recall5": 0.837662,
+      "recall10": 0.807359,
+      "precision10": 0.103896,
+      "hit10": 0.831169,
+      "ndcg10": 0.609353,
+      "file_recall10": 0.883117,
+      "answerable": 77,
+      "unanswerable": 7,
+      "no_result": 0,
+      "p50": 72.075,
+      "p95": 141.094,
+      "citations": 840,
+      "valid": 840
+    }
+  },
+  "questions": 84,
+  "costs": [
+    {
+      "full": [19659.29, 17622.24],
+      "incremental": [2179.42, 3399.72]
+    },
+    {
+      "full": [16929.43, 17196.39],
+      "incremental": [1959.53, 2089.05]
+    }
+  ],
+  "agents": [
+    {
+      "tools": 234,
+      "answers": 20,
+      "total": 32,
+      "latency": {
+        "n": 32,
+        "p50": 5262.97,
+        "p95": 10744.78
+      }
+    },
+    {
+      "tools": 89,
+      "answers": 21,
+      "total": 32,
+      "latency": {
+        "n": 32,
+        "p50": 3980.75,
+        "p95": 6216.68
+      }
+    }
+  ],
+  "changes": {
+    "impact": {
+      "hits": 37,
+      "expected": 37,
+      "actual": 37,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "findings": {
+      "hits": 21,
+      "expected": 21,
+      "actual": 21,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "harmless": 3,
+    "false_positives": 0,
+    "citations": 43,
+    "valid": 43,
+    "p50_ms": 361.52,
+    "p95_ms": 689.76
+  }
+}

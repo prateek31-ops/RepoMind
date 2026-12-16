@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { fileURLToPath } from "node:url";
+const demo = process.argv.includes("--public");
 const { REPOMIND_TOKEN, REPO, SNAPSHOT } = process.env;
 const client = new Client({ name: "repomind-check", version: "1" });
 await client.connect(
@@ -31,22 +32,36 @@ try {
     console.log(name, "ok");
     return data.result;
   }
-  const { refs } = await call("find_symbol", { query: "tax" });
+  const { refs } = await call("find_symbol", {
+    query: demo ? "get_timestamp" : "tax",
+  });
   const { file_id: file, node } = refs[0];
-  assert((await call("search_code", { query: "price" })).refs.length);
   assert(
-    (await call("read_source_range", { file, start: 1, end: 1 })).text.includes(
-      "def tax",
-    ),
+    (await call("search_code", { query: demo ? "TimestampSigner" : "price" }))
+      .refs.length,
+  );
+  assert(
+    (
+      await call("read_source_range", {
+        file,
+        start: refs[0].start_line,
+        end: refs[0].start_line,
+      })
+    ).text.includes(demo ? "get_timestamp" : "def tax"),
   );
   const impact = await call("analyze_impact", { node });
-  assert.equal(impact.items.length, 4);
-  const order = (await call("find_symbol", { query: "total" })).refs[0];
-  assert(
-    (await call("get_dependencies", { node: order.node })).edges.some(
-      (e) => e.target === node,
-    ),
-  );
+  if (demo) {
+    console.log("Potential consumers", impact.items.length);
+    assert((await call("get_dependencies", { node })).edges.length);
+  } else {
+    assert.equal(impact.items.length, 4);
+    const order = (await call("find_symbol", { query: "total" })).refs[0];
+    assert(
+      (await call("get_dependencies", { node: order.node })).edges.some(
+        (e) => e.target === node,
+      ),
+    );
+  }
   assert(
     (
       await invoke("find_symbol", {

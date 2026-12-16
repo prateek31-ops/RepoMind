@@ -23,6 +23,7 @@ from repomind.security import (
     check_origin,
     config,
     csrf,
+    current,
     deny,
     digest,
 )
@@ -179,7 +180,15 @@ def login(data: Login, request: Request, response: Response, db: DB) -> Identity
 
 
 @router.get("/me")
-def me(actor: Actor) -> Identity:
+def me(request: Request, db: DB, optional: bool = False) -> Identity | None:
+    # A signed-out page load is expected. Always validate supplied credentials.
+    if (
+        optional
+        and config(request).cookie_name not in request.cookies
+        and "authorization" not in request.headers
+    ):
+        return None
+    actor = current(request, db)
     return Identity(
         id=actor.user.id,
         email=actor.user.normalized_email,
