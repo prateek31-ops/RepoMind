@@ -1,5 +1,13 @@
 # Verification and evaluation
 
+## Phase 7 change review
+
+Use the Phase 6 isolated settings below. Reuse containers, models and fixtures. Build only changed API and web images. To use a cached test image, add `-v "${PWD}/backend/src:/app/src:ro" -v "${PWD}/backend/tests:/app/tests:ro"` before the test service name. Target `tests/test_review.py` and the Playwright “explore symbols” journey. Offline tests verify the saved labels, hash and summary. For a fresh focused run use `python evals/runners/changes.py --output .local/changes-replay.json` with an unused filename.
+
+The [14 scenarios](../evals/changes-v1.json) frozen in `bce0c1d` cover two authored repositories. The [saved pass](../evals/phase7-changes.json) measured 37/37 reachable importing files with 37 predicted and 21/21 category and path pairs with 21 predicted. Micro precision and recall were 100% for both. Three harmless changes yielded zero findings. All 43 evidence occurrences matched the stored or reconstructed line. Review HTTP latency p50/p95 was 372.84/515.69 ms, excluding setup and AI. Broken syntax and documentation had incomplete symbol evidence.
+
+This pre-interruption measurement predates final export, call filtering and authorization fixes. It measures static reachability and category labels on small fixtures. It cannot estimate real defect detection, AI correctness or runtime impact. The [public pipeline receipt](../evals/phase7-public.json) records pallets/itsdangerous at `672971d66a2ef9f85151e53283113f33d642dabd`, 47 included files, 15 parsed, 311 symbols, 660 edges and ten keyword hits for TimestampSigner in timed.py. This was a workflow check without relevance grading.
+
 ## Phase 6.5 comparison
 
 Use the isolated PowerShell setup below. The [quality runner](../evals/runners/quality.py) takes one of `before` (worker at 8d126a1), `single` or `agent` (evidence-v3 workers). Run sequentially on a copy with fresh output paths. The runner refuses to overwrite saved receipts. The original and revised agent use the same 32 frozen cases. The standard-library suite replays labels, source hashes, observations, coordinate results and summaries offline. No new models or infrastructure are required.

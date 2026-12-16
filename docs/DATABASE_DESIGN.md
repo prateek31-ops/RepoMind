@@ -1,5 +1,7 @@
 # Database design
 
+Phase 7 reads existing screened files, content, syntax units and graph projections at `0008_assistant`. Comparisons, pasted diffs and explanations are request-local. No migration or review history.
+
 ## Phase 6 private turns
 
 The [upgrade rehearsal](../evals/phase6-migration.json) restored a custom-format dump of the retained Phase 5 test database into the new repomind-upgrade6 volume. All 222,271 rows in 24 application tables matched before backup, after restore and after upgrade using sorted digests of row JSONB excluding the added flag. All 373 historical jobs remained non-assistant. Alembic found no drift. Both isolated databases were stopped with volumes retained.

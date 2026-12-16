@@ -1,6 +1,6 @@
 # RepoMind
 
-RepoMind is a code intelligence platform in development. Phase 6 adds a [local AI assistant](docs/ASSISTANT.md) for cited questions and pasted bug reports. It builds on commit-specific BM25, exact vector, hybrid and dependency-aware search, plus a saved evaluation dashboard. Explore Python, JavaScript, JSX, TypeScript and TSX declarations, navigate to commit-specific lines and inspect dependencies. The public service status page and worker diagnostic remain available.
+RepoMind traces code changes to potential callers and tests. [Change review](docs/decisions/0011-review.md) compares analyzed snapshots or checks a pasted diff without writing to the repository. Explore Python, JavaScript, JSX, TypeScript and TSX declarations, search by keyword or vector, and investigate questions and pasted bug reports with the [local assistant](docs/ASSISTANT.md).
 
 ## Run locally
 
@@ -40,7 +40,8 @@ Open [System status](http://127.0.0.1:5173), [API docs](http://127.0.0.1:8000/do
 5. Choose **Analyze snapshot**. Search symbols by name or kind, click a result to open the exact source line, or choose a file and open **File outline**. Inspect imports and diagnostics. Use **Graph** to select a file, direction, relationship and depth. An analysis failure leaves source available.
 6. In **Code search**, choose **Build hybrid index** with the encoder online or **Build lexical index** for BM25. Search for an identifier or behavior, choose a mode and narrow by path, declaration, language or test inclusion. **Allow BM25 fallback** lets a dense search return labeled keyword results when the encoder fails. **Source link** opens a pinned citation. **Evaluation** compares four modes on the saved reference corpus. Similarity measures ranking, never factual certainty.
 7. As owner or maintainer, open **Repository assistant** below the index. Ask a self-contained question or choose **Investigate an issue** and paste a symptom and optional error without credentials. Inspect the timeline and open each citation. The assistant separates source observations from generated interpretation and static issue hypotheses. History is private to your account and snapshot. The small model can give incorrect answers even with valid citations.
-8. To share a record, ask the other user to copy their account ID from their workspace. Confirm it independently before granting a role. Every member can see retained source history. Only owners can grant access or archive the record.
+8. In **Change review**, owners and maintainers can paste a unified diff against the selected base or choose another analyzed snapshot as head. **Run review** shows potential risks by severity. Expand a changed file to trace direct and indirect imports and suggested tests. Select evidence to inspect a line. Optional local AI can interpret one finding. No PR is fetched or published.
+9. To share a record, ask the other user to copy their account ID from their workspace. Confirm it independently before granting a role. Every member can see retained source history. Only owners can grant access or archive the record.
 
 The local stack accepts loopback HTTP and registration. Do not expose it externally. For upgrades, preserve the credential file and volume and follow the [deployment guide](docs/DEPLOYMENT.md).
 

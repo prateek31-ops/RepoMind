@@ -1,0 +1,9 @@
+# 0011 · Read-only change review
+
+Accepted for [Phase 7](../phases/PHASE_07.md). Reuse the [manifest comparison](../../backend/src/repomind/manifest.py), Tree-sitter artifacts and [bounded graph walk](../../backend/src/repomind/intelligence.py). A synchronous request avoids storing untrusted proposals and adding job recovery or a parallel graph store. Only one comparison runs per API process.
+
+The [patch reader](../../backend/src/repomind/patches.py) accepts a subset of [Git patch text](https://git-scm.com/docs/diff-format). It checks hunk positions, counts and old lines exactly, handles additions, deletions and pure renames, and rejects binary or quoted-path patches. Use LF source. Limits are 48 KiB and 2,000 patch lines within a 64 KiB HTTP body, 12 changed paths, 256 KiB combined changed contents, 2,000 lines per side per file and a default 128 KiB response.
+
+[Comparison](../../backend/src/repomind/review.py) infers file moves from unique equal digests and symbol renames from unique matches by scope, kind and name-normalized body. Ambiguous, unsupported or damaged syntax suppresses symbol comparison. Reverse BFS retains one shortest import path per consumer, capped at four hops and 40 nodes or edges per root. Any inferred edge makes the path inferred. Reachability includes tests and does not prove execution. Pasted changes have only a base graph. Analyzed snapshots can show both sides.
+
+[Rules](../../backend/src/repomind/review_rules.py) check interfaces, conditions, exceptions, imports, direct dynamic execution and missing related test edits. Line checks can mistake refactors for risks or miss multiline guards. Filename matches cannot establish coverage. The optional local model may interpret one existing finding with a validated quote. A valid quote still permits a wrong interpretation. See [measured scope](../TESTING.md).

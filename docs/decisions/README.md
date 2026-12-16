@@ -12,3 +12,4 @@ These decisions guide implementation. Supersede a record with a linked successor
 - [0008 · Syntax reuse and snapshot graph projections](0008-syntax.md)
 - [0009 · Local CPU embeddings and exact search](0009-search.md)
 - [0010 · Bounded workflow and private CPU generation](0010-assistant.md)
+- [0011 · Read-only change review](0011-review.md)

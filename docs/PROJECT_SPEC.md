@@ -16,7 +16,7 @@ Build a portfolio-quality agentic software engineering and code intelligence pla
 | Agent | Stateful LangGraph loop with restricted search, file, symbol and graph tools, iterative evidence gathering, limits, traces and graceful errors | 6 |
 | Issues | [Pasted bug reports](phases/PHASE_06.md), likely locations, dependency paths, hypotheses, uncertainty and possible fixes in Phase 6. GitHub inputs remain future work | 6–7 |
 | Impact | Affected files, symbols, modules and tests, interactive graph and explanations of inferred impact | 7 |
-| Review | GitHub PR diff and repository context, correctness, regressions, security concerns and missing tests, deduplicated findings with severity, confidence and sources, human-controlled publication | 8 |
+| Review | Read-only pasted diff or snapshot review with severity, uncertainty and source evidence in Phase 7. GitHub PR inputs and human-controlled publication remain future work | 7–8 |
 | MCP | Authenticated, authorized, validated read-only access to code search, symbol lookup, file reading, dependency and impact analysis | 9 |
 | Evaluation | Versioned fixtures and runners, four retrieval modes, recall, reciprocal rank, citation correctness, indexing and incremental cost, retrieval and agent latency, review precision where labeled | 3–10 |
 | Dashboard | Responsive repository management and indexing, explorer, search, assistant, graph, investigations, reviews, traces, evaluations and settings using live data | 1–10 |

@@ -1,5 +1,13 @@
 # API contracts
 
+## Phase 7 review · API 0.7.0
+
+`POST /api/v1/repositories/{repo_id}/snapshots/{snapshot_id}/analysis/review` requires an owner or maintainer session, origin and CSRF token. Send exactly one of `patch` (unified text) or `head` (same-repository snapshot UUID) and optionally `ai` (boolean, default false). Each stored side needs a completed analysis.
+
+200 returns base/head and analysis IDs, file and symbol changes, per-side import graphs with direct and indirect paths, possible tests, findings and AI status. Stored evidence carries snapshot, file, path, one-based line and up to 300 characters. Proposed lines have null snapshot and file IDs and refer to the patched text. AI status is off, no candidate, withheld or hypothesis.
+
+401/403/404 cover session, role, CSRF and hidden resources. 409 indicates missing analysis, 413 an oversized request, comparison or result, 422 invalid input including unsupported or stale hunks, and 429 a busy review slot. See [bounds and interpretation](decisions/0011-review.md).
+
 ## Phase 6 assistant · API 0.6.0
 
 All paths below are relative to `/api/v1/repositories/{repo_id}/snapshots/{snapshot_id}/assistant`. Send the normal authenticated session and X-RepoMind header. POST requires a same-origin request and CSRF token. Owners and maintainers have private histories. Another member, including an owner, cannot open another actor's turn. See [routes](../backend/src/repomind/assistant.py).

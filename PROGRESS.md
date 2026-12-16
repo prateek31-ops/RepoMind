@@ -1,10 +1,14 @@
 # Implementation progress
 
-## Phase 7 — In progress
+## Phase 7 — Completed locally · 2026-12-16
 
-Recovered the in-memory review endpoint, UI and both evaluation receipts. Verified both databases at 0008_assistant with no outstanding jobs and reused all three model artifacts. Added revocation checks after local generation, exact import-line navigation, detection of lost JavaScript exports and syntax-based dynamic call checks. All 178 backend tests and three native integrations passed. The [saved evaluation](docs/TESTING.md) covers 14 pre-labeled changes. A separate live export removal found four potential consumers and two static findings. The local explanation was withheld. Full browser regression and final main refresh pending.
+The [approved scope](docs/phases/PHASE_07.md) is complete. `bce0c1d` recorded the Phase 6.5 main update and froze the scenarios. `3d1ede9` implements [read-only review](docs/decisions/0011-review.md) and `004fc34` integrates impact graphs, test recommendations and cited findings in the workspace. Both snapshots must be analyzed. Pasted patches trace the base graph only.
 
-[Approved scope](docs/phases/PHASE_07.md). Updated only main API, worker and web at 6de7694 after checking for unfinished jobs. Seven services healthy, smoke checks and a synthetic worker-to-local-generator answer passed. [Change scenarios](evals/changes-v1.json) frozen before implementation. Impact labels count reachable importing modules including tests. Review labels pair category with changed path. Missing tests means a risky change lacks a related test change, not that no tests exist.
+The [saved evaluation](docs/TESTING.md) covered 14 authored scenarios, 37/37 impact targets, 21/21 finding labels, zero findings on three harmless changes and 43/43 valid citations. Verified the receipt offline. A separate live export removal found four potential consumers and two static findings. The local explanation was withheld. Static paths cannot prove runtime behavior. The public ingestion, syntax and search check used pallets/itsdangerous.
+
+224 checks passed across 178 backend, three native, 18 offline, nine web unit and 16 desktop/mobile tests. Fixed a runner import and the phase brief’s missing newline. Ruff, formatting, strict mypy, ESLint, TypeScript, Vite and Git checks passed. Tests cover cross-repository denial, viewer restrictions, CSRF and revocation during generation.
+
+Refreshed only main API and web for Phase 7. Verified source hashes against QA, API 0.7.0, seven healthy services, readiness, web status, a worker probe and local generator connectivity. Both databases at 0008_assistant had no open jobs. The isolated projects are stopped. All 11 RepoMind volumes and three cached model files remain. Phase 8 GitHub integration requires separate approval and has not started.
 
 ## Phase 6.5 — Completed locally · 2026-12-15
 

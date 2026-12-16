@@ -1,5 +1,9 @@
 # Security design and risk register
 
+## Phase 7 review
+
+[Review](../backend/src/repomind/review.py) uses the existing session, CSRF, editor and snapshot checks on both sides. A patch stays in memory. Exact hunk matching and path and content screens precede parsing in the constrained child. Never paste credentials. Screening is heuristic. Only screened evidence from one finding can reach the optional local generator. The API releases database locks during generation and rechecks access before returning. Neither model output nor patch text can trigger tools, writes or publication.
+
 ## Phase 6 assistant
 
 Treat questions, errors, comments, code, paths and generated content as hostile. Screen inputs before saving a turn and again at tool and provider boundaries. Reject common credential formats, control tokens, instruction overrides, shell requests, URL patterns and requests for secrets. These heuristics have false positives and false negatives. The actual authority limit is the fixed read-only planner and validated [tool schemas](../backend/src/repomind/agent_tools.py). No model text is dispatched, rendered as HTML, executed as a command or used to choose an endpoint. Provider data contains screened question and bounded source, never session tokens or a tool handle. LangGraph tracing is disabled in the invocation. Do not enable body logging.

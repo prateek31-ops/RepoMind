@@ -1,5 +1,7 @@
 # Local setup and operations
 
+For a healthy Phase 6.5 stack at `0008_assistant`, check for unfinished jobs, run `python infra/compose.py build api web` then `python infra/compose.py up -d --no-deps --no-build --wait api web` and `python infra/smoke.py`. Phase 7 changes only those services. Review works without a model. Local explanations reuse the assistant profile.
+
 ## Phase 6 optional CPU assistant
 
 In a normal project shell without test overrides, use the following commands after the backup step for existing installations. The fetchers verify cached artifacts. The generator file stays under the ignored .local/generator directory. Allow additional space for the pinned runtime image. Keep one worker and one generator slot for the 8 GB configuration. Avoid concurrent model workloads during builds.
