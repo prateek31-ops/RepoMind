@@ -1,5 +1,9 @@
 # Verification and evaluation
 
+## Phase 9 workspace
+
+The [placement demo](DEMO.md) is opt-in. For regression use the existing Phase 6 environment and cached test mounts below. Run the offline suite to compare the dashboard data with saved receipts. To regenerate the aggregate after a receipt change, run `python tests/test_results.py` then `web\node_modules\.bin\prettier.cmd --write web/src/results.json`. Review the accompanying study descriptions against [assistant quality](ASSISTANT.md) and the evaluation notes below. The public results page reads bundled aggregates only.
+
 ## Phase 8 integrations
 
 With the isolated settings below, start the existing relay, worker and stores before running `tests/test_phase8.py`. Install [MCP dependencies](INTEGRATIONS.md) and run `python evals/runners/mcp_check.py` for live official SDK discovery, all five calls, invalid ranges and isolation. It revokes the disposable token on exit.

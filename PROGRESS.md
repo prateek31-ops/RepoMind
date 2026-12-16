@@ -1,5 +1,13 @@
 # Implementation progress
 
+## Phase 9 — Local workspace and evaluation · 2026-12-16
+
+`4fdc747` implements the [brief](docs/phases/PHASE_09.md). [Demo and five screenshots](docs/DEMO.md) cover the public ItsDangerous journey at `672971d66a2ef9f85151e53283113f33d642dabd`. Registration, import and analysis yielded 47 included files, 15 parsed, 311 symbols, 660 edges and 104 unresolved references. Hybrid indexing created 244 vectors. BM25 returned ten hits. Both assistant tasks yielded matching cited lines. The authored diff yielded two potential consumers and two findings with partial symbol coverage. All five SDK calls passed.
+
+The live script reached its final console assertion and failed on an anonymous session 401. A focused Edge check on QA and main verified 200 and zero errors after the fix. The public import and historical benchmarks were not repeated. Results separate AI grading, citation checks and static fixtures. Human accuracy and runtime impact remain unverified.
+
+236 tests passed (187 backend, three native, 19 offline, nine web unit, 18 desktop/mobile). Formatting, lint, strict types and production build passed. A later wording correction for validation in both directions passed its targeted test and static checks. The main API and web match all 15 changed runtime files. Seven services healthy after startup, including the worker after two health timeouts. Readiness and worker probe passed at schema `0008_assistant`. No open jobs before QA shutdown. All 11 volumes retained. Stop after Phase 9.
+
 ## Phase 8 — Completed locally · 2026-12-16
 
 [Approved brief](docs/phases/PHASE_08.md) and [setup](docs/INTEGRATIONS.md). `a423432` adds bounded GitHub reads and five scoped MCP tools. `2f91106` integrates the workspace. The official SDK client discovered and invoked all five tools. Invalid ranges and another snapshot were denied. [Public checks and replay](docs/TESTING.md) include one verified PR review with zero findings, an issue investigation that abstained and 14 replayed Phase 7 cases. No publication or external assistant configuration.

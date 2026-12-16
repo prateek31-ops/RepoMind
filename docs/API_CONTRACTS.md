@@ -134,6 +134,7 @@ All paths in this table are relative to /api/v1. Browser writes require an exact
 | POST /users | email and password. Identical 202 accepted for new and duplicate valid submissions. No session or verification email |
 | POST /sessions | email and password. 201 sets a fresh cookie and returns id, email, email_verified false, expires_at and csrf_token. Unknown email and bad password produce the same 401 |
 | GET /me | 200 with the same account fields or 401 when absent, revoked, disabled or expired |
+| GET /me?optional=true | The browser session probe returns 200 with JSON null only when both session cookie and Authorization header are absent. Supplied credentials follow normal validation. |
 | DELETE /sessions/current | 204 revokes the current session and expires its cookie |
 | POST /repositories | source_kind, source_locator, optional display_name and default_ref. 201 returns metadata with role owner |
 | GET /repositories | Filters q (literal case-insensitive name substring), source_kind and role. limit 1–100, default 20. Returns items and next_cursor |

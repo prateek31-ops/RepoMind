@@ -1,6 +1,6 @@
 # Implementation plan
 
-Each phase delivers a usable slice and updates [progress](PROGRESS.md). [Phase 8](docs/phases/PHASE_08.md) is the current authorization boundary. Later gates describe future work. Complete each gate with the relevant tests, lint and type checks in [Testing](docs/TESTING.md), current docs and decisions, then a verified local commit. Record failures and blocked checks explicitly.
+Each phase delivers a usable slice and updates [progress](PROGRESS.md). [Phase 9](docs/phases/PHASE_09.md) is the current authorization boundary. Later gates describe future work. Complete each gate with the relevant tests, lint and type checks in [Testing](docs/TESTING.md), current docs and decisions, then a verified local commit. Record failures and blocked checks explicitly.
 
 ## Phase 0 — Design and readiness
 
@@ -68,9 +68,9 @@ See [implemented workflow](docs/ASSISTANT.md) and [evaluation](docs/AGENT_RESULT
 
 - The [approved brief](docs/phases/PHASE_08.md) brings the five read-only MCP tools forward. Import bounded public PRs and issues, verify commit mapping and scope, and exercise SDK discovery and invocation. Publication is deferred.
 
-## Phase 9 — Pending scope approval
+## Phase 9 — Product polish and final evaluation
 
-- Reassess remaining work after Phase 8. No further integration or publication is authorized.
+- Verify the responsive workspace, public repository journey, saved evaluation results and [placement demonstration](docs/DEMO.md). Stop after local validation.
 
 ## Phase 10 — Evaluation dashboard and release validation
 

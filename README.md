@@ -1,8 +1,10 @@
 # RepoMind
 
-[Phase 8 integrations](docs/INTEGRATIONS.md) add public GitHub PR and issue imports and five read-only MCP tools for an indexed snapshot.
+[Walk through ItsDangerous](docs/DEMO.md) from search to a cited answer and a change review. Explore [GitHub and MCP integration](docs/INTEGRATIONS.md) or open [saved evaluation results](http://127.0.0.1:5173/results) with the app running.
 
 RepoMind traces code changes to potential callers and tests. [Change review](docs/decisions/0011-review.md) compares analyzed snapshots or checks a pasted diff without writing to the repository. Explore Python, JavaScript, JSX, TypeScript and TSX declarations, search by keyword or vector, and investigate questions and pasted bug reports with the [local assistant](docs/ASSISTANT.md).
+
+![RepoMind workspace after indexing ItsDangerous](docs/screenshots/workspace.png)
 
 ## Run locally
 
