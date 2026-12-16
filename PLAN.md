@@ -1,6 +1,6 @@
 # Implementation plan
 
-Each phase delivers a usable slice and updates [progress](PROGRESS.md). [Phase 7](docs/phases/PHASE_07.md) is the current authorization boundary. Later gates describe future work. Complete each gate with the relevant tests, lint and type checks in [Testing](docs/TESTING.md), current docs and decisions, then a verified local commit. Record failures and blocked checks explicitly.
+Each phase delivers a usable slice and updates [progress](PROGRESS.md). [Phase 8](docs/phases/PHASE_08.md) is the current authorization boundary. Later gates describe future work. Complete each gate with the relevant tests, lint and type checks in [Testing](docs/TESTING.md), current docs and decisions, then a verified local commit. Record failures and blocked checks explicitly.
 
 ## Phase 0 — Design and readiness
 
@@ -64,15 +64,13 @@ See [implemented workflow](docs/ASSISTANT.md) and [evaluation](docs/AGENT_RESULT
 - The [approved brief](docs/phases/PHASE_07.md) moves read-only review here. Compare analyzed snapshots or a pasted patch, explain impact paths and evaluate evidence-backed findings. Live GitHub integration stays deferred.
 - Use labeled examples with cycles, absent tests and misleading issue instructions. Every impact item exposes a path or labeled heuristic. Unknown causes remain uncertain. Enforce traversal bounds and accessible list navigation.
 
-## Phase 8 — Pull request review
+## Phase 8 — Public GitHub and MCP
 
-- Analyze pinned base/head diffs with contextual retrieval. Show structured, deduplicated findings across all four categories and measure precision when labels exist.
-- Test renames, deletions, incomplete diffs, repeated findings and invalid lines. A simulated publisher receives zero writes for missing, stale, edited or reused approvals. Verify an exact approved payload publishes once under retry using a test double. No live posting for acceptance.
+- The [approved brief](docs/phases/PHASE_08.md) brings the five read-only MCP tools forward. Import bounded public PRs and issues, verify commit mapping and scope, and exercise SDK discovery and invocation. Publication is deferred.
 
-## Phase 9 — Read-only MCP
+## Phase 9 — Pending scope approval
 
-- Expose five validated tools through the same repository services. Document client configuration and revocation.
-- Contract tests cover tool discovery, REST parity, wrong token audience, missing scopes, cross-repository access, oversized input and revoked tokens. No tool can write, execute source or publish.
+- Reassess remaining work after Phase 8. No further integration or publication is authorized.
 
 ## Phase 10 — Evaluation dashboard and release validation
 

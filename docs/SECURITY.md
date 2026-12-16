@@ -1,5 +1,7 @@
 # Security design and risk register
 
+[Phase 8 trust boundaries](decisions/0012-integrations.md) cover anonymous GitHub reads and scoped MCP tokens. Keep the API on loopback. Never log authorization headers, clipboard contents or tool payloads.
+
 ## Phase 7 review
 
 [Review](../backend/src/repomind/review.py) uses the existing session, CSRF, editor and snapshot checks on both sides. A patch stays in memory. Exact hunk matching and path and content screens precede parsing in the constrained child. Never paste credentials. Screening is heuristic. Only screened evidence from one finding can reach the optional local generator. The API releases database locks during generation and rechecks access before returning. Neither model output nor patch text can trigger tools, writes or publication.

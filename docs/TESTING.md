@@ -1,5 +1,13 @@
 # Verification and evaluation
 
+## Phase 8 integrations
+
+With the isolated settings below, start the existing relay, worker and stores before running `tests/test_phase8.py`. Install [MCP dependencies](INTEGRATIONS.md) and run `python evals/runners/mcp_check.py` for live official SDK discovery, all five calls, invalid ranges and isolation. It revokes the disposable token on exit.
+
+[Current replay](../evals/phase8-changes.json) of the same 14 frozen scenarios matched 37/37 impact labels and 21/21 findings with no extras, 43/43 citations and zero findings on three harmless changes. HTTP p50/p95 was 361.52/689.76 ms. This is a small static fixture check.
+
+Anonymous QA ingestion and analysis of octocat/Hello-World at `7fd1a60b01f91b314f59955a4e4d4e80d8edf11d` supported [PR 11923](https://github.com/octocat/Hello-World/pull/11923) at head `cd07387cde60d193b55b3c17907ddab3b3221f75`. The reconstructed blob matched. Review returned one changed file and zero findings. [Issue 12000](https://github.com/octocat/Hello-World/issues/12000) supplied a 278-character investigation input. The local keyword investigation completed without an answer. This verifies workflow delivery only.
+
 ## Phase 7 change review
 
 Use the Phase 6 isolated settings below. Reuse containers, models and fixtures. Build only changed API and web images. To use a cached test image, add `-v "${PWD}/backend/src:/app/src:ro" -v "${PWD}/backend/tests:/app/tests:ro"` before the test service name. Target `tests/test_review.py` and the Playwright “explore symbols” journey. Offline tests verify the saved labels, hash and summary. For a fresh focused run use `python evals/runners/changes.py --output .local/changes-replay.json` with an unused filename.

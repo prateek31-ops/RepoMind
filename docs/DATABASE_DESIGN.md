@@ -1,5 +1,7 @@
 # Database design
 
+Phase 8 stays at 0008_assistant. MCP grants expire in existing Redis. PostgreSQL records grant audit events. GitHub previews are temporary. Submitted investigations follow assistant history retention.
+
 Phase 7 reads existing screened files, content, syntax units and graph projections at `0008_assistant`. Comparisons, pasted diffs and explanations are request-local. No migration or review history.
 
 ## Phase 6 private turns

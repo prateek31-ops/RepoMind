@@ -1,5 +1,7 @@
 # RepoMind
 
+[Phase 8 integrations](docs/INTEGRATIONS.md) add public GitHub PR and issue imports and five read-only MCP tools for an indexed snapshot.
+
 RepoMind traces code changes to potential callers and tests. [Change review](docs/decisions/0011-review.md) compares analyzed snapshots or checks a pasted diff without writing to the repository. Explore Python, JavaScript, JSX, TypeScript and TSX declarations, search by keyword or vector, and investigate questions and pasted bug reports with the [local assistant](docs/ASSISTANT.md).
 
 ## Run locally

@@ -1,5 +1,7 @@
 # Local setup and operations
 
+From a running Phase 7 installation use the API and web update commands below. No migration or worker change. [MCP startup](INTEGRATIONS.md) uses Node on the client host.
+
 For a healthy Phase 6.5 stack at `0008_assistant`, check for unfinished jobs, run `python infra/compose.py build api web` then `python infra/compose.py up -d --no-deps --no-build --wait api web` and `python infra/smoke.py`. Phase 7 changes only those services. Review works without a model. Local explanations reuse the assistant profile.
 
 ## Phase 6 optional CPU assistant

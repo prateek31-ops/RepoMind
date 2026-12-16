@@ -1,5 +1,11 @@
 # Implementation progress
 
+## Phase 8 — Completed locally · 2026-12-16
+
+[Approved brief](docs/phases/PHASE_08.md) and [setup](docs/INTEGRATIONS.md). `a423432` adds bounded GitHub reads and five scoped MCP tools. `2f91106` integrates the workspace. The official SDK client discovered and invoked all five tools. Invalid ranges and another snapshot were denied. [Public checks and replay](docs/TESTING.md) include one verified PR review with zero findings, an issue investigation that abstained and 14 replayed Phase 7 cases. No publication or external assistant configuration.
+
+232 tests passed (186 backend, three native, 18 offline, nine web unit, 16 desktop/mobile). The first focused grant test timed out before the QA relay started and passed after recovery. Strict types, lint, formatting, production build and MCP npm audit passed. Main API 0.8.0 and web hashes matched QA. All seven services healthy, readiness and worker probe passed. No open jobs before QA shutdown, all 11 volumes retained. No schema, worker or model change. Stop here pending separate approval for Phase 9.
+
 ## Phase 7 — Completed locally · 2026-12-16
 
 The [approved scope](docs/phases/PHASE_07.md) is complete. `bce0c1d` recorded the Phase 6.5 main update and froze the scenarios. `3d1ede9` implements [read-only review](docs/decisions/0011-review.md) and `004fc34` integrates impact graphs, test recommendations and cited findings in the workspace. Both snapshots must be analyzed. Pasted patches trace the base graph only.

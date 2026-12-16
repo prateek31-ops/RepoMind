@@ -13,3 +13,4 @@ These decisions guide implementation. Supersede a record with a linked successor
 - [0009 · Local CPU embeddings and exact search](0009-search.md)
 - [0010 · Bounded workflow and private CPU generation](0010-assistant.md)
 - [0011 · Read-only change review](0011-review.md)
+- [0012 · Public GitHub reads and local MCP](0012-integrations.md)

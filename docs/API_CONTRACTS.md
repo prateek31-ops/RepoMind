@@ -1,5 +1,15 @@
 # API contracts
 
+## Phase 8 · API 0.8.0
+
+POST under `/api/v1/repositories/{repo_id}/snapshots/{snapshot_id}/analysis`. GitHub and grant requests require the usual same-origin session and CSRF.
+
+| Suffix | Scope and response |
+| --- | --- |
+| /github | Owner or maintainer. Send kind (pull or issues) and url (HTTPS URL or number string). Returns issue preview or revision IDs, files and verified patch or reason. 10 requests per minute per actor. 422 invalid or unavailable, 429 throttled, 503 transient |
+| /mcp-grant | Owner. Send fingerprint (lowercase SHA-256 hex of the client-generated token, null to revoke). Returns repository, snapshot and active status. 409 if unindexed |
+| /mcp-call | Scoped bearer only. Send name and [tool arguments](INTEGRATIONS.md). Returns repository, snapshot, commit and result. 60 calls per minute per owner. 401 absent or invalid grant, 403/404 lost access, 413 output cap, 422 invalid arguments |
+
 ## Phase 7 review · API 0.7.0
 
 `POST /api/v1/repositories/{repo_id}/snapshots/{snapshot_id}/analysis/review` requires an owner or maintainer session, origin and CSRF token. Send exactly one of `patch` (unified text) or `head` (same-repository snapshot UUID) and optionally `ai` (boolean, default false). Each stored side needs a completed analysis.
