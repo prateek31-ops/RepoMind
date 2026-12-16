@@ -1,0 +1,44 @@
+.review fieldset,
+.review-file[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+.review .review-file {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+.review summary {
+  cursor: pointer;
+}
+.review a,
+.review .accent {
+  color: var(--lime);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.review code,
+.review textarea {
+  display: block;
+  font: 13px/1.6 monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.review code {
+  color: var(--soft);
+  margin-top: 4px;
+}
+.review [data-level="high"] {
+  color: #ff9992;
+}
+.review [data-level="medium"] {
+  color: #efc28c;
+}
+.review label {
+  font-size: 13px;
+  margin-right: auto;
+}

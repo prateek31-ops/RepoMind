@@ -77,7 +77,9 @@ export async function api<T>(
       body: JSON.stringify(body),
       credentials: "same-origin",
       cache: "no-store",
-      signal: AbortSignal.timeout(10000),
+      signal: AbortSignal.timeout(
+        path.endsWith("/analysis/review") ? 35000 : 10000,
+      ),
     });
   } catch {
     throw new ApiError(503);

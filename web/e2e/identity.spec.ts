@@ -173,7 +173,7 @@ test("owners manage metadata and grants across independent accounts", async ({
 test("explore symbols, source evidence and dependency cycles", async ({
   page,
 }, info) => {
-  test.setTimeout(100000);
+  test.setTimeout(125000);
   await enroll(page);
   await page.getByRole("link", { name: "Add repository" }).click();
   await page.getByRole("combobox", { name: "Source" }).selectOption("local");
@@ -186,6 +186,39 @@ test("explore symbols, source evidence and dependency cycles", async ({
     panel.getByRole("button", { name, exact: true });
   await button("Analyze snapshot").click({ timeout: 35000 });
   await expect(button("Analyze again")).toBeVisible({ timeout: 35000 });
+  const review = panel.getByRole("region", { name: "Change review" });
+  await review.getByLabel("Unified diff").fill("invalid");
+  await review.getByRole("button", { name: "Run review" }).click();
+  await expect(review.getByRole("alert")).toContainText("Check paths");
+  await review
+    .getByLabel("Unified diff")
+    .fill(
+      "--- a/billing/rates.py\n+++ b/billing/rates.py\n@@ -1 +1 @@\n-def tax(price):\n+def levy(price):\n",
+    );
+  await review.getByRole("button", { name: "Run review" }).click();
+  await expect(review.getByText("HIGH \u00b7 1")).toBeVisible();
+  await review.getByText("modified \u00b7 billing/rates.py").click();
+  await expect(
+    review.getByText("cli.py", { exact: true }).last(),
+  ).toBeVisible();
+  const impact = review.getByLabel("Dependency graph");
+  await impact.getByRole("button", { name: /cli.py/ }).click();
+  await expect(impact.getByRole("button", { pressed: true })).toContainText(
+    "cli.py",
+  );
+  await expect(
+    review.getByRole("link", { name: "billing/orders.py" }),
+  ).toHaveAttribute("href", /,1$/);
+  await review
+    .getByRole("button", { name: /Base .*billing\/rates.py:1/ })
+    .first()
+    .click();
+  await expect(
+    page.getByLabel("Source code").locator("[data-selected=true]"),
+  ).toContainText("def tax");
+  await fits(page);
+  await review.getByText("modified \u00b7 billing/rates.py").click();
+  await review.getByLabel("Unified diff").fill("");
   await panel.getByLabel("Search symbols").fill("total");
   await panel.getByLabel("Symbol kind").selectOption("function");
   await panel.getByRole("button", { name: /total.*function/ }).click();
@@ -248,6 +281,14 @@ test("explore symbols, source evidence and dependency cycles", async ({
   await button("Imports").click();
   await panel.getByLabel("Resolution").selectOption("unresolved");
   await expect(panel.getByText(/export_not_found/)).toBeVisible();
+  await review.getByRole("button", { name: "Compare snapshots" }).click();
+  await expect(
+    review.getByLabel("Head snapshot").locator("option"),
+  ).toHaveCount(2);
+  await review.getByLabel("Head snapshot").selectOption({ index: 1 });
+  await review.getByRole("button", { name: "Run review" }).click();
+  await expect(review.getByText(/4 changed files/)).toBeVisible();
+  await expect(review.getByText(/renamed .*billing\/ledger.py/)).toBeVisible();
   await fits(page);
 });
 
