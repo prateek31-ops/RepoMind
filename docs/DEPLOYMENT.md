@@ -1,8 +1,12 @@
 # Local setup and operations
 
-From a running Phase 7 installation use the API and web update commands below. No migration or worker change. [MCP startup](INTEGRATIONS.md) uses Node on the client host.
+Use the [quick start](../README.md) for this release. Phase 9 installations need no new migration, runtime build or model. [MCP](INTEGRATIONS.md) runs on the client host. [Offline demo](DEMO.md) uses synthetic data in a separate Compose project.
 
-For a healthy Phase 6.5 stack at `0008_assistant`, check for unfinished jobs, run `python infra/compose.py build api web` then `python infra/compose.py up -d --no-deps --no-build --wait api web` and `python infra/smoke.py`. Phase 7 changes only those services. Review works without a model. Local explanations reuse the assistant profile.
+## Windows preflight
+
+Enable virtualization and install WSL 2 if absent using [Docker's WSL guide](https://docs.docker.com/desktop/features/wsl/). In Docker Desktop select the WSL 2 backend and Linux containers. In PowerShell check `wsl.exe --status`, `git --version`, `python --version` and `python infra/compose.py version`. Run from the checkout root. Use the same Windows account and shell family on subsequent starts. The Linux helper uses a different password file.
+
+Leave COMPOSE_PROJECT_NAME, COMPOSE_FILE and test port overrides unset for the main stack. No .env template is required. Never replace existing credentials to resolve a startup error. See troubleshooting below. Use separate browser profiles for QA and main because cookies on the same hostname can cross ports.
 
 ## Phase 6 optional CPU assistant
 

@@ -1,6 +1,6 @@
 # Implementation plan
 
-Each phase delivers a usable slice and updates [progress](PROGRESS.md). [Phase 9](docs/phases/PHASE_09.md) is the current authorization boundary. Later gates describe future work. Complete each gate with the relevant tests, lint and type checks in [Testing](docs/TESTING.md), current docs and decisions, then a verified local commit. Record failures and blocked checks explicitly.
+Each phase delivers a usable slice and updates [progress](PROGRESS.md). [Phase 10](docs/phases/PHASE_10.md) is the final milestone. Earlier gates are historical. The approved release brief supersedes the original release plan. Feature development is frozen.
 
 ## Phase 0 — Design and readiness
 
@@ -72,8 +72,7 @@ See [implemented workflow](docs/ASSISTANT.md) and [evaluation](docs/AGENT_RESULT
 
 - Verify the responsive workspace, public repository journey, saved evaluation results and [placement demonstration](docs/DEMO.md). Stop after local validation.
 
-## Phase 10 — Evaluation dashboard and release validation
+## Phase 10 — Final audit and portfolio release
 
-- Complete the responsive dashboard including settings, run comparisons and accessible loading, error and empty states. Validate core journeys on desktop and mobile with Playwright.
-- Reproduce the [evaluation protocol](docs/TESTING.md) from a clean checkout. Report raw artifacts, hardware, variability, quality, latency, throughput and limitations. Display missing measurements explicitly.
-- Verify resource limits, observability redaction, migrations, backup/restore, retention and restart behavior. Rehearse documented local installation without paid services. External deployment remains a separate authorized action.
+- Check the implementation, publication safety, existing measurements and clean-checkout startup. Record the final regression and remaining risks in [release readiness](docs/RELEASE.md).
+- Provide a portfolio README, independent learning path and interview materials. Stop at a local commit. Licensing and publication require separate approval.

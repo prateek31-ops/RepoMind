@@ -10,10 +10,11 @@ $env:COMPOSE_FILE="compose.yaml;compose.fixtures.yaml"
 $env:RM_WEB_PORT="15176"
 $env:RM_API_PORT="18006"
 $env:BROWSER_CHANNEL="msedge"
-# Only if the QA images predate this revision
-python infra/compose.py build api web
-python infra/compose.py --profile semantic --profile assistant up -d --no-build --no-deps --wait --wait-timeout 150 db redis inference generator worker api web
+# For stale QA images only, run python infra/compose.py build api web
+python infra/compose.py --profile semantic --profile assistant up -d --no-build --wait --wait-timeout 200
 python infra/smoke.py
+
+# Optional live GitHub walkthrough. Skip this command when offline.
 node web/demo.mjs
 ```
 
@@ -38,7 +39,9 @@ The optional last command runs headless against QA. It creates a new account and
 6. Run review and expand the file. The recorded static checks flagged validation and missing tests, with two potential consumers and incomplete symbol evidence. Discuss testing just below, at and above the limit. No patch was applied or published.
 7. Show the SDK output from preparation. It found a symbol, searched, read source, inspected dependencies and analyzed impact. Wrong scope and invalid ranges were denied. Open **Results** and compare recall with latency. See [measurement scope](TESTING.md).
 
-Without GitHub, select approved local source `project`, branch `base`. Analyze and index, search for `tax`, follow the import from `billing/orders.py` and review this fixture instead. Use the saved public screenshots for the assistant segment.
+## Offline fallback
+
+With images, fixtures and models already available, use the same QA environment and startup above. Skip the live GitHub command. Register or sign in at [QA](http://127.0.0.1:15176/register) in a separate browser profile. Under Add repository select approved local source `project`, branch `base`. Analyze and index, search for `tax`, follow the import from `billing/orders.py` and review this fixture instead. Use the saved public screenshots for the assistant segment.
 
 ```diff
 --- a/billing/rates.py
