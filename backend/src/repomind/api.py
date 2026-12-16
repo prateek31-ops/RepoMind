@@ -20,8 +20,10 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from repomind import (
     assistant,
     browsing,
+    github,
     identity,
     intelligence,
+    mcp_tools,
     repositories,
     review,
     search,
@@ -118,7 +120,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             broker.close()
             engine.dispose()
 
-    app = FastAPI(title="RepoMind", version="0.7.0", lifespan=lifespan)
+    app = FastAPI(title="RepoMind", version="0.8.0", lifespan=lifespan)
+    app.include_router(github.router)
+    app.include_router(mcp_tools.router)
     app.include_router(browsing.router)
     app.include_router(intelligence.router)
     app.include_router(review.router)
