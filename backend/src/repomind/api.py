@@ -17,7 +17,15 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from repomind import assistant, browsing, identity, intelligence, repositories, search
+from repomind import (
+    assistant,
+    browsing,
+    identity,
+    intelligence,
+    repositories,
+    review,
+    search,
+)
 from repomind.config import Settings
 from repomind.database import open_engine
 from repomind.health import ServiceStatus, inspect_services
@@ -110,9 +118,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             broker.close()
             engine.dispose()
 
-    app = FastAPI(title="RepoMind", version="0.6.0", lifespan=lifespan)
+    app = FastAPI(title="RepoMind", version="0.7.0", lifespan=lifespan)
     app.include_router(browsing.router)
     app.include_router(intelligence.router)
+    app.include_router(review.router)
     app.include_router(search.router)
     app.include_router(assistant.router)
     app.state.settings = config

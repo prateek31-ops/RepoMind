@@ -11,11 +11,31 @@ EVALS = ROOT / "evals"
 sys.path.insert(0, str(EVALS / "runners"))
 sys.path.insert(0, str(ROOT / "infra"))
 from agent_eval import grade, summary  # noqa: E402
+from changes import summarize  # noqa: E402
 from fixtures import project  # noqa: E402
 from quality import evidence_metrics  # noqa: E402
 
 
 class Quality(unittest.TestCase):
+    def test_change_receipt(self) -> None:
+        raw = (EVALS / "changes-v1.json").read_bytes()
+        report = json.loads((EVALS / "phase7-changes.json").read_bytes())
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), report["sha256"])
+        rows = report["rows"]
+        self.assertEqual(summarize(rows), report["summary"])
+        cases = [c for d in json.loads(raw)["sets"] for c in d["cases"]]
+        self.assertEqual(len(cases), 14)
+        for case, row in zip(cases, rows, strict=True):
+            self.assertEqual(row["id"], case["id"])
+            self.assertEqual(row["harmless"], case["harmless"])
+            self.assertEqual(row["impact"]["expected"], case["impact"])
+            self.assertEqual(row["findings"]["expected"], case["expected"])
+            self.assertGreater(row["ms"], 0)
+            self.assertTrue(all(c["valid"] for c in row["citations"]))
+            if row["id"] == "broken syntax":
+                self.assertTrue(row["incomplete"])
+                self.assertFalse(row["findings"]["actual"])
+
     def test_frozen_quality_receipts(self) -> None:
         raw = (EVALS / "quality-v1.json").read_bytes()
         data = json.loads(raw)

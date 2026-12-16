@@ -1,0 +1,61 @@
+{
+ "repository": "pallets/itsdangerous",
+ "ingestion": {
+  "worker_ms": 5335.06,
+  "end_to_end_ms": 10467.24,
+  "stages_ms": {
+   "scan": 2479.75,
+   "persist": 124.13,
+   "process": 34.91,
+   "resolve": 2125.54
+  },
+  "entries": 50,
+  "included": 47,
+  "excluded": 3,
+  "processed": 46,
+  "reused": 1,
+  "processed_bytes": 117162,
+  "total_bytes": 117162,
+  "manifest": "bd3199762e90809ed92b8a0ce351534bec043ec5e351681f4cc64c2e492df99a",
+  "commit_oid": "672971d66a2ef9f85151e53283113f33d642dabd",
+  "changes": {
+   "added": 47
+  }
+ },
+ "analysis": {
+  "edges": 660,
+  "exact": 356,
+  "files": 47,
+  "nodes": 358,
+  "chunks": 244,
+  "cycles": 0,
+  "parsed": 15,
+  "reused": 0,
+  "deleted": 0,
+  "renamed": 0,
+  "symbols": 311,
+  "external": 74,
+  "ambiguous": 7,
+  "heuristic": 119,
+  "recomputed": 47,
+  "unresolved": 104,
+  "chunk_bytes": 2048,
+  "invalidated": 0,
+  "unsupported": 32,
+  "parser_bytes": 59563
+ },
+ "mode": "keyword",
+ "query": "TimestampSigner",
+ "hits": [
+  "src/itsdangerous/timed.py",
+  "src/itsdangerous/timed.py",
+  "src/itsdangerous/timed.py",
+  "src/itsdangerous/timed.py",
+  "src/itsdangerous/timed.py",
+  "src/itsdangerous/timed.py",
+  "src/itsdangerous/timed.py",
+  "src/itsdangerous/timed.py",
+  "src/itsdangerous/timed.py",
+  "src/itsdangerous/timed.py"
+ ]
+}

@@ -2,6 +2,8 @@
 
 ## Phase 7 — In progress
 
+Recovered the in-memory review endpoint, UI and both evaluation receipts. Verified both databases at 0008_assistant with no outstanding jobs and reused all three model artifacts. Added revocation checks after local generation, exact import-line navigation, detection of lost JavaScript exports and syntax-based dynamic call checks. All 178 backend tests and three native integrations passed. The [saved evaluation](docs/TESTING.md) covers 14 pre-labeled changes. A separate live export removal found four potential consumers and two static findings. The local explanation was withheld. Full browser regression and final main refresh pending.
+
 [Approved scope](docs/phases/PHASE_07.md). Updated only main API, worker and web at 6de7694 after checking for unfinished jobs. Seven services healthy, smoke checks and a synthetic worker-to-local-generator answer passed. [Change scenarios](evals/changes-v1.json) frozen before implementation. Impact labels count reachable importing modules including tests. Review labels pair category with changed path. Missing tests means a risky change lacks a related test change, not that no tests exist.
 
 ## Phase 6.5 — Completed locally · 2026-12-15

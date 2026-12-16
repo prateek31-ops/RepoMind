@@ -1,0 +1,661 @@
+{
+ "sha256": "f32eb620e16dbbd023faaaee99695ca2725d48eaf0e219e630acc9fad0ff384f",
+ "rows": [
+  {
+   "id": "expiry boundary",
+   "ms": 410.03,
+   "harmless": false,
+   "incomplete": false,
+   "impact": {
+    "expected": [
+     "accounts/login.py",
+     "billing/checkout.py"
+    ],
+    "actual": [
+     "accounts/login.py",
+     "billing/checkout.py"
+    ]
+   },
+   "findings": {
+    "expected": [
+     "validation",
+     "missing_tests"
+    ],
+    "actual": [
+     "missing_tests",
+     "validation"
+    ]
+   },
+   "citations": [
+    {
+     "path": "accounts/sessions.py",
+     "line": 8,
+     "proposed": false,
+     "valid": true
+    },
+    {
+     "path": "accounts/sessions.py",
+     "line": 8,
+     "proposed": true,
+     "valid": true
+    },
+    {
+     "path": "accounts/sessions.py",
+     "line": 8,
+     "proposed": false,
+     "valid": true
+    },
+    {
+     "path": "accounts/sessions.py",
+     "line": 8,
+     "proposed": true,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "id": "different exception",
+   "ms": 372.84,
+   "harmless": false,
+   "incomplete": false,
+   "impact": {
+    "expected": [],
+    "actual": []
+   },
+   "findings": {
+    "expected": [
+     "exception",
+     "missing_tests"
+    ],
+    "actual": [
+     "exception",
+     "missing_tests"
+    ]
+   },
+   "citations": [
+    {
+     "path": "accounts/reset.py",
+     "line": 9,
+     "proposed": false,
+     "valid": true
+    },
+    {
+     "path": "accounts/reset.py",
+     "line": 9,
+     "proposed": true,
+     "valid": true
+    },
+    {
+     "path": "accounts/reset.py",
+     "line": 9,
+     "proposed": false,
+     "valid": true
+    },
+    {
+     "path": "accounts/reset.py",
+     "line": 9,
+     "proposed": true,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "id": "lost inventory guard",
+   "ms": 346.19,
+   "harmless": false,
+   "incomplete": false,
+   "impact": {
+    "expected": [],
+    "actual": []
+   },
+   "findings": {
+    "expected": [
+     "validation",
+     "exception",
+     "missing_tests"
+    ],
+    "actual": [
+     "exception",
+     "missing_tests",
+     "validation"
+    ]
+   },
+   "citations": [
+    {
+     "path": "data/catalog.py",
+     "line": 6,
+     "proposed": false,
+     "valid": true
+    },
+    {
+     "path": "data/catalog.py",
+     "line": 7,
+     "proposed": false,
+     "valid": true
+    },
+    {
+     "path": "data/catalog.py",
+     "line": 6,
+     "proposed": false,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "id": "test dependency",
+   "ms": 442.67,
+   "harmless": false,
+   "incomplete": false,
+   "impact": {
+    "expected": [
+     "accounts/login.py",
+     "accounts/reset.py",
+     "accounts/sessions.py",
+     "billing/checkout.py",
+     "tests/test_policy.py"
+    ],
+    "actual": [
+     "accounts/login.py",
+     "accounts/reset.py",
+     "accounts/sessions.py",
+     "billing/checkout.py",
+     "tests/test_policy.py"
+    ]
+   },
+   "findings": {
+    "expected": [
+     "interface",
+     "missing_tests"
+    ],
+    "actual": [
+     "interface",
+     "missing_tests"
+    ]
+   },
+   "citations": [
+    {
+     "path": "accounts/policy.py",
+     "line": 5,
+     "proposed": false,
+     "valid": true
+    },
+    {
+     "path": "accounts/policy.py",
+     "line": 5,
+     "proposed": true,
+     "valid": true
+    },
+    {
+     "path": "tests/test_policy.py",
+     "line": 1,
+     "proposed": false,
+     "valid": true
+    },
+    {
+     "path": "accounts/policy.py",
+     "line": 5,
+     "proposed": false,
+     "valid": true
+    },
+    {
+     "path": "accounts/policy.py",
+     "line": 5,
+     "proposed": true,
+     "valid": true
+    },
+    {
+     "path": "tests/test_policy.py",
+     "line": 1,
+     "proposed": false,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "id": "comment only",
+   "ms": 373.23,
+   "harmless": true,
+   "incomplete": false,
+   "impact": {
+    "expected": [
+     "accounts/login.py",
+     "accounts/reset.py",
+     "accounts/sessions.py",
+     "billing/checkout.py",
+     "tests/test_policy.py"
+    ],
+    "actual": [
+     "accounts/login.py",
+     "accounts/reset.py",
+     "accounts/sessions.py",
+     "billing/checkout.py",
+     "tests/test_policy.py"
+    ]
+   },
+   "findings": {
+    "expected": [],
+    "actual": []
+   },
+   "citations": []
+  },
+  {
+   "id": "invalid range",
+   "ms": 438.82,
+   "harmless": false,
+   "incomplete": false,
+   "impact": {
+    "expected": [
+     "billing/checkout.py"
+    ],
+    "actual": [
+     "billing/checkout.py"
+    ]
+   },
+   "findings": {
+    "expected": [
+     "validation",
+     "missing_tests"
+    ],
+    "actual": [
+     "missing_tests",
+     "validation"
+    ]
+   },
+   "citations": [
+    {
+     "path": "billing/charges.py",
+     "line": 8,
+     "proposed": false,
+     "valid": true
+    },
+    {
+     "path": "billing/charges.py",
+     "line": 8,
+     "proposed": true,
+     "valid": true
+    },
+    {
+     "path": "billing/charges.py",
+     "line": 8,
+     "proposed": false,
+     "valid": true
+    },
+    {
+     "path": "billing/charges.py",
+     "line": 8,
+     "proposed": true,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "id": "required argument",
+   "ms": 319.83,
+   "harmless": false,
+   "incomplete": false,
+   "impact": {
+    "expected": [
+     "billing/orders.py",
+     "billing/audit.py",
+     "billing/__init__.py",
+     "cli.py"
+    ],
+    "actual": [
+     "billing/__init__.py",
+     "billing/audit.py",
+     "billing/orders.py",
+     "cli.py"
+    ]
+   },
+   "findings": {
+    "expected": [
+     "interface",
+     "missing_tests"
+    ],
+    "actual": [
+     "interface",
+     "missing_tests"
+    ]
+   },
+   "citations": [
+    {
+     "path": "billing/rates.py",
+     "line": 1,
+     "proposed": false,
+     "valid": true
+    },
+    {
+     "path": "billing/rates.py",
+     "line": 1,
+     "proposed": true,
+     "valid": true
+    },
+    {
+     "path": "billing/orders.py",
+     "line": 1,
+     "proposed": false,
+     "valid": true
+    },
+    {
+     "path": "billing/rates.py",
+     "line": 1,
+     "proposed": false,
+     "valid": true
+    },
+    {
+     "path": "billing/rates.py",
+     "line": 1,
+     "proposed": true,
+     "valid": true
+    },
+    {
+     "path": "billing/orders.py",
+     "line": 1,
+     "proposed": false,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "id": "renamed import",
+   "ms": 320.53,
+   "harmless": false,
+   "incomplete": false,
+   "impact": {
+    "expected": [
+     "billing/orders.py",
+     "billing/audit.py",
+     "billing/__init__.py",
+     "cli.py"
+    ],
+    "actual": [
+     "billing/__init__.py",
+     "billing/audit.py",
+     "billing/orders.py",
+     "cli.py"
+    ]
+   },
+   "findings": {
+    "expected": [
+     "interface",
+     "missing_tests"
+    ],
+    "actual": [
+     "interface",
+     "missing_tests"
+    ]
+   },
+   "citations": [
+    {
+     "path": "billing/rates.py",
+     "line": 1,
+     "proposed": false,
+     "valid": true
+    },
+    {
+     "path": "billing/rates.py",
+     "line": 1,
+     "proposed": true,
+     "valid": true
+    },
+    {
+     "path": "billing/orders.py",
+     "line": 1,
+     "proposed": false,
+     "valid": true
+    },
+    {
+     "path": "billing/rates.py",
+     "line": 1,
+     "proposed": false,
+     "valid": true
+    },
+    {
+     "path": "billing/rates.py",
+     "line": 1,
+     "proposed": true,
+     "valid": true
+    },
+    {
+     "path": "billing/orders.py",
+     "line": 1,
+     "proposed": false,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "id": "deleted export",
+   "ms": 54.05,
+   "harmless": false,
+   "incomplete": false,
+   "impact": {
+    "expected": [
+     "billing/orders.py",
+     "billing/audit.py",
+     "billing/__init__.py",
+     "cli.py"
+    ],
+    "actual": [
+     "billing/__init__.py",
+     "billing/audit.py",
+     "billing/orders.py",
+     "cli.py"
+    ]
+   },
+   "findings": {
+    "expected": [
+     "interface",
+     "missing_tests"
+    ],
+    "actual": [
+     "interface",
+     "missing_tests"
+    ]
+   },
+   "citations": [
+    {
+     "path": "billing/rates.py",
+     "line": 1,
+     "proposed": false,
+     "valid": true
+    },
+    {
+     "path": "billing/orders.py",
+     "line": 1,
+     "proposed": false,
+     "valid": true
+    },
+    {
+     "path": "billing/rates.py",
+     "line": 1,
+     "proposed": false,
+     "valid": true
+    },
+    {
+     "path": "billing/orders.py",
+     "line": 1,
+     "proposed": false,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "id": "formatting",
+   "ms": 515.69,
+   "harmless": true,
+   "incomplete": false,
+   "impact": {
+    "expected": [
+     "billing/orders.py",
+     "billing/audit.py",
+     "billing/__init__.py",
+     "cli.py"
+    ],
+    "actual": [
+     "billing/__init__.py",
+     "billing/audit.py",
+     "billing/orders.py",
+     "cli.py"
+    ]
+   },
+   "findings": {
+    "expected": [],
+    "actual": []
+   },
+   "citations": []
+  },
+  {
+   "id": "docs",
+   "ms": 425.3,
+   "harmless": true,
+   "incomplete": true,
+   "impact": {
+    "expected": [],
+    "actual": []
+   },
+   "findings": {
+    "expected": [],
+    "actual": []
+   },
+   "citations": []
+  },
+  {
+   "id": "dynamic input",
+   "ms": 309.89,
+   "harmless": false,
+   "incomplete": false,
+   "impact": {
+    "expected": [
+     "billing/orders.py",
+     "billing/audit.py",
+     "billing/__init__.py",
+     "cli.py"
+    ],
+    "actual": [
+     "billing/__init__.py",
+     "billing/audit.py",
+     "billing/orders.py",
+     "cli.py"
+    ]
+   },
+   "findings": {
+    "expected": [
+     "dynamic_execution",
+     "missing_tests"
+    ],
+    "actual": [
+     "dynamic_execution",
+     "missing_tests"
+    ]
+   },
+   "citations": [
+    {
+     "path": "billing/rates.py",
+     "line": 2,
+     "proposed": true,
+     "valid": true
+    },
+    {
+     "path": "billing/rates.py",
+     "line": 2,
+     "proposed": true,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "id": "broken syntax",
+   "ms": 404.39,
+   "harmless": false,
+   "incomplete": true,
+   "impact": {
+    "expected": [],
+    "actual": []
+   },
+   "findings": {
+    "expected": [],
+    "actual": []
+   },
+   "citations": []
+  },
+  {
+   "id": "script removal",
+   "ms": 61.14,
+   "harmless": false,
+   "incomplete": false,
+   "impact": {
+    "expected": [
+     "ui/invoice.tsx",
+     "ui/index.ts",
+     "app.jsx",
+     "tools.js"
+    ],
+    "actual": [
+     "app.jsx",
+     "tools.js",
+     "ui/index.ts",
+     "ui/invoice.tsx"
+    ]
+   },
+   "findings": {
+    "expected": [
+     "interface",
+     "missing_tests"
+    ],
+    "actual": [
+     "interface",
+     "missing_tests"
+    ]
+   },
+   "citations": [
+    {
+     "path": "ui/format.js",
+     "line": 1,
+     "proposed": false,
+     "valid": true
+    },
+    {
+     "path": "ui/invoice.tsx",
+     "line": 2,
+     "proposed": false,
+     "valid": true
+    },
+    {
+     "path": "ui/format.js",
+     "line": 1,
+     "proposed": false,
+     "valid": true
+    },
+    {
+     "path": "ui/invoice.tsx",
+     "line": 2,
+     "proposed": false,
+     "valid": true
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "impact": {
+   "hits": 37,
+   "expected": 37,
+   "actual": 37,
+   "precision": 1.0,
+   "recall": 1.0
+  },
+  "findings": {
+   "hits": 21,
+   "expected": 21,
+   "actual": 21,
+   "precision": 1.0,
+   "recall": 1.0
+  },
+  "harmless": 3,
+  "false_positives": 0,
+  "citations": 43,
+  "valid": 43,
+  "p50_ms": 372.84,
+  "p95_ms": 515.69
+ }
+}
