@@ -24,6 +24,10 @@ The [study path](learning/00-LEARNING-ROADMAP.md) now has a goal, video referenc
 
 Remaining limits include an entirely cold host install, human grading, production load and external inference. The desktop and mobile checks sample flows and screen sizes. They do not establish exhaustive coverage of every control combination or physical device.
 
+### Hosted browser correction
+
+The [first private push](https://github.com/prateek31-ops/RepoMind/actions/runs/49995740805) passed the server checks but eight Chromium tests stalled waiting for Approved source ID. The former substring selector also matched Filter by source on the departing dashboard. Both controls accept the local option. This creates a navigation race. A single local replay of the original case passed, so the failure was timing-sensitive. The [shared helper](../web/e2e/identity.spec.ts) now waits for the form, selects the exact accessible name and verifies both the choice and the field. All 18 cases passed on Windows and Ubuntu Chromium 160 with the base stack. No timeouts were extended.
+
 ## Original local review · 2026-12-16
 
 ## Engineering review

@@ -3,6 +3,7 @@
 ## Private release review · 2026-12-17
 
 - Added checksum-specific Gitleaks screening and full-history CI checks.
+- Disambiguated the repository source selector in Playwright and asserted the form state before entering a fixture ID.
 - Reverified the [public walkthrough](docs/DEMO.md), updated captures and documented [recovery and test evidence](docs/RELEASE.md).
 - Extended the 16 study modules and added backup, restore and hosting guidance. No application, schema or license change.
 

@@ -18,6 +18,19 @@ async function enroll(page: Page) {
   return account;
 }
 
+async function selectLocalSource(page: Page, id: string) {
+  // The previous dashboard also has a "Filter by source" combo with a local option.
+  await expect(
+    page.getByRole("heading", { name: "Add repository" }),
+  ).toBeVisible();
+  const source = page.getByRole("combobox", { name: "Source", exact: true });
+  await source.selectOption("local");
+  await expect(source).toHaveValue("local");
+  const field = page.getByLabel("Approved source ID");
+  await expect(field).toBeVisible();
+  await field.fill(id);
+}
+
 async function fits(page: Page) {
   expect(
     await page.evaluate(
@@ -33,8 +46,7 @@ test("ingest branches, read pinned source and recover from missing refs", async 
   await enroll(page);
   await page.getByRole("link", { name: "Add repository" }).click();
   page.setDefaultTimeout(8000);
-  await page.getByRole("combobox", { name: "Source" }).selectOption("local");
-  await page.getByLabel("Approved source ID").fill("sample");
+  await selectLocalSource(page, "sample");
   await page.getByRole("button", { name: "Register repository" }).click();
   const branch = page.getByLabel("Branch to ingest");
   const start = page.getByRole("button", { name: "Start ingestion" });
@@ -176,8 +188,7 @@ test("explore symbols, source evidence and dependency cycles", async ({
   test.setTimeout(125000);
   await enroll(page);
   await page.getByRole("link", { name: "Add repository" }).click();
-  await page.getByRole("combobox", { name: "Source" }).selectOption("local");
-  await page.getByLabel("Approved source ID").fill("project");
+  await selectLocalSource(page, "project");
   await page.getByRole("button", { name: "Register repository" }).click();
   await page.getByLabel("Branch to ingest").fill("base");
   await page.getByRole("button", { name: "Start ingestion" }).click();
@@ -298,8 +309,7 @@ test("search pinned evidence and inspect measured retrieval results", async ({
   test.setTimeout(120000);
   await enroll(page);
   await page.getByRole("link", { name: "Add repository" }).click();
-  await page.getByRole("combobox", { name: "Source" }).selectOption("local");
-  await page.getByLabel("Approved source ID").fill("project");
+  await selectLocalSource(page, "project");
   await page.getByRole("button", { name: "Register repository" }).click();
   await page.getByLabel("Branch to ingest").fill("base");
   await page.getByRole("button", { name: "Start ingestion" }).click();
@@ -400,8 +410,7 @@ test("private assistant, grounded issue, evidence and durable abstention", async
   test.setTimeout(150000);
   await enroll(page);
   await page.getByRole("link", { name: "Add repository" }).click();
-  await page.getByRole("combobox", { name: "Source" }).selectOption("local");
-  await page.getByLabel("Approved source ID").fill("agentlab");
+  await selectLocalSource(page, "agentlab");
   await page.getByRole("button", { name: "Register repository" }).click();
   await page.getByLabel("Branch to ingest").fill("main");
   const click = async (name: string) =>
