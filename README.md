@@ -2,7 +2,7 @@
 
 **Which files depend on this code, and what might break if I change it?** RepoMind indexes a Git commit locally so you can search definitions, trace imports, investigate an issue and review a proposed change against the same source lines.
 
-[Interview demo](docs/DEMO.md) · [Measurements](docs/RELEASE.md) · [Setup](docs/DEPLOYMENT.md) · [Study guide](docs/learning/00-LEARNING-ROADMAP.md) · [Portfolio](docs/PORTFOLIO.md)
+[Interview demo](docs/DEMO.md) · [Measured results](#measured-results) · [Quick start](#quick-start) · [Portfolio](docs/PORTFOLIO.md) · [Study guide](docs/learning/00-LEARNING-ROADMAP.md) · [v1.0.0 notes](docs/v1.0.0.md)
 
 ![ItsDangerous snapshot with 47 included files and 311 symbols in the RepoMind workspace](docs/screenshots/workspace.png)
 
@@ -91,4 +91,8 @@ These offline checks validate documentation and saved evidence. Follow [Testing]
 - Local portfolio build with a development web server. Keep it on loopback. Email is unverified and historical snapshots accumulate. See [security](docs/SECURITY.md).
 - GitHub imports are public and request-limited. Secret screening and prompt screening are heuristic. Use only authorized data.
 - Static edges and review rules can miss runtime behavior. The small CPU model can abstain or be wrong. Inspect the source before acting.
-- AI-assisted development is documented in the [portfolio notes](docs/PORTFOLIO.md). No project license has been granted. [Third-party notices](docs/RELEASE.md) apply separately.
+- AI-assisted development is documented in the [portfolio notes](docs/PORTFOLIO.md).
+
+## License
+
+RepoMind has no project license pending copyright confirmation. See [third-party notices](THIRD_PARTY_NOTICES.md) for screenshot attribution and the separate terms for dependencies, models and services.

@@ -65,6 +65,8 @@ Recorded on the local Windows and Docker Desktop CPU setup with bounded workers.
 
 ## Publication safety and third-party terms
 
+The v1.0.0 packaging review covers seven screenshots, both npm lockfiles and the PyPI metadata for 101 distinct locked name and version pairs. See [third-party notices](../THIRD_PARTY_NOTICES.md). The [hosted rerun for 4dd45b5](https://github.com/prateek31-ops/RepoMind/actions/runs/50000360264) passed all steps, including browser checks. The checklist below records the earlier review.
+
 - [x] Checked 34 pre-release commits and 497 reachable file blobs, commit messages, author metadata and tracked paths. Pattern and local credential screening found no confirmed secret. Reviewed hits were synthetic test strings, Git syntax, configuration references and a container home path. No history rewrite. Heuristic screening cannot certify absence.
 - [x] Reviewed all five tracked PNGs and checked 32 evaluation JSON files for sensitive fields. Captures contain public code, sample prompts, timestamps and shortened demo identifiers. No account addresses or session credentials were apparent. [Upstream Pallets license](screenshots/ITSDANGEROUS-LICENSE.txt) accompanies the excerpts.
 - [x] Checked ignore behavior for credentials, local configuration, generated data, model weights and database backups. No tracked environment template is needed. The helper generates four local credentials outside the checkout. Never publish a rendered Compose configuration, dump or model cache.

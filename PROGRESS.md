@@ -1,5 +1,11 @@
 # Implementation progress
 
+## Private v1.0.0 packaging · 2026-12-17
+
+- Added [release notes](docs/v1.0.0.md) and [redistribution guidance](THIRD_PARTY_NOTICES.md). Reviewed seven screenshots, both npm locks and 101 locked PyPI versions. No runtime or schema changes.
+- Verified the [successful hosted run](https://github.com/prateek31-ops/RepoMind/actions/runs/50000360264) at `4dd45b5`. The offline suite passed 19 tests. Ruff checks and strict mypy passed on 22 helper, test and evaluation files. Gitleaks 8.30.1 found no leaks in 38 commits or the working selection.
+- Repository remains private. Confirm copyright ownership before adding MIT. Public visibility and release publication await explicit approval.
+
 ## Phase 10 recovery and private release review · 2026-12-17
 
 - [x] Recovered clean master at 2705c19, 35 commits and no remote. Both stacks were stopped. Eleven existing volumes found. The local delivery is present. Private publication and hosted CI were still pending.
