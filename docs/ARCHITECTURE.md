@@ -1,5 +1,9 @@
 # System architecture
 
+## Current local release
+
+Start with the [running components](../README.md#architecture). [Change review](decisions/0011-review.md) compares pinned inputs in a request and follows incoming edges. [GitHub and MCP](INTEGRATIONS.md) reuse the API's access checks. The [workspace](../web/src/Workspace.tsx) connects live repository data to these actions. [Results](../web/src/Results.tsx) reads saved aggregates. The target design below includes unimplemented options such as an external publisher. No current tool posts a review or modifies imported code.
+
 ## Phase 6 assistant
 
 The [assistant architecture and sequence diagrams](ASSISTANT.md) describe the fourth durable command. [ADR 0010](decisions/0010-assistant.md) records the local runtime choice. Current limits and permissions in the assistant guide supersede earlier target values below. The [held comparison](AGENT_RESULTS.md) separates actual citation coordinates from answer quality.

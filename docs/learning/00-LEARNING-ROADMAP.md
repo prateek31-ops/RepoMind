@@ -2,6 +2,12 @@
 
 **Prerequisites** — Basic Git, Python, SQL and JavaScript. Start with the [walkthrough](../DEMO.md) and a notebook. No AI subscription is needed.
 
+**Goal** — Locate the version behind a displayed line. Watch [MIT · Version Control (Git)](https://missing.csail.mit.edu/2020/version-control/) for background, then trace this project from memory.
+
+```text
+branch → commit → snapshot → file → line
+```
+
 ## Concepts and implementation
 
 Use the authored `project` fixture on branch `base` throughout. In [fixtures.py](../../infra/fixtures.py), `project()` defines `billing/orders.py`. Its `total` function imports `tax` under the alias `vat`. Predict what a rename will change before opening the graph.
@@ -18,6 +24,10 @@ Trace one action from [App](../../web/src/main.tsx) through [create_app](../../b
 | 4 | 12, 13, 14, 15, mock interview | Recovery notes and defensible claims |
 
 Spend ten minutes predicting, twenty tracing code, fifteen on an exercise and five explaining from memory. Keep a column for what the tests actually establish. The numbered links below form the complete syllabus.
+
+## Interview check
+
+**Why record both a branch and a commit?** The branch tells you what to refresh. The commit fixes the input for reproducing the answer.
 
 ## Practice
 

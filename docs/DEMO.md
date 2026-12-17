@@ -24,8 +24,8 @@ The optional last command runs headless against QA. It creates a new account and
 
 1. For a live presentation, register a separate demo account at [QA](http://127.0.0.1:15176/register) and sign in. Add `https://github.com/pallets/itsdangerous`, start ingestion on main, analyze the snapshot and build the hybrid index. Prepare this once and select that snapshot again during the interview.
 2. Search BM25 for `TimestampSigner`. Open a hit and return to evidence. In Analysis open Graph, choose imports and trace dependencies from `timed.py` to the signing code. Explain which edges are inferred.
-3. Ask “What does get_timestamp() return?” Open the citation. In the recorded run the source observation showed integer Unix time at [lines 29–33](https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/timed.py#L29-L33) in 12.39 s.
-4. Investigate this authored issue. “TimestampSigner.unsign raises SignatureExpired when verifying an older value. Which age check rejects it?” The run produced two candidate branches in 9.30 s. Inspect [lines 139–158](https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/timed.py#L139-L158). Both tasks' cited text matched the stored commit. A small local model may abstain or misinterpret the code.
+3. Ask “What does get_timestamp() return?” Open the citation. In the recorded run the source observation showed integer Unix time at [lines 29–33](https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/timed.py#L29-L33) in 8.80 s.
+4. Investigate this authored issue. “TimestampSigner.unsign raises SignatureExpired when verifying an older value. Which age check rejects it?” The run produced two candidate branches in 9.62 s. Inspect [lines 139–158](https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/timed.py#L139-L158). Both tasks' cited text matched the stored commit. A small local model may abstain or misinterpret the code.
 5. Paste this authored proposal into Change review, including the trailing newline. It would reject a signature exactly at the age limit. Check the line and indentation if main has changed.
 
 ```diff
@@ -54,5 +54,7 @@ With images, fixtures and models already available, use the same QA environment 
 Stop QA from the same shell with `python infra/compose.py --profile semantic --profile assistant stop` to retain volumes.
 
 ## Recorded Edge views
+
+The 17 December replay used the same public commit. [Mobile search](screenshots/mobile-search.png) shows the new vectors and [pinned source](screenshots/source.png) shows the expiry guard. These timings describe one local run. Public issues and PRs can change or fail screening. Use the authored text above for a repeatable presentation.
 
 [Workspace](screenshots/workspace.png) · [Source observation](screenshots/ask.png) · [Investigation](screenshots/investigate.png) · [Results](screenshots/results.png) at 1440 × 960 and [mobile results](screenshots/mobile-results.png) at 390 × 844. Source excerpts are from ItsDangerous by Pallets under the [BSD 3-Clause license](https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/LICENSE.txt).

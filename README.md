@@ -15,7 +15,7 @@
 
 ![Local assistant showing the source observation and exact citation for get_timestamp](docs/screenshots/ask.png)
 
-[Issue investigation](docs/screenshots/investigate.png) · [Desktop results](docs/screenshots/results.png) · [Mobile results](docs/screenshots/mobile-results.png) · [Pallets source notice](docs/screenshots/ITSDANGEROUS-LICENSE.txt)
+[Issue investigation](docs/screenshots/investigate.png) · [Pinned source](docs/screenshots/source.png) · [Mobile search](docs/screenshots/mobile-search.png) · [Desktop results](docs/screenshots/results.png) · [Mobile results](docs/screenshots/mobile-results.png) · [Pallets source notice](docs/screenshots/ITSDANGEROUS-LICENSE.txt)
 
 ## Architecture
 

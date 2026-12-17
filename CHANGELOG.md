@@ -1,5 +1,11 @@
 # Changelog
 
+## Private release review · 2026-12-17
+
+- Added checksum-specific Gitleaks screening and full-history CI checks.
+- Reverified the [public walkthrough](docs/DEMO.md), updated captures and documented [recovery and test evidence](docs/RELEASE.md).
+- Extended the 16 study modules and added backup, restore and hosting guidance. No application, schema or license change.
+
 ## Portfolio checkpoint · 2026-12-16 · local only
 
 - Froze functionality at the Phase 9 checkpoint, API 0.8.0 and schema `0008_assistant`. No runtime or database changes in Phase 10.

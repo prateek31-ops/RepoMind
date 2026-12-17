@@ -97,6 +97,42 @@ The database must be running for migration commands. Back it up before upgrading
 
 For frontend development use `python infra/compose.py watch web` after startup, or use [the host Node commands](TESTING.md) after stopping just the web service. Rebuild for backend edits and changes to build configuration. The web Dockerfile also has a build target for producing static assets. No production server or external deployment is configured.
 
+## Backup, restore and updates
+
+For a planned upgrade, finish active jobs, stop the web, API and worker, and leave PostgreSQL running. Use a private, access-controlled directory outside the checkout and sync folders. Keep the credential file separately. On Windows use binary-safe file copies. Check each command for success before continuing.
+
+```powershell
+$backup = Join-Path $env:LOCALAPPDATA ("RepoMind/backup-" + (Get-Date -Format yyyyMMdd-HHmmss))
+New-Item -ItemType Directory -Path $backup -ErrorAction Stop
+python infra/compose.py stop web api worker
+python infra/compose.py exec -T db pg_dump -U postgres -Fc -f /tmp/repomind.dump repomind
+python infra/compose.py exec -T db pg_restore --list /tmp/repomind.dump | Out-Null
+if ($LASTEXITCODE) { throw "Unreadable archive" }
+python infra/compose.py cp db:/tmp/repomind.dump "$backup/repomind.dump"
+Get-FileHash "$backup/repomind.dump"
+```
+
+Treat the dump like private source and account data. Verify the saved checksum before recovery. Restore only trusted archives. To rehearse on a separate Compose project, use a new project name with no existing volume in another shell. Run **only db** until restore succeeds. Fresh initialization provisions the two required login roles. Keep this project isolated because restored jobs, credentials and sessions can still be valid.
+
+```powershell
+$env:COMPOSE_PROJECT_NAME = "repomind-restore-" + (Get-Date -Format yyyyMMddHHmmss)
+# Set $backup to the private directory created above in the original shell.
+python infra/compose.py up -d --wait db
+python infra/compose.py cp "$backup/repomind.dump" db:/tmp/repomind.dump
+python infra/compose.py exec -T db createdb -U postgres --template=template0 restore_check
+python infra/compose.py exec -T db pg_restore -U postgres --exit-on-error --single-transaction -d restore_check /tmp/repomind.dump
+python infra/compose.py exec -T db psql -U postgres -d restore_check -c "SELECT version_num FROM alembic_version; SELECT count(*) FROM snapshots; SELECT count(*) FROM search_indexes;"
+python infra/compose.py stop db
+```
+
+Compare revision, counts and a representative set of content hashes with the pre-upgrade inventory. The rehearsal leaves the configured database untouched. For actual recovery on a replacement host, provision the same roles in an isolated cluster, restore to a fresh database from template0 and verify it before directing the app to it. Compose expects the name `repomind`. Preserve the original volume and credentials until the replacement passes smoke and source checks. See [PostgreSQL restore options](https://www.postgresql.org/docs/17/app-pgrestore.html).
+
+For an update return to the original shell, confirm the intended project and revision, follow the applicable startup commands with `--build`, then check Alembic, smoke, a saved snapshot and its search results. A failed migration calls for investigation against the backup. Avoid downgrading a populated volume.
+
+## Hosting limits
+
+Public hosting requires a production static server and TLS, verified enrollment, isolated storage and secrets, restricted egress, tested restoration, retention rules, monitoring and quotas. Budget for an always-on worker, pgvector, persistent disk and CPU inference. Sleeping instances, ephemeral disks, memory caps, bandwidth charges and changing free allowances can break this setup. No hosting plan or cost is guaranteed.
+
 ## Configuration
 
 All four credentials default to independently generated 256-bit hex values. Keep them private, store them with backups, and use only high-entropy hex for overrides. Environment overrides must match existing provisioned roles. Changing the file alone cannot rotate database passwords.

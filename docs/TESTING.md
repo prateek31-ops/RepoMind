@@ -1,5 +1,9 @@
 # Verification and evaluation
 
+## Release checks
+
+See the [Phase 10 matrix](RELEASE.md) and [scanner procedure](SECURITY.md#screening-before-publication). CI uses the base profile with synthetic fixtures. The native tests, live GitHub reads and local model browser paths require the separate two-profile QA setup below. Check that the QA project name, credentials, ports and volumes are distinct from main before testing outages. The public demo and SDK check expect ports 15176 and 18006.
+
 ## Phase 9 workspace
 
 The [placement demo](DEMO.md) is opt-in. For regression use the existing Phase 6 environment and cached test mounts below. Run the offline suite to compare the dashboard data with saved receipts. To regenerate the aggregate after a receipt change, run `python tests/test_results.py` then `web\node_modules\.bin\prettier.cmd --write web/src/results.json`. Review the accompanying study descriptions against [assistant quality](ASSISTANT.md) and the evaluation notes below. The public results page reads bundled aggregates only.
