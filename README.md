@@ -95,4 +95,4 @@ These offline checks validate documentation and saved evidence. Follow [Testing]
 
 ## License
 
-RepoMind has no project license pending copyright confirmation. See [third-party notices](THIRD_PARTY_NOTICES.md) for screenshot attribution and the separate terms for dependencies, models and services.
+RepoMind is available under the [MIT License](LICENSE). Copyright © 2026 Prateek Suthar. See [third-party notices](THIRD_PARTY_NOTICES.md) for screenshot attribution and the separate terms for dependencies, models and services.

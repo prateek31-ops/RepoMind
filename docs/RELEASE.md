@@ -1,6 +1,6 @@
 # Portfolio release checklist
 
-**Private release review · 2026-12-17.** Suitable for a portfolio demonstration on loopback. Feature development is frozen at [Phase 9](phases/PHASE_09.md). No public repository, external deployment or license grant was made. [Phase 10 scope](phases/PHASE_10.md) · [Changelog](../CHANGELOG.md) · [Quick start](../README.md)
+**Private release review · 2026-12-17.** Suitable for a portfolio demonstration on loopback. Feature development is frozen at [Phase 9](phases/PHASE_09.md). Original work is [MIT licensed](../LICENSE). Public visibility and deployment remain outside this review. [Phase 10 scope](phases/PHASE_10.md) · [Changelog](../CHANGELOG.md) · [Quick start](../README.md)
 
 ## Recovery verification · 2026-12-17
 
@@ -72,8 +72,7 @@ The v1.0.0 packaging review covers seven screenshots, both npm lockfiles and the
 - [x] Checked ignore behavior for credentials, local configuration, generated data, model weights and database backups. No tracked environment template is needed. The helper generates four local credentials outside the checkout. Never publish a rendered Compose configuration, dump or model cache.
 - [x] Reviewed locked JS package metadata and key installed Python package metadata. Web runtime packages declare MIT, ISC and OFL-1.1 (Inter). MCP runtime dependencies declare MIT, ISC and BSD variants. FastAPI, LangGraph and Tree-sitter use MIT, Celery uses BSD, psycopg reports LGPL-3.0-only and pathspec MPL-2.0. Preserve applicable notices when redistributing. This is a targeted inventory, not a complete transitive or container license opinion.
 - [x] The [MiniLM](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) and [Qwen GGUF](https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF) model cards list Apache-2.0. [Redis 8](https://redis.io/legal/licenses/) offers AGPLv3, RSALv2 or SSPLv1. The repository references separate artifacts and images. It does not ship weights or bundled services.
-- [ ] Owner decision on a project license. [MIT](https://choosealicense.com/licenses/mit/) is a short permissive option for original RepoMind code if broad reuse is intended. Check ownership and third-party obligations first. No project license was added. Avoid advertising open-source reuse rights until approved.
-- [x] Owner authorized a private repository only. Public visibility, a project license and any deployment require separate decisions.
+- [x] Owner confirmed Prateek Suthar for the 2026 MIT notice during final packaging. Public visibility, release publication and deployment require separate approval.
 
 ## Private release procedure
 
