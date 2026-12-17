@@ -1,5 +1,14 @@
 # Implementation progress
 
+## Phase 10 recovery and private release review · 2026-12-17
+
+- [x] Recovered clean master at 2705c19, 35 commits and no remote. Both stacks were stopped. Eleven existing volumes found. The local delivery is present. Private publication and hosted CI were still pending.
+- [x] Reproduced nine Gitleaks 8.30.1 findings at ab9bff3. All nine match the locally hashed 466,247-byte tokenizer. Both model verification scripts passed.
+- [x] Cloned 2705c19 into ignored QA storage. Project repomind-check17 uses ports 15177 and 18007, separate credentials and a new volume. Built all six targets with layer reuse. Both profiles healthy, smoke passed, Alembic at 0008_assistant with no drift.
+- [x] Gitleaks history and 247-file working selection clean after the exact digest and path exception. Two positive controls detected. Checked 524 blobs, 35 commit objects and all five screenshots. No match for local credentials. CI now checks full history and checkout with a digest-pinned scanner.
+- [x] Fresh npm installs and audits for web and MCP passed. Web format, lint, nine unit tests, types and build passed. Backend 187 passed, Ruff and mypy passed. Offline suite 19 passed.
+- [ ] Finish native and Edge tests, public workflow, recovery, documentation and final scans. Verify private origin and Actions, shut down temporary QA and leave main healthy.
+
 ## Phase 10 - Final local portfolio checkpoint - 2026-12-16
 
 [Approved brief](docs/phases/PHASE_10.md) and [audit, measurements and checklist](docs/RELEASE.md). Feature work is frozen. No runtime changes. Updated setup, privacy exclusions, source attribution, [portfolio notes](docs/PORTFOLIO.md), [16 learning modules](docs/learning/00-LEARNING-ROADMAP.md) and [changelog](CHANGELOG.md). No confirmed historical credentials or high-impact runtime defect found in the focused review.

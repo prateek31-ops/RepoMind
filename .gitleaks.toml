@@ -1,0 +1,17 @@
+title = "RepoMind secret screening"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "Verified MiniLM tokenizer.json SHA-256 in the encoder and Phase 5 profiles"
+condition = "AND"
+paths = [
+    '''^backend[/\\]src[/\\]repomind[/\\]embeddings\.py$''',
+    '''^evals[/\\]phase5-(benchmark|edits)\.json$''',
+]
+regexTarget = "secret"
+regexes = ['''^be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037$''']

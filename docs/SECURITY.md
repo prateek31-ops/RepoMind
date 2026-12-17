@@ -1,5 +1,13 @@
 # Security design and risk register
 
+## Screening before publication
+
+Use [Gitleaks](https://github.com/gitleaks/gitleaks#configuration) 8.30.1 from the root. Run `gitleaks git --log-opts=--all --redact=100` and `gitleaks dir --redact=100 .` in a clean checkout before installing dependencies. For a development tree, copy the current bytes of every path from `git ls-files --cached --others --exclude-standard -z` into an empty private directory and run the directory check there. Include the config. Review ignored files separately. Never stage generated credentials. CI checks the full fetched history and clean source before builds.
+
+The [configuration](../.gitleaks.toml) inherits the defaults. Only the generic API key rule may ignore the exact [MiniLM tokenizer](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/blob/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/tokenizer.json) digest in three named files. All nine findings from ab9bff3 are tokenizer fields in the embedding profile and two saved trials. The [verifier](../backend/inference/model.py) checks the 466,247-byte file against SHA-256 before use. Its own literal produced no finding and has no exception. Run `python backend/inference/model.py` and compare `Get-FileHash .local/minilm/tokenizer.json` to the configured value. Check any future model revision independently.
+
+In a disposable directory with the same config, a random 32-byte hex value assigned to api_key beside the accepted line and the original tokenizer assignment in an unrelated file must both trigger findings. Keep reports redacted. Stop publication and revoke any exposed credential before considering a separately authorized history repair. A clean scan cannot establish that all sensitive information is absent.
+
 [Phase 8 trust boundaries](decisions/0012-integrations.md) cover anonymous GitHub reads and scoped MCP tokens. Keep the API on loopback. Never log authorization headers, clipboard contents or tool payloads.
 
 ## Phase 7 review

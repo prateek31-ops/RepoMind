@@ -11,6 +11,8 @@
 *.backup
 *.sql.gz
 *.sqlite*
+*.db
+*.db-*
 *.gguf
 *.onnx
 *.safetensors
